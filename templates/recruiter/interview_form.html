@@ -1,0 +1,69 @@
+{{template "base" .}}
+
+{{define "title"}}Назначить собеседование — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:640px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">calendar_add_on</span>
+      <span>INTERVIEW_DISPATCH.EXE — Назначить дату и слот интервью</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies/{{.App.VacancyID}}/pipeline'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies/{{.App.VacancyID}}/pipeline'">✕</button>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:14px;margin:3px;">
+    <!-- Плашка кандидата -->
+    <div class="win95-sunken-gray" style="padding:8px 10px;margin-bottom:12px;border:1px solid #808080;">
+      <div style="font-size:13px;font-weight:bold;color:#000080;">{{.App.CandidateName}}</div>
+      <div style="font-size:11px;color:#333;">
+        Вакансия: <b>{{.App.VacancyTitle}}</b> ({{.App.CompanyName}})
+      </div>
+    </div>
+
+    <form method="POST" action="/recruiter/interviews/schedule/{{.App.ID}}">
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Дата и время *</label>
+          <input type="datetime-local" name="scheduled_at" class="win95-field w-full" required>
+          <div style="font-size:10px;color:#555;margin-top:2px;">DB триггер check_interview_conflict проверит пересечения.</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Длительность (мин):</label>
+          <input type="number" name="duration_min" class="win95-field w-full" value="60" min="15" step="15" required>
+        </div>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Формат проведения:</label>
+        <select name="format" class="win95-field w-full">
+          <option value="online">Онлайн (Google Meet / Zoom / Telegram)</option>
+          <option value="offline">Очно в офисе работодателя</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Ссылка на звонок или адрес офиса:</label>
+        <input type="text" name="link_or_addr" class="win95-field w-full" placeholder="https://meet.google.com/... или Москва, ул. Ленина, д. 1">
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c0c0c0;padding-top:10px;">
+        <a href="/recruiter/vacancies/{{.App.VacancyID}}/pipeline" class="win95-btn">← Отмена</a>
+        <button type="submit" class="win95-btn win95-btn-primary" style="padding:5px 20px;">
+          <span class="material-symbols-outlined" style="font-size:16px;">calendar_month</span>
+          <span>Назначить интервью [OK]</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>APPLICATION_REF: #{{.App.ID}}</span>
+    <span>CONFLICT_CHECK: ACTIVE</span>
+  </div>
+</div>
+{{end}}

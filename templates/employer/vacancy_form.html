@@ -1,0 +1,105 @@
+{{template "base" .}}
+
+{{define "title"}}Подать заявку на подбор — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:800px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">add_task</span>
+      <span>SUBMIT_VACANCY.EXE — Подача заявки на подбор персонала в агентство</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/employer/vacancies'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/employer/vacancies'">✕</button>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:14px;margin:3px;">
+    <div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #c0c0c0;padding-bottom:10px;margin-bottom:12px;">
+      <div style="width:36px;height:36px;background:#000080;display:flex;align-items:center;justify-content:center;color:#fff;">
+        <span class="material-symbols-outlined" style="font-size:24px;">assignment_add</span>
+      </div>
+      <div>
+        <div style="font-size:14px;font-weight:bold;color:#000080;">Заявка на поиск и отбор специалистов</div>
+        <div style="font-size:11px;color:#555;">Опишите требования, и рекрутеры агентства сформируют пул релевантных кандидатов</div>
+      </div>
+    </div>
+
+    <form method="POST" action="/employer/vacancies/create">
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Кого мы ищем (должность/позиция) *</label>
+        <input type="text" name="title" class="win95-field w-full" placeholder="например: Senior Frontend React разработчик" required>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Специализация:</label>
+          <select name="specialty_id" class="win95-field w-full">
+            <option value="">-- Выберите специализацию --</option>
+            {{range .Specialties}}
+              <option value="{{.ID}}">{{.Name}}</option>
+            {{end}}
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Формат работы:</label>
+          <select name="work_format" class="win95-field w-full">
+            <option value="office">Офис</option>
+            <option value="remote" selected>Удаленно</option>
+            <option value="hybrid">Гибридный график</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Выбор рекрутера или общий список -->
+      <div style="margin-bottom:8px;background:#dfdfdf;padding:6px;border:1px solid #808080;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Назначить персонального рекрутера агентства:</label>
+        <select name="recruiter_id" class="win95-field w-full">
+          <option value="">-- Общий список агентства (любой свободный ведущий рекрутер) --</option>
+          {{range .Recruiters}}
+            <option value="{{.ID}}">{{.FullName}} ({{.Email}})</option>
+          {{end}}
+        </select>
+        <div style="font-size:10px;color:#555;margin-top:2px;">
+          Вы можете адресовать заявку конкретному специалисту либо передать в общий пул агентства.
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Зарплата от (руб.):</label>
+          <input type="number" name="salary_min" class="win95-field w-full" placeholder="100000">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">до (руб.):</label>
+          <input type="number" name="salary_max" class="win95-field w-full" placeholder="200000">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Город:</label>
+          <input type="text" name="location" class="win95-field w-full" placeholder="Москва">
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Описание задач, требований и условий:</label>
+        <textarea name="description" class="win95-field w-full" rows="5" placeholder="Опишите стек технологий, опыт, задачи и условия..."></textarea>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c0c0c0;padding-top:10px;">
+        <a href="/employer/vacancies" class="win95-btn">← Отмена</a>
+        <button type="submit" class="win95-btn win95-btn-primary" style="padding:5px 20px;">
+          <span class="material-symbols-outlined" style="font-size:16px;">send</span>
+          <span>Отправить заявку рекрутерам [OK]</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>DISPATCH_SYSTEM: READY</span>
+    <span>SLA_TIME: 48_HOURS</span>
+  </div>
+</div>
+{{end}}

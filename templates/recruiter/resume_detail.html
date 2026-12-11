@@ -1,0 +1,141 @@
+{{template "base" .}}
+
+{{define "title"}}{{.Resume.Title}} — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:850px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">contact_page</span>
+      <span>CANDIDATE_CARD.EXE — {{.Resume.Title}} [ID: #RES-{{.Resume.ID}}]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/resumes'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/resumes'">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <a href="/recruiter/resumes" class="win95-btn" style="text-decoration:none;">
+      ← Назад к базе резюме
+    </a>
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      CANDIDATE: <b style="color:#000080;">{{if .Candidate}}{{.Candidate.FirstName}} {{.Candidate.LastName}}{{else}}{{.Resume.CandidateName}}{{end}}</b>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:16px;margin:3px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid #c0c0c0;padding-bottom:12px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        {{if and .Candidate .Candidate.AvatarURL}}
+          <img src="{{.Candidate.AvatarURL}}" width="56" height="56" class="win95-inset" style="padding:2px;background:#fff;" alt="Avatar">
+        {{else}}
+          <div style="width:56px;height:56px;background:#000080;color:#fff;display:flex;align-items:center;justify-content:center;">
+            <span class="material-symbols-outlined" style="font-size:36px;">person</span>
+          </div>
+        {{end}}
+        <div>
+          <span class="win-badge badge-stage-new">{{.Resume.SpecialtyName}}</span>
+          <h3 style="margin:4px 0 2px 0;font-size:18px;color:#000080;font-weight:bold;">
+            {{.Resume.Title}}
+          </h3>
+          <div style="font-size:13px;font-weight:bold;color:#333;">
+            {{if .Candidate}}{{.Candidate.FirstName}} {{.Candidate.LastName}}{{else}}{{.Resume.CandidateName}}{{end}}
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:right;">
+        <a href="/resumes/download/{{.Resume.ID}}" class="win95-btn win95-btn-primary" style="padding:4px 14px;">
+          <span class="material-symbols-outlined" style="font-size:16px;">download</span>
+          <span>Скачать файл (.{{.Resume.FileFormat}})</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Метаданные кандидата -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:6px;margin-bottom:12px;">
+      <div class="win95-sunken-gray" style="padding:6px 8px;">
+        <div style="font-size:10px;color:#555;text-transform:uppercase;">Локация:</div>
+        <div style="font-size:12px;font-weight:bold;color:#000080;margin-top:2px;">
+          {{if and .Candidate .Candidate.Location}}{{.Candidate.Location}}{{else}}Не указана{{end}}
+        </div>
+      </div>
+      <div class="win95-sunken-gray" style="padding:6px 8px;">
+        <div style="font-size:10px;color:#555;text-transform:uppercase;">Опыт работы:</div>
+        <div style="font-size:12px;font-weight:bold;color:#006925;margin-top:2px;">
+          {{.Resume.ExperienceYears}} лет
+        </div>
+      </div>
+      <div class="win95-sunken-gray" style="padding:6px 8px;">
+        <div style="font-size:10px;color:#555;text-transform:uppercase;">Telegram связь:</div>
+        <div style="font-size:12px;font-weight:bold;color:#00629e;margin-top:2px;">
+          {{if and .Candidate .Candidate.Telegram}}
+            <a href="https://t.me/{{.Candidate.Telegram}}" target="_blank" style="color:#00629e;text-decoration:none;">@{{.Candidate.Telegram}}</a>
+          {{else}}
+            Не указан
+          {{end}}
+        </div>
+      </div>
+    </div>
+
+    {{if .Resume.Summary}}
+      <fieldset class="win95-group" style="margin-bottom:12px;">
+        <legend class="win95-group-title">О СОИСКАТЕЛЕ (SUMMARY):</legend>
+        <p style="font-size:12px;line-height:1.4;margin:4px 0;white-space:pre-line;">{{.Resume.Summary}}</p>
+      </fieldset>
+    {{end}}
+
+    {{$skills := or .Resume.Skills .Skills}}
+    {{if $skills}}
+      <fieldset class="win95-group" style="margin-bottom:12px;">
+        <legend class="win95-group-title">ПОДТВЕРЖДЕННЫЕ НАВЫКИ И УРОВЕНЬ:</legend>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;padding:4px 0;">
+          {{range $skills}}
+            <span class="win95-btn" style="cursor:default;font-size:11px;padding:2px 8px;">
+              <b style="color:#000080;">{{.Name}}</b>
+              {{if .Level}}<span style="color:#006925;">[{{.Level}}]</span>{{end}}
+            </span>
+          {{end}}
+        </div>
+      </fieldset>
+    {{end}}
+
+    <!-- Блок приглашения кандидата на вакансию -->
+    <div class="win95-outset" style="padding:10px 14px;background:#dfdfdf;margin-top:12px;">
+      <div style="font-size:13px;font-weight:bold;color:#000080;margin-bottom:2px;">
+        Пригласить соискателя на вакансию:
+      </div>
+      <div style="font-size:11px;color:#555;margin-bottom:8px;">
+        При инвайте кандидат сразу попадает в воронку отбора на выбранную вакансию:
+      </div>
+
+      {{if .Vacancies}}
+        <form method="POST" id="inviteForm" onsubmit="event.preventDefault(); this.action='/recruiter/resumes/{{.Resume.ID}}/invite/' + document.getElementById('vacSelect').value; this.submit();">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="vacSelect" class="win95-field" style="flex:1;min-width:240px;height:28px;" required>
+              <option value="">-- Выберите вакансию для приглашения --</option>
+              {{range .Vacancies}}
+                <option value="{{.ID}}">{{.Title}} ({{.CompanyName}})</option>
+              {{end}}
+            </select>
+            <button type="submit" class="win95-btn win95-btn-primary" style="height:28px;padding:0 16px;">
+              <span class="material-symbols-outlined" style="font-size:16px;">send</span>
+              <span>Отправить инвайт [F2]</span>
+            </button>
+          </div>
+        </form>
+      {{else}}
+        <div style="color:#666;font-size:11px;">Нет открытых вакансий для инвайта.</div>
+      {{end}}
+    </div>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>CANDIDATE_ID: {{if .Candidate}}{{.Candidate.ID}}{{else}}N/A{{end}}</span>
+    <span>STATUS: READY_FOR_DISPATCH</span>
+  </div>
+</div>
+{{end}}

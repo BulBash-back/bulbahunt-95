@@ -1,0 +1,94 @@
+{{template "base" .}}
+
+{{define "title"}}{{.Vacancy.Title}} — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:900px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">work</span>
+      <span>VACANCY_CARD.EXE — {{.Vacancy.Title}} [ID: #{{.Vacancy.ID}}]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies'">✕</button>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <a href="/recruiter/vacancies" class="win95-btn" style="text-decoration:none;">
+      ← Назад к списку вакансий
+    </a>
+    <div style="display:flex;gap:4px;">
+      <a href="/recruiter/vacancies/{{.Vacancy.ID}}/pipeline" class="win95-btn win95-btn-primary">
+        <span class="material-symbols-outlined" style="font-size:14px;">view_kanban</span>
+        <span>Открыть воронку (Канбан)</span>
+      </a>
+      <a href="/recruiter/vacancies/{{.Vacancy.ID}}/edit" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;">edit</span>
+        <span>Редактировать</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:16px;margin:3px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid #c0c0c0;padding-bottom:12px;margin-bottom:12px;">
+      <div>
+        <span class="win-badge badge-stage-new">{{.Vacancy.SpecialtyName}}</span>
+        <h2 style="margin:4px 0 2px 0;font-size:20px;color:#000080;font-weight:bold;">
+          {{.Vacancy.Title}}
+        </h2>
+        <div style="font-size:13px;font-weight:bold;color:#333;">
+          🏢 {{.Vacancy.CompanyName}}
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:18px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">
+          {{salary .Vacancy.SalaryMin .Vacancy.SalaryMax}}
+        </div>
+        <div style="margin-top:2px;">
+          <span class="win-badge {{if eq .Vacancy.Status "open"}}badge-stage-hired{{else}}badge-stage-rejected{{end}}">
+            {{.Vacancy.Status}}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Описание позиции -->
+    <fieldset class="win95-group" style="margin-bottom:12px;">
+      <legend class="win95-group-title">ОПИСАНИЕ ПОЗИЦИИ И УСЛОВИЯ:</legend>
+      <div style="font-size:12px;line-height:1.5;color:#222;white-space:pre-line;padding:4px 0;">
+        {{.Vacancy.Description}}
+      </div>
+    </fieldset>
+
+    {{if .Vacancy.Skills}}
+    <fieldset class="win95-group" style="margin-bottom:12px;">
+      <legend class="win95-group-title">ТРЕБОВАНИЯ К НАВЫКАМ:</legend>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;padding:4px 0;">
+        {{range .Vacancy.Skills}}
+          <span class="win95-btn" style="cursor:default;font-size:11px;padding:2px 8px;">
+            <b style="color:#000080;">{{.Name}}</b>
+          </span>
+        {{end}}
+      </div>
+    </fieldset>
+    {{end}}
+
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c0c0c0;padding-top:12px;margin-top:12px;flex-wrap:wrap;gap:6px;">
+      <div style="font-size:10px;color:#555;font-family:'Courier Prime',monospace;">
+        СОЗДАНА: {{date .Vacancy.CreatedAt}} · КАНДИДАТОВ В ВОРОНКЕ: {{len .Applications}}
+      </div>
+      <a href="/recruiter/vacancies/{{.Vacancy.ID}}/pipeline" class="win95-btn win95-btn-primary" style="padding:4px 14px;">
+        <span>Канбан-воронка кандидатов ({{len .Applications}}) →</span>
+      </a>
+    </div>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>VAC_ID: #{{.Vacancy.ID}}</span>
+    <span>STATUS: {{.Vacancy.Status}}</span>
+  </div>
+</div>
+{{end}}

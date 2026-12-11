@@ -1,0 +1,193 @@
+{{template "base" .}}
+
+{{define "title"}}Кандидат: {{.App.CandidateName}} — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:850px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">account_box</span>
+      <span>CANDIDATE_REVIEW.EXE — [Карточка кандидата: {{.App.CandidateName}}]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies/{{.App.VacancyID}}/pipeline'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies/{{.App.VacancyID}}/pipeline'">✕</button>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <a href="/recruiter/vacancies/{{.App.VacancyID}}/pipeline" class="win95-btn" style="text-decoration:none;">
+      ← Назад к воронке: {{.App.VacancyTitle}}
+    </a>
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      APP_ID: <b style="color:#000080;">#{{.App.ID}}</b>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:16px;margin:3px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid #c0c0c0;padding-bottom:12px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        {{if and .Candidate .Candidate.AvatarURL}}
+          <img src="{{.Candidate.AvatarURL}}" width="56" height="56" class="win95-inset" style="padding:2px;background:#fff;" alt="Avatar">
+        {{else}}
+          <div style="width:56px;height:56px;background:#000080;color:#fff;display:flex;align-items:center;justify-content:center;">
+            <span class="material-symbols-outlined" style="font-size:36px;">person</span>
+          </div>
+        {{end}}
+        <div>
+          <h3 style="margin:0 0 2px 0;font-size:18px;color:#000080;font-weight:bold;">
+            {{.App.CandidateName}}
+          </h3>
+          <div style="font-size:12px;color:#333;">
+            Отклик на: <b>{{.App.VacancyTitle}}</b> ({{.App.CompanyName}})
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="win-badge badge-stage-{{.App.Stage}}" style="font-size:12px;padding:3px 8px;">
+          {{stageLabel .App.Stage}}
+        </span>
+      </div>
+    </div>
+
+    <!-- Контактные данные -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:6px;margin-bottom:12px;">
+      <div class="win95-sunken-gray" style="padding:6px 8px;">
+        <div style="font-size:10px;color:#555;text-transform:uppercase;">Телефон:</div>
+        <div style="font-size:12px;font-weight:bold;color:#000080;margin-top:2px;">
+          {{if and .Candidate .Candidate.Phone}}{{.Candidate.Phone}}{{else}}Не указан{{end}}
+        </div>
+      </div>
+      <div class="win95-sunken-gray" style="padding:6px 8px;">
+        <div style="font-size:10px;color:#555;text-transform:uppercase;">Telegram связь:</div>
+        <div style="font-size:12px;font-weight:bold;color:#00629e;margin-top:2px;">
+          {{if and .Candidate .Candidate.Telegram}}
+            <a href="https://t.me/{{.Candidate.Telegram}}" target="_blank" style="color:#00629e;text-decoration:none;">@{{.Candidate.Telegram}}</a>
+          {{else}}
+            Не указан
+          {{end}}
+        </div>
+      </div>
+      <div class="win95-sunken-gray" style="padding:6px 8px;">
+        <div style="font-size:10px;color:#555;text-transform:uppercase;">Источник заявки:</div>
+        <div style="font-size:12px;font-weight:bold;color:#333;margin-top:2px;">
+          {{if eq .App.Source "recruiter_invite"}}Инвайт рекрутера{{else}}Прямой отклик{{end}}
+        </div>
+      </div>
+    </div>
+
+    {{if .App.ResumeID}}
+      <div class="win95-outset" style="padding:8px 10px;background:#dfdfdf;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:20px;color:#ba1a1a;">picture_as_pdf</span>
+          <span style="font-weight:bold;font-size:12px;">Прикрепленное резюме соискателя</span>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <a href="/recruiter/resumes/{{.App.ResumeID}}" class="win95-btn">Профиль резюме</a>
+          <a href="/resumes/download/{{.App.ResumeID}}" class="win95-btn win95-btn-primary">
+            <span class="material-symbols-outlined" style="font-size:14px;">download</span>
+            <span>Скачать файл</span>
+          </a>
+        </div>
+      </div>
+    {{end}}
+
+    <!-- Управление этапом кандидата -->
+    <fieldset class="win95-group" style="margin-bottom:12px;background:#c0c0c0;">
+      <legend class="win95-group-title">ПЕРЕВОД ПО ЭТАПАМ ВОРОНКИ НАЙМА:</legend>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;padding:6px 0;">
+        {{if eq .App.Stage "new"}}
+          <form method="POST" action="/recruiter/applications/{{.App.ID}}/advance" style="margin:0;">
+            <input type="hidden" name="stage" value="screening">
+            <button type="submit" class="win95-btn win95-btn-primary">
+              → Перевести на Скрининг
+            </button>
+          </form>
+        {{else if eq .App.Stage "screening"}}
+          <a href="/recruiter/interviews/schedule/{{.App.ID}}" class="win95-btn win95-btn-primary">
+            <span class="material-symbols-outlined" style="font-size:14px;">calendar_today</span>
+            <span>Назначить интервью</span>
+          </a>
+          <form method="POST" action="/recruiter/applications/{{.App.ID}}/advance" style="margin:0;">
+            <input type="hidden" name="stage" value="interview">
+            <button type="submit" class="win95-btn">
+              → Пропустить на этап Интервью
+            </button>
+          </form>
+        {{else if eq .App.Stage "interview"}}
+          <form method="POST" action="/recruiter/applications/{{.App.ID}}/advance" style="margin:0;">
+            <input type="hidden" name="stage" value="tech_interview">
+            <button type="submit" class="win95-btn win95-btn-primary">
+              → Перевести на Тех. этап
+            </button>
+          </form>
+        {{else if eq .App.Stage "tech_interview"}}
+          <form method="POST" action="/recruiter/applications/{{.App.ID}}/advance" style="margin:0;">
+            <input type="hidden" name="stage" value="offer">
+            <button type="submit" class="win95-btn win95-btn-primary">
+              → Выставить Оффер
+            </button>
+          </form>
+        {{else if eq .App.Stage "offer"}}
+          <form method="POST" action="/recruiter/applications/{{.App.ID}}/advance" style="margin:0;" onsubmit="return confirm('Нанять кандидата? Вакансия будет закрыта, остальные кандидаты отклонены.');">
+            <input type="hidden" name="stage" value="hired">
+            <button type="submit" class="win95-btn win95-btn-primary" style="background:#008000;">
+              🎉 Подтвердить наём (Hired)
+            </button>
+          </form>
+        {{else if eq .App.Stage "rejected"}}
+          <form method="POST" action="/recruiter/applications/{{.App.ID}}/advance" style="margin:0;">
+            <input type="hidden" name="stage" value="screening">
+            <input type="hidden" name="comment" value="Возврат кандидата из отказа">
+            <button type="submit" class="win95-btn win95-btn-primary">
+              ↺ Восстановить на этап скрининга
+            </button>
+          </form>
+        {{end}}
+
+        {{if and (ne .App.Stage "hired") (ne .App.Stage "rejected")}}
+          <form method="POST" action="/recruiter/applications/{{.App.ID}}/reject" style="margin:0;margin-left:auto;" onsubmit="return confirm('Отклонить кандидата?');">
+            <button type="submit" class="win95-btn" style="color:#ba1a1a;">
+              ✕ Отклонить кандидата
+            </button>
+          </form>
+        {{end}}
+      </div>
+    </fieldset>
+
+    <!-- История переходов -->
+    <fieldset class="win95-group">
+      <legend class="win95-group-title">ИСТОРИЯ ПЕРЕХОДОВ В ВОРОНКЕ:</legend>
+      {{if .History}}
+        <div style="display:flex;flex-direction:column;gap:4px;padding:4px 0;">
+          {{range .History}}
+          <div class="win95-sunken-gray" style="padding:6px 10px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px;">
+            <div>
+              <span class="win-badge badge-stage-{{.NewStage}}">{{stageLabel .NewStage}}</span>
+              {{if .Comment}}
+                <div style="font-size:11px;color:#333;margin-top:2px;">
+                  💬 {{.Comment}}
+                </div>
+              {{end}}
+            </div>
+            <div style="font-size:10px;color:#555;font-family:'Courier Prime',monospace;">
+              {{datetime .ChangedAt}}
+            </div>
+          </div>
+          {{end}}
+        </div>
+      {{else}}
+        <div style="color:#666;font-size:11px;padding:8px;">
+          Нет истории переходов.
+        </div>
+      {{end}}
+    </fieldset>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>APPLICATION_ID: #{{.App.ID}}</span>
+    <span>CURRENT_STAGE: {{.App.Stage}}</span>
+  </div>
+</div>
+{{end}}

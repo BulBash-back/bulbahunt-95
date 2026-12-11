@@ -1,0 +1,148 @@
+{{template "base" .}}
+
+{{define "title"}}CANDIDATES_DIRECTORY.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">group</span>
+      <span>CANDIDATES_DIRECTORY.EXE — База публичных резюме IT-специалистов [v4.2 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      АКТИВНЫХ АНКЕТ: <b style="color:#000080;">{{len .Resumes}}</b>
+    </div>
+    <div style="font-size:10px;color:#555;font-family:'Courier Prime',monospace;">
+      SORTING_ENGINE: ACTIVE
+    </div>
+  </div>
+
+  <!-- Фильтры поиска -->
+  <div style="padding:8px;">
+    <fieldset class="win95-group" style="background:#c0c0c0;">
+      <legend class="win95-group-title">Параметры поиска соискателей в базе агентства:</legend>
+      <form method="GET" action="/recruiter/resumes">
+        <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 1.5fr auto;gap:6px;align-items:end;">
+          <div>
+            <label style="display:block;font-size:10px;font-weight:bold;margin-bottom:2px;">Ключевые слова (стек, роль):</label>
+            <input type="text" name="search" class="win95-field w-full" placeholder="Например: Go, Python, Lead, Architect..." value="{{.Filter.Search}}">
+          </div>
+          <div>
+            <label style="display:block;font-size:10px;font-weight:bold;margin-bottom:2px;">Специализация:</label>
+            <select name="specialty_id" class="win95-field w-full">
+              <option value="">Все специальности / стеки</option>
+              {{range .Specialties}}
+                <option value="{{.ID}}" {{if eq $.Filter.SpecialtyID .ID}}selected{{end}}>{{.Name}}</option>
+              {{end}}
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:10px;font-weight:bold;margin-bottom:2px;">Опыт от (лет):</label>
+            <input type="number" name="experience_years" class="win95-field w-full" placeholder="Лет" value="{{if .Filter.Experience}}{{.Filter.Experience}}{{end}}">
+          </div>
+          <div>
+            <label style="display:block;font-size:10px;font-weight:bold;margin-bottom:2px;">Сортировка:</label>
+            <select name="sort_by" class="win95-field w-full">
+              <option value="date_desc" {{if eq .Filter.SortBy "date_desc"}}selected{{end}}>Сначала новые</option>
+              <option value="date_asc" {{if eq .Filter.SortBy "date_asc"}}selected{{end}}>Сначала старые</option>
+              <option value="exp_desc" {{if eq .Filter.SortBy "exp_desc"}}selected{{end}}>Опыт (убыв.)</option>
+              <option value="exp_asc" {{if eq .Filter.SortBy "exp_asc"}}selected{{end}}>Опыт (возр.)</option>
+              <option value="title_asc" {{if eq .Filter.SortBy "title_asc"}}selected{{end}}>По алфавиту (А–Я)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="submit" class="win95-btn win95-btn-primary" style="height:26px;">
+              <span class="material-symbols-outlined" style="font-size:14px;">search</span>
+              <span>Найти [Enter]</span>
+            </button>
+            <a href="/recruiter/resumes" class="win95-btn" style="height:26px;" title="Сбросить">
+              <span class="material-symbols-outlined" style="font-size:14px;">refresh</span>
+            </a>
+          </div>
+        </div>
+      </form>
+    </fieldset>
+  </div>
+
+  <!-- Карточки резюме соискателей -->
+  <div style="padding:0 8px 8px 8px;">
+    {{if .Resumes}}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:6px;">
+        {{range .Resumes}}
+        <div class="win95-inset" style="padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfdfdf;padding-bottom:4px;margin-bottom:4px;">
+              <span class="win-badge {{if eq .FileFormat "pdf"}}badge-stage-rejected{{else}}badge-stage-interview{{end}}">
+                .{{.FileFormat}}
+              </span>
+              <span class="win95-btn" style="font-size:10px;padding:1px 5px;cursor:default;">
+                {{if .SpecialtyName}}{{.SpecialtyName}}{{else}}Общее{{end}}
+              </span>
+            </div>
+
+            <h4 style="margin:0 0 2px 0;font-size:13px;">
+              <a href="/recruiter/resumes/{{.ID}}" style="color:#000080;font-weight:bold;text-decoration:none;">
+                {{.Title}}
+              </a>
+            </h4>
+            <div style="font-size:11px;font-weight:bold;color:#00629e;margin-bottom:4px;">
+              👤 {{.CandidateName}}
+            </div>
+
+            <div style="font-size:11px;color:#333;margin-bottom:6px;">
+              Опыт: <b>{{.ExperienceYears}} лет</b>
+            </div>
+
+            {{if .Skills}}
+              <div style="display:flex;flex-wrap:wrap;gap:2px;margin-bottom:6px;">
+                {{range .Skills}}
+                  <span class="win95-btn" style="font-size:9px;padding:1px 4px;cursor:default;">{{.Name}}</span>
+                {{end}}
+              </div>
+            {{end}}
+
+            {{if .Summary}}
+              <p style="font-size:11px;color:#555;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                {{.Summary}}
+              </p>
+            {{end}}
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dfdfdf;padding-top:6px;gap:4px;">
+            <a href="/resumes/download/{{.ID}}" class="win95-btn" style="padding:2px 8px;font-size:11px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">download</span>
+              <span>.PDF</span>
+            </a>
+            <a href="/recruiter/resumes/{{.ID}}" class="win95-btn win95-btn-primary" style="padding:2px 10px;font-size:11px;">
+              <span>Карточка кандидата →</span>
+            </a>
+          </div>
+        </div>
+        {{end}}
+      </div>
+    {{else}}
+      <div class="win95-inset" style="padding:40px;text-align:center;color:#666;">
+        <div style="font-size:32px;margin-bottom:8px;">👥</div>
+        <div style="font-weight:bold;font-size:14px;color:#000080;">Резюме по заданным критериям не найдены</div>
+        <div style="font-size:11px;margin-top:4px;">Попробуйте изменить поисковый запрос или фильтр опыта.</div>
+      </div>
+    {{end}}
+  </div>
+
+  <!-- Статусбар -->
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>QUERY_RESULT: {{len .Resumes}} MATCHES</span>
+    <span>PUBLIC_DATABASE: VERIFIED</span>
+  </div>
+</div>
+{{end}}

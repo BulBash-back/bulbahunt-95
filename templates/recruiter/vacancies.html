@@ -1,0 +1,102 @@
+{{template "base" .}}
+
+{{define "title"}}VACANCY_LEDGER.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">assignment</span>
+      <span>VACANCY_LEDGER.EXE — Реестр вакансий в работе [v4.2 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
+    <div style="display:flex;gap:4px;">
+      <a href="/recruiter/vacancies?status=open" class="win95-btn {{if eq .Filter "open"}}win95-btn-primary{{end}}">Открытые</a>
+      <a href="/recruiter/vacancies?status=closed" class="win95-btn {{if eq .Filter "closed"}}win95-btn-primary{{end}}">Закрытые</a>
+      <a href="/recruiter/vacancies" class="win95-btn {{if eq .Filter ""}}win95-btn-primary{{end}}">Все ({{len .Vacancies}})</a>
+    </div>
+
+    <a href="/recruiter/vacancies/create" class="win95-btn win95-btn-primary">
+      <span class="material-symbols-outlined" style="font-size:14px;">add_circle</span>
+      <span>+ Создать вакансию</span>
+    </a>
+  </div>
+
+  <!-- Таблица вакансий -->
+  <div class="win95-inset" style="margin:4px;overflow-x:auto;">
+    {{if .Vacancies}}
+      <table class="win95-table">
+        <thead>
+          <tr>
+            <th>Название вакансии</th>
+            <th>Работодатель</th>
+            <th>Специализация</th>
+            <th>Зарплата</th>
+            <th>Статус</th>
+            <th>Создана</th>
+            <th style="text-align:right;">Воронка и действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Vacancies}}
+          <tr>
+            <td>
+              <div style="font-weight:bold;color:#000080;">{{.Title}}</div>
+              <div style="font-size:10px;color:#555;">
+                {{if eq .WorkFormat "remote"}}🌐 Удаленно{{else if eq .WorkFormat "hybrid"}}🏢 Гибрид{{else}}🏢 Офис{{end}} · {{.Location}}
+              </div>
+            </td>
+            <td style="font-weight:bold;color:#00629e;">{{.CompanyName}}</td>
+            <td>
+              <span class="win-badge badge-stage-new">{{.SpecialtyName}}</span>
+            </td>
+            <td style="font-family:'Courier Prime',monospace;font-weight:bold;color:#006925;">
+              {{salary .SalaryMin .SalaryMax}}
+            </td>
+            <td>
+              <span class="win-badge {{if eq .Status "open"}}badge-stage-hired{{else if eq .Status "closed"}}badge-stage-rejected{{else}}badge-stage-screening{{end}}">
+                {{.Status}}
+              </span>
+            </td>
+            <td style="font-family:'Courier Prime',monospace;font-size:11px;">
+              {{date .CreatedAt}}
+            </td>
+            <td style="text-align:right;">
+              <a href="/recruiter/vacancies/{{.ID}}/pipeline" class="win95-btn win95-btn-primary" style="padding:2px 8px;">
+                <span class="material-symbols-outlined" style="font-size:13px;">view_kanban</span>
+                <span>Канбан [F2]</span>
+              </a>
+              <a href="/recruiter/vacancies/{{.ID}}/edit" class="win95-btn" style="padding:2px 6px;" title="Редактировать">
+                <span class="material-symbols-outlined" style="font-size:13px;">edit</span>
+              </a>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    {{else}}
+      <div style="padding:40px;text-align:center;color:#666;">
+        <div style="font-size:32px;margin-bottom:8px;">📋</div>
+        <div style="font-weight:bold;font-size:14px;color:#000080;">Вакансий в данном статусе не найдено</div>
+        <div style="margin-top:12px;">
+          <a href="/recruiter/vacancies/create" class="win95-btn win95-btn-primary">+ Создать вакансию</a>
+        </div>
+      </div>
+    {{end}}
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>VACANCIES_COUNT: {{len .Vacancies}}</span>
+    <span>FILTER: {{.Filter}}</span>
+  </div>
+</div>
+{{end}}

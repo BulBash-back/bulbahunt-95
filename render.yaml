@@ -1,0 +1,22 @@
+databases:
+  - name: bulvahunt-db
+    databaseName: recruitment
+    user: app
+    plan: free
+
+services:
+  - type: web
+    name: bulvahunt-95
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bulvahunt-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "5"

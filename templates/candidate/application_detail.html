@@ -1,0 +1,123 @@
+{{template "base" .}}
+
+{{define "title"}}Отклик: {{.App.VacancyTitle}} — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:850px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">receipt_long</span>
+      <span class="truncate">APPLICATION_VIEWER.EXE — [Отклик #{{.App.ID}}: {{.App.VacancyTitle}}]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/candidate/applications'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/candidate/applications'">✕</button>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <a href="/candidate/applications" class="win95-btn" style="text-decoration:none;">
+      ← Назад ко всем откликам
+    </a>
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      APP_ID: <b style="color:#000080;">#{{.App.ID}}</b>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:14px;margin:3px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;border-bottom:1px solid #c0c0c0;padding-bottom:10px;margin-bottom:10px;">
+      <div>
+        <h3 style="margin:0 0 2px 0;font-size:18px;color:#000080;font-weight:bold;">
+          {{.App.VacancyTitle}}
+        </h3>
+        <div style="font-size:12px;font-weight:bold;color:#333;">
+          🏢 {{.App.CompanyName}}
+        </div>
+      </div>
+      <div>
+        <span class="win-badge badge-stage-{{.App.Stage}}" style="font-size:12px;padding:3px 8px;">
+          {{.App.StageLabel}}
+        </span>
+      </div>
+    </div>
+
+    <!-- Метаданные отклика -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:6px;margin-bottom:12px;">
+      <div class="win95-sunken-gray" style="padding:6px 8px;">
+        <div style="font-size:10px;color:#555;text-transform:uppercase;">Зарплатная вилка:</div>
+        <div style="font-size:13px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;margin-top:2px;">
+          {{salary .App.SalaryMin .App.SalaryMax}}
+        </div>
+      </div>
+      <div class="win95-sunken-gray" style="padding:6px 8px;">
+        <div style="font-size:10px;color:#555;text-transform:uppercase;">Формат работы:</div>
+        <div style="font-size:12px;font-weight:bold;color:#000080;margin-top:2px;">
+          {{if eq .App.WorkFormat "remote"}}🌐 Удаленно{{else if eq .App.WorkFormat "hybrid"}}🏢 Гибрид{{else}}🏢 Офис{{end}}
+        </div>
+      </div>
+      <div class="win95-sunken-gray" style="padding:6px 8px;">
+        <div style="font-size:10px;color:#555;text-transform:uppercase;">Рекрутер агентства:</div>
+        <div style="font-size:12px;font-weight:bold;color:#333;margin-top:2px;">
+          {{if .App.RecruiterName}}{{.App.RecruiterName}}{{else}}Назначен агентством{{end}}
+        </div>
+      </div>
+    </div>
+
+    {{if eq .App.Stage "rejected"}}
+      <div class="win95-outset" style="padding:8px 10px;background:#ffdad6;border:1px solid #ba1a1a;margin-bottom:12px;">
+        <div style="font-weight:bold;color:#ba1a1a;display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:18px;">cancel</span>
+          <span>По данному отклику получен отказ</span>
+        </div>
+        <div style="font-size:11px;color:#444;margin-top:4px;">
+          {{if .App.RejectionReason}}{{.App.RejectionReason}}{{else}}Рекрутер не оставил дополнительного комментария.{{end}}
+        </div>
+      </div>
+    {{else if eq .App.Stage "hired"}}
+      <div class="win95-outset" style="padding:8px 10px;background:#dcfce7;border:1px solid #008000;margin-bottom:12px;">
+        <div style="font-weight:bold;color:#008000;display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:18px;">military_tech</span>
+          <span>Поздравляем с успешным трудоустройством! 🎉</span>
+        </div>
+        <div style="font-size:11px;color:#333;margin-top:4px;">
+          Вы успешно прошли все этапы подбора и приняты на позицию. Вакансия закрыта в базе агентства.
+        </div>
+      </div>
+    {{end}}
+
+    <!-- История переходов по этапам -->
+    <fieldset class="win95-group">
+      <legend class="win95-group-title">ИСТОРИЯ ПЕРЕХОДОВ В ВОРОНКЕ (AUDIT_TRAIL):</legend>
+      {{if .History}}
+        <div style="display:flex;flex-direction:column;gap:6px;padding:4px 0;">
+          {{range .History}}
+          <div class="win95-sunken-gray" style="padding:6px 10px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px;">
+            <div>
+              <span class="win-badge badge-stage-{{.NewStage}}">{{stageLabel .NewStage}}</span>
+              {{if .Comment}}
+                <div style="font-size:11px;color:#333;margin-top:3px;font-style:italic;">
+                  💬 {{.Comment}}
+                </div>
+              {{end}}
+            </div>
+            <div style="font-size:10px;color:#555;font-family:'Courier Prime',monospace;">
+              {{datetime .ChangedAt}}
+            </div>
+          </div>
+          {{end}}
+        </div>
+      {{else}}
+        <div style="color:#666;font-size:11px;padding:8px;">
+          Отклик зарегистрирован и ожидает первого рассмотрения рекрутером.
+        </div>
+      {{end}}
+    </fieldset>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>STAGE: {{.App.Stage}}</span>
+    <span>SYNCHRONIZED: YES</span>
+  </div>
+</div>
+{{end}}

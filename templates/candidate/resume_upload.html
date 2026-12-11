@@ -1,0 +1,111 @@
+{{template "base" .}}
+
+{{define "title"}}RESUME_UPLOAD.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:700px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">upload_file</span>
+      <span>RESUME_UPLOAD_WIZARD.EXE — Загрузка резюме [PDF / DOCX]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/candidate/resumes'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/candidate/resumes'">✕</button>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:14px;margin:3px;">
+    <div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #c0c0c0;padding-bottom:10px;margin-bottom:12px;">
+      <div style="width:36px;height:36px;background:#000080;display:flex;align-items:center;justify-content:center;color:#fff;">
+        <span class="material-symbols-outlined" style="font-size:24px;">description</span>
+      </div>
+      <div>
+        <div style="font-size:14px;font-weight:bold;color:#000080;">Мастер загрузки резюме соискателя</div>
+        <div style="font-size:11px;color:#555;">Заполните метаданные, выберите навыки и прикрепите файл резюме (до 5 МБ)</div>
+      </div>
+    </div>
+
+    <form method="POST" action="/candidate/resumes/upload" enctype="multipart/form-data">
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Название / Желаемая позиция в резюме *</label>
+        <input type="text" name="title" class="win95-field w-full" placeholder="например: Senior Go Backend Developer" required>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Специализация (категория):</label>
+          <select name="specialty_id" class="win95-field w-full">
+            <option value="">-- Выберите специализацию --</option>
+            {{range .Specialties}}
+              <option value="{{.ID}}">{{.Name}}</option>
+            {{end}}
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Опыт работы (лет):</label>
+          <input type="number" name="experience_years" class="win95-field w-full" value="0" min="0" max="50">
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Краткое резюме / Сопроводительный текст:</label>
+        <textarea name="summary" class="win95-field w-full" rows="3" placeholder="Расскажите о ключевых проектах, архитектурных решениях и достижениях..."></textarea>
+      </div>
+
+      <!-- Выбор навыков для привязки к резюме -->
+      <fieldset class="win95-group" style="margin-bottom:10px;background:#c0c0c0;">
+        <legend class="win95-group-title">НАВЫКИ И СТЕК В ЭТОМ РЕЗЮМЕ (ДЛЯ MATCH SCORE):</legend>
+        <div style="font-size:10px;color:#333;margin-bottom:6px;">
+          Отметьте технологии, которыми вы владеете. Они будут сопоставляться с вакансиями алгоритмом скоринга:
+        </div>
+        <div class="win95-inset" style="max-height:180px;overflow-y:auto;padding:6px;display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:4px;">
+          {{range .AllSkills}}
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#dfdfdf;padding:2px 4px;border:1px solid #c0c0c0;">
+            <label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:11px;margin:0;flex:1;" class="truncate">
+              <input type="checkbox" name="skill_ids" value="{{.ID}}" id="sk_{{.ID}}">
+              <b class="truncate">{{.Name}}</b>
+            </label>
+            <select name="skill_level_{{.ID}}" class="win95-field" style="padding:1px;font-size:10px;margin-left:4px;">
+              <option value="junior">Junior</option>
+              <option value="mid" selected>Mid</option>
+              <option value="senior">Senior</option>
+            </select>
+          </div>
+          {{end}}
+        </div>
+      </fieldset>
+
+      <!-- Выбор файла -->
+      <div style="margin-bottom:10px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Файл резюме * (PDF или DOCX, до 5 МБ):</label>
+        <input type="file" name="resume_file" class="win95-field w-full" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required style="padding:6px;">
+      </div>
+
+      <div style="margin-bottom:12px;background:#dfdfdf;padding:6px;border:1px solid #808080;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:bold;">
+          <input type="checkbox" name="is_public" id="isPublicCheck" checked>
+          <span>Сделать резюме публичным для рекрутеров агентства</span>
+        </label>
+        <div style="font-size:10px;color:#555;margin-left:20px;margin-top:2px;">
+          Рекрутеры смогут находить ваше резюме в общей базе и приглашать на релевантные вакансии.
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c0c0c0;padding-top:10px;">
+        <a href="/candidate/resumes" class="win95-btn">← Отмена</a>
+        <button type="submit" class="win95-btn win95-btn-primary" style="padding:5px 20px;">
+          <span class="material-symbols-outlined" style="font-size:16px;">upload</span>
+          <span>Загрузить резюме [OK]</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>FILE_LIMIT: 5.0 MB</span>
+    <span>SECURITY: MIME_CHECK_ACTIVE</span>
+  </div>
+</div>
+{{end}}

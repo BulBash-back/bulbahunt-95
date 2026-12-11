@@ -1,0 +1,134 @@
+{{template "base" .}}
+
+{{define "title"}}RESUME_STORAGE.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<!-- Окно управления резюме соискателя -->
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">description</span>
+      <span style="letter-spacing:0.5px;">RESUME_STORAGE.EXE — Управление резюме соискателя [v4.0 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Тулбар -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
+    <div style="display:flex;gap:4px;">
+      <a href="/candidate/resumes/upload" class="win95-btn win95-btn-primary">
+        <span class="material-symbols-outlined" style="font-size:14px;">upload_file</span>
+        <span>+ Загрузить резюме (PDF/DOCX)</span>
+      </a>
+      <a href="/candidate/dashboard" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;">desktop_windows</span>
+        <span>Рабочий стол</span>
+      </a>
+    </div>
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      ФАЙЛОВ В БАЗЕ: <b style="color:#000080;">{{len .Resumes}}</b>
+    </div>
+  </div>
+
+  <!-- Список резюме -->
+  <div style="padding:8px;">
+    {{if .Resumes}}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:8px;">
+        {{range .Resumes}}
+        <div class="win95-inset" style="padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+          <div>
+            <!-- Верхняя строка карточки резюме -->
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfdfdf;padding-bottom:6px;margin-bottom:6px;">
+              <span class="win-badge {{if eq .FileFormat "pdf"}}badge-stage-rejected{{else}}badge-stage-interview{{end}}">
+                .{{.FileFormat | printf "%s" }}
+              </span>
+
+              <form method="POST" action="/candidate/resumes/{{.ID}}/toggle-public" style="margin:0;">
+                <button type="submit" class="win95-btn" style="font-size:10px;padding:1px 6px;">
+                  {{if .IsPublic}}
+                    <span style="color:#008000;font-weight:bold;">● Публичное</span>
+                  {{else}}
+                    <span style="color:#777;">○ Скрыто</span>
+                  {{end}}
+                </button>
+              </form>
+            </div>
+
+            <!-- Название и специализация -->
+            <h4 style="margin:0 0 4px 0;font-size:14px;color:#000080;font-weight:bold;">
+              {{.Title}}
+            </h4>
+
+            {{if .SpecialtyName}}
+              <div style="font-size:11px;font-weight:bold;color:#555;margin-bottom:4px;">
+                Категория: <span class="win95-btn" style="padding:1px 6px;font-size:10px;cursor:default;">{{.SpecialtyName}}</span>
+              </div>
+            {{end}}
+
+            <div style="font-size:11px;color:#333;margin-bottom:6px;">
+              Опыт работы: <b>{{.ExperienceYears}} лет</b>
+            </div>
+
+            <!-- Навыки привязанные к резюме -->
+            {{if .Skills}}
+              <div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;">
+                {{range .Skills}}
+                  <span class="win95-btn" style="padding:1px 5px;font-size:10px;cursor:default;">
+                    <b style="color:#000080;">{{.Name}}</b>
+                    <small style="color:#006925;">({{.Level}})</small>
+                  </span>
+                {{end}}
+              </div>
+            {{end}}
+
+            {{if .Summary}}
+              <p style="font-size:11px;color:#444;line-height:1.4;margin:0 0 6px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                {{.Summary}}
+              </p>
+            {{end}}
+
+            <div style="font-size:10px;color:#777;font-family:'Courier Prime',monospace;">
+              Загружено: {{date .CreatedAt}}
+            </div>
+          </div>
+
+          <!-- Нижняя панель действий -->
+          <div style="display:flex;gap:4px;border-top:1px solid #dfdfdf;padding-top:6px;">
+            <a href="/resumes/download/{{.ID}}" class="win95-btn win95-btn-primary" style="flex:1;justify-content:center;">
+              <span class="material-symbols-outlined" style="font-size:14px;">download</span>
+              <span>Скачать .{{.FileFormat}}</span>
+            </a>
+
+            <form method="POST" action="/candidate/resumes/{{.ID}}/delete" onsubmit="return confirm('Удалить резюме?');" style="margin:0;">
+              <button type="submit" class="win95-btn" style="padding:2px 8px;color:#ba1a1a;" title="Удалить резюме">
+                <span class="material-symbols-outlined" style="font-size:14px;">delete</span>
+              </button>
+            </form>
+          </div>
+        </div>
+        {{end}}
+      </div>
+    {{else}}
+      <div class="win95-inset" style="padding:40px;text-align:center;color:#666;">
+        <div style="font-size:32px;margin-bottom:8px;">📄</div>
+        <div style="font-weight:bold;font-size:14px;color:#000080;">У вас ещё нет загруженных резюме</div>
+        <div style="font-size:11px;margin-top:4px;">Загрузите файл формата PDF или DOCX, чтобы откликаться на вакансии и попадать в базу специалистов.</div>
+        <div style="margin-top:12px;">
+          <a href="/candidate/resumes/upload" class="win95-btn win95-btn-primary">+ Загрузить первое резюме</a>
+        </div>
+      </div>
+    {{end}}
+  </div>
+
+  <!-- Статусбар -->
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>CANDIDATE_RESUME_POOL</span>
+    <span>SECURITY_VERIFIED: YES</span>
+  </div>
+</div>
+{{end}}

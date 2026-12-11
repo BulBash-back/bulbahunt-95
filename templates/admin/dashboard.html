@@ -1,0 +1,160 @@
+{{template "base" .}}
+
+{{define "title"}}ADMIN_DASHBOARD.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<!-- Главное окно администратора -->
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">space_dashboard</span>
+      <span>ADMIN_DASHBOARD.EXE — [МОНИТОРИНГ БД, KPI РЕКРУТЕРОВ И СИСТЕМНЫЙ СТАТУС // v4.2 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Меню и тулбар -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
+    <div style="display:flex;gap:4px;">
+      <a href="/admin" class="win95-btn win95-btn-primary">
+        <span class="material-symbols-outlined" style="font-size:14px;">sync</span>
+        <span>Обновить метрики</span>
+      </a>
+      <a href="/admin/users" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;color:#000080;">group</span>
+        <span>Пользователи [F2]</span>
+      </a>
+      <a href="/admin/audit-log" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;color:#00629e;">verified_user</span>
+        <span>Аудит-лог [F8]</span>
+      </a>
+    </div>
+
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      CLUSTER: <b style="color:#008000;">PGX_17_PROD</b> · PRIVILEGES: <b style="color:#ba1a1a;">SUPERADMIN</b>
+    </div>
+  </div>
+
+  <!-- Плашки метрик (4 Sunken Panels из vw_dashboard_stats) -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:4px;padding:4px;">
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Открытые вакансии</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">{{.Stats.OpenVacancies}}</span>
+        <span class="win-badge badge-stage-new">в агентстве</span>
+      </div>
+      <div style="font-size:10px;color:#008000;font-family:'Courier Prime',monospace;">● ACTIVE_LEDGER</div>
+    </div>
+
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Активные кандидаты</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#00629e;font-family:'Courier Prime',monospace;">{{.Stats.ActiveCandidates}}</span>
+        <span class="win-badge badge-stage-tech_interview">воронка</span>
+      </div>
+      <div style="font-size:10px;color:#00629e;font-family:'Courier Prime',monospace;">PIPELINE_OK</div>
+    </div>
+
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Публичные резюме</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">{{.Stats.PublicResumes}}</span>
+        <span class="win-badge badge-stage-offer">база</span>
+      </div>
+      <div style="font-size:10px;color:#006925;font-family:'Courier Prime',monospace;">MATCH_READY</div>
+    </div>
+
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Трудоустройств в месяце</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#b45309;font-family:'Courier Prime',monospace;">{{.Stats.HiresThisMonth}}</span>
+        <span class="win-badge badge-stage-hired">HIRED 🎉</span>
+      </div>
+      <div style="font-size:10px;color:#b45309;font-family:'Courier Prime',monospace;">KPI_ACHIEVED</div>
+    </div>
+  </div>
+
+  <!-- Рабочая область: KPI рекрутеров слева + Аудит-лог справа -->
+  <div style="display:grid;grid-template-columns:2fr 1.2fr;gap:6px;padding:4px;">
+    
+    <!-- KPI рекрутеров (vw_recruiter_kpi) -->
+    <div class="win95-outset" style="padding:2px;display:flex;flex-direction:column;">
+      <div class="win95-titlebar" style="background:#000080;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:14px;">military_tech</span>
+          <span>RECRUITER_KPI_MONITOR (VIEW vw_recruiter_kpi)</span>
+        </div>
+        <a href="/admin/analytics" class="win95-btn" style="padding:1px 6px;font-size:10px;text-decoration:none;">Аналитика →</a>
+      </div>
+
+      <div class="win95-inset" style="overflow-x:auto;min-height:240px;">
+        <table class="win95-table">
+          <thead>
+            <tr>
+              <th>Рекрутер</th>
+              <th>Всего вакансий</th>
+              <th>Закрыто</th>
+              <th>Трудоустройств</th>
+              <th>Ср. время закрытия</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .KPIs}}
+            <tr>
+              <td style="font-weight:bold;color:#000080;">{{.RecruiterName}}</td>
+              <td style="font-family:'Courier Prime',monospace;">{{.TotalVacancies}}</td>
+              <td><span class="win-badge badge-stage-hired">{{.ClosedVacancies}}</span></td>
+              <td style="font-weight:bold;font-family:'Courier Prime',monospace;color:#006925;">{{.TotalHires}}</td>
+              <td style="font-family:'Courier Prime',monospace;">
+                {{if gt .AvgDaysToClose 0.0}}{{.AvgDaysToClose}} дн.{{else}}—{{end}}
+              </td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Последние записи аудита -->
+    <div class="win95-outset" style="padding:2px;display:flex;flex-direction:column;">
+      <div class="win95-titlebar" style="background:#00629e;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:14px;">verified_user</span>
+          <span>SYS_AUDIT_STREAM</span>
+        </div>
+        <a href="/admin/audit-log" class="win95-btn" style="padding:1px 6px;font-size:10px;">Полный лог →</a>
+      </div>
+
+      <div class="win95-inset" style="padding:4px;overflow-y:auto;max-height:280px;">
+        {{if .RecentLogs}}
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            {{range .RecentLogs}}
+            <div style="background:#dfdfdf;padding:5px 6px;border:1px solid #808080;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+                <span class="win-badge badge-stage-tech_interview">{{.Action}}</span>
+                <span style="font-size:10px;color:#555;font-family:'Courier Prime',monospace;">{{datetime .PerformedAt}}</span>
+              </div>
+              <div class="truncate" style="font-size:11px;">
+                <b>{{.UserEmail}}</b>: {{.EntityType}} #{{.EntityID}}
+              </div>
+            </div>
+            {{end}}
+          </div>
+        {{else}}
+          <div style="color:#666;font-size:11px;padding:16px;text-align:center;">Записей пока нет</div>
+        {{end}}
+      </div>
+    </div>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>CORE_AUDIT: RUNNING</span>
+    <span>POSTGRESQL_17: ONLINE</span>
+  </div>
+</div>
+{{end}}

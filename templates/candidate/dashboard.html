@@ -1,0 +1,248 @@
+{{template "base" .}}
+
+{{define "title"}}CANDIDATE_DESKTOP.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<!-- Главное окно рабочего стола соискателя -->
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">desktop_windows</span>
+      <span style="letter-spacing:0.5px;">CANDIDATE_DESKTOP.EXE — [Рабочий стол соискателя: {{.Candidate.FirstName}} // v4.2 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Меню окна -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <div style="display:flex;gap:8px;">
+      <span style="cursor:pointer;"><u>Ф</u>айл</span>
+      <span style="cursor:pointer;"><u>В</u>ид</span>
+      <span style="cursor:pointer;"><u>С</u>коринг</span>
+      <span style="cursor:pointer;"><u>С</u>правка</span>
+    </div>
+    <div class="win95-sunken-gray" style="padding:1px 6px;font-family:'Courier Prime',monospace;font-size:10px;">
+      SESSION: <b style="color:#000080;">#CAND-{{.Candidate.ID}}</b>
+    </div>
+  </div>
+
+  <!-- Приветственный тулбар со статусом поиска -->
+  <div class="win95-sunken-gray" style="padding:8px 10px;margin:3px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:36px;height:36px;background:#000080;color:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span class="material-symbols-outlined" style="font-size:24px;">person</span>
+      </div>
+      <div>
+        <div style="font-size:14px;font-weight:bold;color:#000080;">
+          Здравствуйте, {{.Candidate.FirstName}}!
+        </div>
+        <div style="color:#555;font-size:11px;">
+          Статус поиска:
+          <span class="win-badge {{if eq .Candidate.Status "active"}}badge-stage-hired{{else if eq .Candidate.Status "passive"}}badge-stage-screening{{else}}badge-stage-new{{end}}">
+            {{if eq .Candidate.Status "active"}}● АКТИВНО ИЩУ РАБОТУ{{else if eq .Candidate.Status "passive"}}РАССМАТРИВАЮ ПРЕДЛОЖЕНИЯ{{else}}НЕ ИЩУ{{end}}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Быстрые действия -->
+    <div style="display:flex;gap:4px;flex-wrap:wrap;">
+      <a href="/candidate/vacancies" class="win95-btn win95-btn-primary">
+        <span class="material-symbols-outlined" style="font-size:14px;">travel_explore</span>
+        <span>Каталог вакансий</span>
+      </a>
+      <a href="/candidate/resumes/upload" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;color:#000080;">upload_file</span>
+        <span>Загрузить резюме</span>
+      </a>
+      <a href="/candidate/profile" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;">manage_accounts</span>
+        <span>Профиль</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Плашки метрик (Sunken Panels) -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:4px;padding:4px;">
+    <!-- Metric 1: Отклики -->
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Активных откликов</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">{{len .Applications}}</span>
+        <span class="win-badge badge-stage-new">воронка</span>
+      </div>
+      <div style="font-size:10px;color:#008000;font-family:'Courier Prime',monospace;">● PIPELINE_ONLINE</div>
+    </div>
+
+    <!-- Metric 2: Резюме -->
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Загружено резюме</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">{{len .Resumes}}</span>
+        <span class="win-badge badge-stage-offer">PDF / DOCX</span>
+      </div>
+      <div style="font-size:10px;color:#555;font-family:'Courier Prime',monospace;">PARSED_OK</div>
+    </div>
+
+    <!-- Metric 3: Навыки -->
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Ключевых навыков</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">{{len .Skills}}</span>
+        <span class="win-badge badge-stage-tech_interview">Match Engine</span>
+      </div>
+      <div style="font-size:10px;color:#006925;font-family:'Courier Prime',monospace;">VERIFIED</div>
+    </div>
+
+    <!-- Metric 4: Статус системы -->
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Подбор персонала</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:16px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">АВТОМАТ</span>
+      </div>
+      <div style="font-size:10px;color:#000080;font-family:'Courier Prime',monospace;">Match Score Active</div>
+    </div>
+  </div>
+
+  <!-- Рабочая область: Таблица откликов слева + Резюме/Навыки справа -->
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;padding:4px;">
+    
+    <!-- Левая колонка: Текущие отклики (Канбан-реестр) -->
+    <div class="win95-outset" style="padding:2px;display:flex;flex-direction:column;">
+      <div class="win95-titlebar" style="background:#000080;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:14px;">send</span>
+          <span>APPLICATIONS_REGISTRY.DAT — Мои отклики ({{len .Applications}})</span>
+        </div>
+        <a href="/candidate/applications" class="win95-btn" style="padding:1px 6px;font-size:10px;text-decoration:none;">Все отклики →</a>
+      </div>
+
+      <div class="win95-inset" style="overflow-x:auto;min-height:220px;">
+        {{if .Applications}}
+          <table class="win95-table">
+            <thead>
+              <tr>
+                <th>Вакансия</th>
+                <th>Компания</th>
+                <th>Этап воронки</th>
+                <th>Собеседование</th>
+                <th style="text-align:right;">Действие</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{range .Applications}}
+              <tr>
+                <td>
+                  <a href="/candidate/applications/{{.ID}}" style="font-weight:bold;color:#000080;text-decoration:none;display:block;">{{.VacancyTitle}}</a>
+                  <div style="font-size:10px;color:#555;font-family:'Courier Prime',monospace;">{{salary .SalaryMin .SalaryMax}}</div>
+                </td>
+                <td style="font-weight:bold;">{{.CompanyName}}</td>
+                <td>
+                  <span class="win-badge badge-stage-{{.Stage}}">{{.StageLabel}}</span>
+                </td>
+                <td>
+                  {{if .NextInterviewAt}}
+                    <div style="color:#000080;font-weight:bold;font-size:11px;display:flex;align-items:center;gap:4px;">
+                      <span class="material-symbols-outlined" style="font-size:14px;">event</span>
+                      <span>{{datetime .NextInterviewAt}}</span>
+                    </div>
+                  {{else}}
+                    <span style="color:#777;">—</span>
+                  {{end}}
+                </td>
+                <td style="text-align:right;">
+                  <a href="/candidate/applications/{{.ID}}" class="win95-btn" style="padding:2px 8px;font-size:11px;">
+                    Детали [F4]
+                  </a>
+                </td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        {{else}}
+          <div style="padding:30px;text-align:center;color:#666;">
+            <div style="font-size:24px;margin-bottom:6px;">📭</div>
+            <div style="font-weight:bold;">У вас пока нет активных откликов</div>
+            <div style="font-size:11px;margin-top:4px;">Выберите подходящую позицию в каталоге вакансий и отправьте резюме.</div>
+            <div style="margin-top:10px;">
+              <a href="/candidate/vacancies" class="win95-btn win95-btn-primary">Перейти в каталог вакансий</a>
+            </div>
+          </div>
+        {{end}}
+      </div>
+    </div>
+
+    <!-- Правая колонка: Резюме и Ключевые навыки -->
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      
+      <!-- Окно резюме -->
+      <div class="win95-outset" style="padding:2px;">
+        <div class="win95-titlebar" style="background:#00629e;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="material-symbols-outlined" style="font-size:14px;">description</span>
+            <span>RESUME_FILES ({{len .Resumes}})</span>
+          </div>
+          <a href="/candidate/resumes/upload" class="win95-btn" style="padding:1px 6px;font-size:10px;">+ Загрузить</a>
+        </div>
+        
+        <div class="win95-inset" style="padding:6px;max-height:160px;overflow-y:auto;">
+          {{if .Resumes}}
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              {{range .Resumes}}
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:4px;border-bottom:1px solid #dfdfdf;">
+                <div class="truncate" style="margin-right:6px;">
+                  <div style="font-weight:bold;font-size:11px;" class="truncate">{{.Title}}</div>
+                  <div style="font-size:10px;color:#555;font-family:'Courier Prime',monospace;">
+                    .{{.FileFormat}} · {{if .IsPublic}}<span style="color:#008000;font-weight:bold;">Публичное</span>{{else}}<span style="color:#777;">Скрыто</span>{{end}}
+                  </div>
+                </div>
+                <a href="/resumes/download/{{.ID}}" class="win95-btn" style="padding:2px 6px;" title="Скачать файл">
+                  <span class="material-symbols-outlined" style="font-size:14px;">download</span>
+                </a>
+              </div>
+              {{end}}
+            </div>
+          {{else}}
+            <div style="color:#666;font-size:11px;padding:8px;text-align:center;">
+              Резюме не загружены. Загрузите PDF или DOCX файл.
+            </div>
+          {{end}}
+        </div>
+      </div>
+
+      <!-- Окно подтвержденных навыков -->
+      <div class="win95-outset" style="padding:2px;">
+        <div class="win95-titlebar" style="background:#006925;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="material-symbols-outlined" style="font-size:14px;">verified</span>
+            <span>SKILLS_MATRIX</span>
+          </div>
+          <a href="/candidate/resumes" class="win95-btn" style="padding:1px 6px;font-size:10px;">Резюме</a>
+        </div>
+        
+        <div class="win95-inset" style="padding:6px;">
+          {{if .Skills}}
+            <div style="display:flex;flex-wrap:wrap;gap:3px;">
+              {{range .Skills}}
+              <span class="win95-btn" style="font-size:10px;padding:2px 6px;cursor:default;">
+                <b style="color:#000080;">{{.Name}}</b> <span style="color:#006925;">[{{.Level}}]</span>
+              </span>
+              {{end}}
+            </div>
+          {{else}}
+            <div style="color:#666;font-size:11px;padding:8px;text-align:center;">
+              Навыки привязываются к вашим резюме для расчета Match Score.
+            </div>
+          {{end}}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{{end}}

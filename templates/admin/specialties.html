@@ -1,0 +1,78 @@
+{{template "base" .}}
+
+{{define "title"}}Специализации — Админ-панель — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:800px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">work_outline</span>
+      <span>DICTIONARY_SPECIALTIES.EXE — Категории специализаций</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <div>
+      <a href="/admin/skills" class="win95-btn" style="text-decoration:none;font-size:11px;">
+        ← К навыкам
+      </a>
+    </div>
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      TOTAL_SPECIALTIES: {{len .Specialties}}
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div style="padding:10px;">
+    <fieldset class="win95-group" style="margin-bottom:12px;">
+      <legend class="win95-group-title">
+        <span class="material-symbols-outlined" style="font-size:13px;vertical-align:middle;color:#000080;">add_box</span>
+        СОЗДАТЬ КАТЕГОРИЮ СПЕЦИАЛИЗАЦИИ
+      </legend>
+      <form method="POST" action="/admin/specialties/create" style="display:flex;gap:8px;align-items:center;padding:4px 0;">
+        <input type="text" name="name" class="win95-field" style="flex:1;" placeholder="например: Backend Go, DevOps / SRE, Data Engineer, QA Automation" required>
+        <button type="submit" class="win95-btn win95-btn-primary" style="height:26px;padding:0 14px;">
+          <span class="material-symbols-outlined" style="font-size:14px;">add</span>
+          <span>Создать [Enter]</span>
+        </button>
+      </form>
+    </fieldset>
+
+    <fieldset class="win95-group">
+      <legend class="win95-group-title">РЕЕСТР СПЕЦИАЛИЗАЦИЙ (ВСЕГО: {{len .Specialties}})</legend>
+      <table class="win95-table">
+        <thead>
+          <tr>
+            <th style="width:60px;">ID</th>
+            <th>Специализация / Направление</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Specialties}}
+          <tr>
+            <td style="font-family:'Courier Prime',monospace;color:#555;">#{{.ID}}</td>
+            <td style="font-weight:bold;color:#000080;">{{.Name}}</td>
+          </tr>
+          {{else}}
+          <tr>
+            <td colspan="2" style="text-align:center;padding:16px;color:#777;">Нет записей</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </fieldset>
+  </div>
+
+  <!-- Status Bar -->
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>TABLE: SPECIALTIES</span>
+    <span>STATUS: READY</span>
+  </div>
+</div>
+{{end}}

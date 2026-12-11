@@ -1,0 +1,133 @@
+{{template "base" .}}
+
+{{define "title"}}USER_PROFILE.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:760px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">manage_accounts</span>
+      <span>USER_PROFILE_CONFIG.EXE — [Настройки профиля соискателя]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/candidate/dashboard'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/candidate/dashboard'">✕</button>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:14px;margin:3px;">
+    <form method="POST" action="/candidate/profile" enctype="multipart/form-data">
+      
+      <!-- Секция Аватарки -->
+      <fieldset class="win95-group" style="margin-bottom:12px;background:#c0c0c0;">
+        <legend class="win95-group-title">АВАТАР ПРОФИЛЯ И ЦИФРОВОЙ ОБРАЗ:</legend>
+        
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <img src="{{if .Candidate.AvatarURL}}{{.Candidate.AvatarURL}}{{else}}/static/avatars/avatar_1.svg{{end}}" 
+               id="avatarPreview" width="64" height="64" class="win95-inset" style="padding:2px;background:#fff;" alt="Avatar">
+          <div>
+            <div style="font-weight:bold;font-size:12px;color:#000080;">Выберите системный аватар или загрузите изображение</div>
+            <div style="font-size:10px;color:#555;">Поддерживаются PNG, JPG, SVG до 2 МБ</div>
+          </div>
+        </div>
+
+        <!-- 6 Пресетов аватаров -->
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <label class="win95-btn" style="flex-direction:column;padding:4px;cursor:pointer;">
+            <input type="radio" name="avatar_preset" value="/static/avatars/avatar_1.svg" style="display:none;" onchange="document.getElementById('avatarPreview').src = this.value">
+            <img src="/static/avatars/avatar_1.svg" width="36" height="36" alt="Avatar 1">
+            <span style="font-size:9px;color:#555;margin-top:2px;">Стиль 1</span>
+          </label>
+          <label class="win95-btn" style="flex-direction:column;padding:4px;cursor:pointer;">
+            <input type="radio" name="avatar_preset" value="/static/avatars/avatar_2.svg" style="display:none;" onchange="document.getElementById('avatarPreview').src = this.value">
+            <img src="/static/avatars/avatar_2.svg" width="36" height="36" alt="Avatar 2">
+            <span style="font-size:9px;color:#555;margin-top:2px;">Стиль 2</span>
+          </label>
+          <label class="win95-btn" style="flex-direction:column;padding:4px;cursor:pointer;">
+            <input type="radio" name="avatar_preset" value="/static/avatars/avatar_3.svg" style="display:none;" onchange="document.getElementById('avatarPreview').src = this.value">
+            <img src="/static/avatars/avatar_3.svg" width="36" height="36" alt="Avatar 3">
+            <span style="font-size:9px;color:#555;margin-top:2px;">Стиль 3</span>
+          </label>
+          <label class="win95-btn" style="flex-direction:column;padding:4px;cursor:pointer;">
+            <input type="radio" name="avatar_preset" value="/static/avatars/avatar_4.svg" style="display:none;" onchange="document.getElementById('avatarPreview').src = this.value">
+            <img src="/static/avatars/avatar_4.svg" width="36" height="36" alt="Avatar 4">
+            <span style="font-size:9px;color:#555;margin-top:2px;">Стиль 4</span>
+          </label>
+          <label class="win95-btn" style="flex-direction:column;padding:4px;cursor:pointer;">
+            <input type="radio" name="avatar_preset" value="/static/avatars/avatar_5.svg" style="display:none;" onchange="document.getElementById('avatarPreview').src = this.value">
+            <img src="/static/avatars/avatar_5.svg" width="36" height="36" alt="Avatar 5">
+            <span style="font-size:9px;color:#555;margin-top:2px;">Стиль 5</span>
+          </label>
+          <label class="win95-btn" style="flex-direction:column;padding:4px;cursor:pointer;">
+            <input type="radio" name="avatar_preset" value="/static/avatars/avatar_6.svg" style="display:none;" onchange="document.getElementById('avatarPreview').src = this.value">
+            <img src="/static/avatars/avatar_6.svg" width="36" height="36" alt="Avatar 6">
+            <span style="font-size:9px;color:#555;margin-top:2px;">Стиль 6</span>
+          </label>
+        </div>
+
+        <div style="border-top:1px solid #808080;padding-top:6px;">
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Загрузить свой файл изображения:</label>
+          <input type="file" name="avatar_file" class="win95-field" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+        </div>
+      </fieldset>
+
+      <!-- Персональные данные -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Имя *</label>
+          <input type="text" name="first_name" class="win95-field w-full" value="{{.Candidate.FirstName}}" required>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Фамилия *</label>
+          <input type="text" name="last_name" class="win95-field w-full" value="{{.Candidate.LastName}}" required>
+        </div>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Email (системный логин):</label>
+        <input type="text" class="win95-field w-full" style="background:#dfdfdf;" value="{{.Candidate.Email}}" readonly>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Телефон:</label>
+          <input type="text" name="phone" class="win95-field w-full" value="{{.Candidate.Phone}}" placeholder="+7 (999) 000-00-00">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Telegram (@username):</label>
+          <input type="text" name="telegram" class="win95-field w-full" value="{{.Candidate.Telegram}}" placeholder="@nickname">
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Город проживания:</label>
+          <input type="text" name="location" class="win95-field w-full" value="{{.Candidate.Location}}" placeholder="Москва">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Статус поиска работы:</label>
+          <select name="status" class="win95-field w-full">
+            <option value="active" {{if eq .Candidate.Status "active"}}selected{{end}}>🟢 Активно ищу работу</option>
+            <option value="passive" {{if eq .Candidate.Status "passive"}}selected{{end}}>🟡 Рассматриваю предложения</option>
+            <option value="not_looking" {{if eq .Candidate.Status "not_looking"}}selected{{end}}>⚪ Не ищу работу</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c0c0c0;padding-top:10px;">
+        <a href="/candidate/dashboard" class="win95-btn">← Отмена</a>
+        <button type="submit" class="win95-btn win95-btn-primary" style="padding:5px 20px;">
+          <span class="material-symbols-outlined" style="font-size:16px;">save</span>
+          <span>Сохранить профиль [OK]</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>PROFILE_STORAGE: OK</span>
+    <span>ENCRYPT: AES-GCM</span>
+  </div>
+</div>
+{{end}}

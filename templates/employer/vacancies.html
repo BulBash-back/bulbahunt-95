@@ -1,0 +1,95 @@
+{{template "base" .}}
+
+{{define "title"}}Наши вакансии — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">business_center</span>
+      <span>EMPLOYER_VACANCIES.EXE — Реестр вакансий компании [v4.2 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      АКТИВНЫХ ПРОЕКТОВ: <b style="color:#000080;">{{len .Vacancies}}</b>
+    </div>
+
+    <a href="/employer/vacancies/create" class="win95-btn win95-btn-primary">
+      <span class="material-symbols-outlined" style="font-size:14px;">add_task</span>
+      <span>+ Подать заявку на подбор [F3]</span>
+    </a>
+  </div>
+
+  <!-- Таблица вакансий -->
+  <div class="win95-inset" style="margin:4px;overflow-x:auto;">
+    {{if .Vacancies}}
+      <table class="win95-table">
+        <thead>
+          <tr>
+            <th>Позиция</th>
+            <th>Формат работы</th>
+            <th>Зарплатная вилка</th>
+            <th>Рекрутер агентства</th>
+            <th>Статус</th>
+            <th style="text-align:right;">Кандидаты и воронка</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Vacancies}}
+          <tr>
+            <td>
+              <a href="/employer/vacancies/{{.ID}}" style="font-weight:bold;color:#000080;text-decoration:none;">{{.Title}}</a>
+            </td>
+            <td>
+              {{if eq .WorkFormat "remote"}}🌐 Удаленно{{else if eq .WorkFormat "hybrid"}}🏢 Гибрид{{else}}🏢 Офис{{end}} · {{.Location}}
+            </td>
+            <td style="font-family:'Courier Prime',monospace;font-weight:bold;color:#006925;">
+              {{salary .SalaryMin .SalaryMax}}
+            </td>
+            <td>
+              {{if .RecruiterName}}
+                <b style="color:#00629e;">{{.RecruiterName}}</b>
+              {{else}}
+                <span style="color:#666;">Назначается агентством</span>
+              {{end}}
+            </td>
+            <td>
+              <span class="win-badge {{if eq .Status "open"}}badge-stage-hired{{else}}badge-stage-rejected{{end}}">
+                {{.Status}}
+              </span>
+            </td>
+            <td style="text-align:right;">
+              <a href="/employer/vacancies/{{.ID}}" class="win95-btn win95-btn-primary" style="padding:2px 8px;">
+                Кандидаты и детали →
+              </a>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    {{else}}
+      <div style="padding:40px;text-align:center;color:#666;">
+        <div style="font-size:32px;margin-bottom:8px;">📋</div>
+        <div style="font-weight:bold;font-size:14px;color:#000080;">Список вакансий компании пуст</div>
+        <div style="margin-top:12px;">
+          <a href="/employer/vacancies/create" class="win95-btn win95-btn-primary">+ Подать заявку на подбор</a>
+        </div>
+      </div>
+    {{end}}
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>RECRUITMENT_LEDGER: SYNCED</span>
+    <span>TOTAL: {{len .Vacancies}}</span>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,82 @@
+{{template "base" .}}
+
+{{define "title"}}AUDIT_TRAIL.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">verified_user</span>
+      <span>AUDIT_TRAIL.EXE — [Журнал аудита действий // SYS_AUDIT_LOG]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      ЗАПИСЕЙ АУДИТА: <b style="color:#000080;">{{len .Logs}}</b>
+    </div>
+    <div style="font-size:10px;color:#008000;font-family:'Courier Prime',monospace;">
+      TAMPER_PROTECTION: ACTIVE [SHA-256]
+    </div>
+  </div>
+
+  <!-- Таблица аудита -->
+  <div class="win95-inset" style="margin:4px;overflow-x:auto;">
+    <table class="win95-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Дата и время</th>
+          <th>Ответственный (User)</th>
+          <th>Объект</th>
+          <th>ID</th>
+          <th>Операция</th>
+          <th>Детали события (JSON)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Logs}}
+        <tr>
+          <td style="font-family:'Courier Prime',monospace;">#{{.ID}}</td>
+          <td style="font-family:'Courier Prime',monospace;font-size:11px;white-space:nowrap;color:#555;">
+            {{datetime .PerformedAt}}
+          </td>
+          <td>
+            <div style="font-weight:bold;color:#000080;">{{.UserEmail}}</div>
+            {{if .PerformedBy}}<span style="font-size:9px;color:#777;font-family:'Courier Prime',monospace;">user_id: {{.PerformedBy}}</span>{{end}}
+          </td>
+          <td>
+            <span class="win-badge {{if eq .EntityType "vacancy"}}badge-stage-interview{{else if eq .EntityType "resume"}}badge-stage-offer{{else if eq .EntityType "application"}}badge-stage-screening{{else}}badge-stage-new{{end}}">
+              {{.EntityType}}
+            </span>
+          </td>
+          <td style="font-family:'Courier Prime',monospace;">
+            {{if .EntityID}}#{{.EntityID}}{{else}}—{{end}}
+          </td>
+          <td>
+            <span class="win-badge badge-stage-tech_interview">
+              {{.Action}}
+            </span>
+          </td>
+          <td style="font-family:'Courier Prime',monospace;font-size:10px;color:#333;max-width:320px;" class="truncate">
+            {{.Details}}
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>LOG_MODE: PERSISTENT</span>
+    <span>RETENTION: INDEFINITE</span>
+  </div>
+</div>
+{{end}}

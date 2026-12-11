@@ -1,0 +1,59 @@
+{{template "base" .}}
+
+{{define "title"}}Мои навыки — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:680px;margin:20px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">info</span>
+      <span>SKILLS_MANAGER.EXE — Сведения об управлении навыками</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/candidate/dashboard'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/candidate/dashboard'">✕</button>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:20px;margin:3px;background:#c0c0c0;">
+    <div style="display:flex;gap:16px;align-items:flex-start;">
+      <div style="font-size:44px;color:#000080;line-height:1;">
+        <span class="material-symbols-outlined" style="font-size:48px;">lightbulb</span>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px 0;font-size:15px;color:#000080;font-weight:bold;">
+          Навыки настраиваются внутри Ваших резюме
+        </h3>
+        <p style="font-size:12px;line-height:1.5;margin-bottom:12px;color:#111;">
+          В актуальной версии системы профессиональные компетенции и уровень владения стеком привязываются непосредственно к каждому загружаемому файлу резюме.
+        </p>
+        <div class="win95-sunken-gray" style="padding:10px 12px;font-size:11px;line-height:1.4;margin-bottom:16px;">
+          📌 <b>Как это работает:</b> При загрузке резюме (.PDF / .DOCX) вы выбираете ваши ключевые технологии. Алгоритм агентства автоматически рассчитывает <b>Match Score</b> с требованиями открытых вакансий.
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/candidate/resumes" class="win95-btn win95-btn-primary" style="padding:6px 16px;text-decoration:none;">
+            <span class="material-symbols-outlined" style="font-size:16px;">folder_shared</span>
+            <span>Мои резюме [F3]</span>
+          </a>
+          <a href="/candidate/resumes/upload" class="win95-btn" style="padding:6px 14px;text-decoration:none;">
+            <span class="material-symbols-outlined" style="font-size:16px;">upload_file</span>
+            <span>Загрузить новое резюме</span>
+          </a>
+          <a href="/candidate/vacancies?sort_by=match" class="win95-btn" style="padding:6px 14px;text-decoration:none;">
+            <span class="material-symbols-outlined" style="font-size:16px;">auto_awesome</span>
+            <span>Каталог с Match Score</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Bar -->
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>INFO_CODE: NOTICE_SKILLS_IN_RESUME</span>
+    <span>STATUS: OK</span>
+  </div>
+</div>
+{{end}}

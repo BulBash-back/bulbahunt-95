@@ -1,0 +1,131 @@
+{{template "base" .}}
+
+{{define "title"}}KPI и аналитика — Админ-панель — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;margin-bottom:16px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">query_stats</span>
+      <span>KPI_ANALYTICS.EXE — SQL-представления и метрики эффективности</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="font-weight:bold;color:#000080;">SQL VIEWS:</span>
+      <span class="win95-sunken-gray" style="padding:2px 6px;font-family:'Courier Prime',monospace;">vw_recruiter_kpi</span>
+      <span class="win95-sunken-gray" style="padding:2px 6px;font-family:'Courier Prime',monospace;">vw_vacancy_pipeline</span>
+    </div>
+    <div style="font-size:10px;color:#444;">
+      ENGINE: PostgreSQL 17 Materialized View / Procedural Triggers
+    </div>
+  </div>
+
+  <!-- Section 1: vw_recruiter_kpi -->
+  <div style="padding:10px;">
+    <fieldset class="win95-group" style="margin-bottom:14px;">
+      <legend class="win95-group-title">
+        <span class="material-symbols-outlined" style="font-size:14px;vertical-align:middle;color:#000080;">military_tech</span>
+        KPI И ЭФФЕКТИВНОСТЬ РЕКРУТЕРОВ (VIEW: vw_recruiter_kpi)
+      </legend>
+      
+      <table class="win95-table">
+        <thead>
+          <tr>
+            <th>Рекрутер агентства</th>
+            <th style="text-align:center;">Вакансий в работе</th>
+            <th style="text-align:center;">Успешно закрыто</th>
+            <th style="text-align:center;">Трудоустроено</th>
+            <th style="text-align:right;">Среднее время закрытия</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .KPIs}}
+          <tr>
+            <td style="font-weight:bold;color:#000080;">
+              <span class="material-symbols-outlined" style="font-size:13px;vertical-align:middle;">support_agent</span>
+              {{.RecruiterName}}
+            </td>
+            <td style="text-align:center;font-family:'Courier Prime',monospace;font-weight:bold;">
+              {{.TotalVacancies}}
+            </td>
+            <td style="text-align:center;">
+              <span class="win-badge badge-stage-hired">{{.ClosedVacancies}} шт</span>
+            </td>
+            <td style="text-align:center;">
+              <span class="win-badge badge-stage-offer">{{.TotalHires}} чел</span>
+            </td>
+            <td style="text-align:right;font-family:'Courier Prime',monospace;">
+              {{if gt .AvgDaysToClose 0.0}}
+                <b style="color:#006925;">{{.AvgDaysToClose}}</b> дн.
+              {{else}}
+                <span style="color:#777;">в процессе</span>
+              {{end}}
+            </td>
+          </tr>
+          {{else}}
+          <tr>
+            <td colspan="5" style="text-align:center;padding:16px;color:#777;">Нет данных по KPI рекрутеров</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </fieldset>
+
+    <!-- Section 2: vw_vacancy_pipeline -->
+    <fieldset class="win95-group">
+      <legend class="win95-group-title">
+        <span class="material-symbols-outlined" style="font-size:14px;vertical-align:middle;color:#000080;">filter_alt</span>
+        РАСПРЕДЕЛЕНИЕ ВОРОНКИ ПО ОТКРЫТЫМ ВАКАНСИЯМ (VIEW: vw_vacancy_pipeline)
+      </legend>
+      
+      <table class="win95-table">
+        <thead>
+          <tr>
+            <th>Вакансия</th>
+            <th>Этап воронки отбора</th>
+            <th style="text-align:center;">Кандидатов на этапе</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Pipeline}}
+          <tr>
+            <td style="font-weight:bold;">
+              <span class="material-symbols-outlined" style="font-size:13px;vertical-align:middle;color:#00629e;">work</span>
+              {{.VacancyTitle}}
+            </td>
+            <td>
+              {{if .Stage}}
+                <span class="win-badge badge-stage-{{.Stage}}">{{stageLabel .Stage}}</span>
+              {{else}}
+                <span style="color:#777;font-style:italic;">Кандидатов пока нет</span>
+              {{end}}
+            </td>
+            <td style="text-align:center;font-family:'Courier Prime',monospace;font-weight:bold;font-size:13px;color:#000080;">
+              {{.Count}}
+            </td>
+          </tr>
+          {{else}}
+          <tr>
+            <td colspan="3" style="text-align:center;padding:16px;color:#777;">Нет активных вакансий в воронке</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </fieldset>
+  </div>
+
+  <!-- Status Bar -->
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>TOTAL_KPIS: {{len .KPIs}}</span>
+    <span>STATUS: VIEWS_SYNCHRONIZED_OK</span>
+  </div>
+</div>
+{{end}}

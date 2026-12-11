@@ -1,0 +1,88 @@
+{{define "_kanban_card.html"}}
+<div class="kanban-card" id="app-card-{{.ID}}" style="background:#ffffff;box-shadow:inset 1px 1px 0px #ffffff,inset -1px -1px 0px #000000,inset 2px 2px 0px #dfdfdf,inset -2px -2px 0px #808080;padding:6px;margin-bottom:6px;border:none;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+    <a href="/recruiter/applications/{{.ID}}" style="font-weight:bold;color:#000080;text-decoration:none;font-size:12px;">
+      {{.CandidateName}}
+    </a>
+    <span class="win-badge {{if eq .Source "recruiter_invite"}}badge-stage-tech_interview{{else}}badge-stage-new{{end}}">
+      {{if eq .Source "recruiter_invite"}}Инвайт{{else}}Отклик{{end}}
+    </span>
+  </div>
+
+  {{if .ResumeID}}
+    <div style="margin:4px 0;">
+      <a href="/resumes/download/{{.ResumeID}}" class="win95-btn" style="padding:1px 5px;font-size:10px;" title="Скачать резюме">
+        <span class="material-symbols-outlined" style="font-size:12px;color:#ba1a1a;">picture_as_pdf</span>
+        <span>Резюме</span>
+      </a>
+    </div>
+  {{end}}
+
+  {{if .NextInterviewAt}}
+    <div class="win95-sunken-gray" style="padding:2px 4px;margin:4px 0;font-size:10px;font-family:'Courier Prime',monospace;color:#000080;font-weight:bold;display:flex;align-items:center;gap:4px;">
+      <span class="material-symbols-outlined" style="font-size:12px;">event</span>
+      <span>{{datetime .NextInterviewAt}}</span>
+    </div>
+  {{end}}
+
+  {{if .RecruiterNote}}
+    <div style="font-size:10px;color:#555;font-style:italic;margin:4px 0;" class="truncate">
+      💬 {{.RecruiterNote}}
+    </div>
+  {{end}}
+
+  <!-- Кнопки управления этапами -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:4px;border-top:1px solid #dfdfdf;gap:4px;">
+    {{if eq .Stage "new"}}
+      <form method="POST" action="/recruiter/applications/{{.ID}}/advance" style="margin:0;">
+        <input type="hidden" name="stage" value="screening">
+        <button type="submit" class="win95-btn" style="font-size:10px;padding:2px 6px;">
+          → Скрининг
+        </button>
+      </form>
+    {{else if eq .Stage "screening"}}
+      <a href="/recruiter/interviews/schedule/{{.ID}}" class="win95-btn win95-btn-primary" style="font-size:10px;padding:2px 6px;">
+        <span class="material-symbols-outlined" style="font-size:12px;">calendar_today</span>
+        <span>+ Интервью</span>
+      </a>
+    {{else if eq .Stage "interview"}}
+      <form method="POST" action="/recruiter/applications/{{.ID}}/advance" style="margin:0;">
+        <input type="hidden" name="stage" value="tech_interview">
+        <button type="submit" class="win95-btn" style="font-size:10px;padding:2px 6px;">
+          → Тех. этап
+        </button>
+      </form>
+    {{else if eq .Stage "tech_interview"}}
+      <form method="POST" action="/recruiter/applications/{{.ID}}/advance" style="margin:0;">
+        <input type="hidden" name="stage" value="offer">
+        <button type="submit" class="win95-btn" style="font-size:10px;padding:2px 6px;">
+          → Оффер
+        </button>
+      </form>
+    {{else if eq .Stage "offer"}}
+      <form method="POST" action="/recruiter/applications/{{.ID}}/advance" style="margin:0;" onsubmit="return confirm('Нанять кандидата? Вакансия будет закрыта триггером, остальные кандидаты отклонены.');">
+        <input type="hidden" name="stage" value="hired">
+        <button type="submit" class="win95-btn win95-btn-primary" style="font-size:10px;padding:2px 6px;background:#008000;">
+          🎉 Нанять!
+        </button>
+      </form>
+    {{else if eq .Stage "rejected"}}
+      <form method="POST" action="/recruiter/applications/{{.ID}}/advance" style="margin:0;">
+        <input type="hidden" name="stage" value="screening">
+        <input type="hidden" name="comment" value="Возврат кандидата из отказа">
+        <button type="submit" class="win95-btn" style="font-size:10px;padding:2px 6px;" title="Назначить скрининг кандидату из отказа">
+          ↺ На скрининг
+        </button>
+      </form>
+    {{end}}
+
+    {{if and (ne .Stage "hired") (ne .Stage "rejected")}}
+      <form method="POST" action="/recruiter/applications/{{.ID}}/reject" style="margin:0;margin-left:auto;" onsubmit="return confirm('Отклонить кандидата?');">
+        <button type="submit" class="win95-btn" style="padding:2px 6px;color:#ba1a1a;" title="Отклонить">
+          ✕
+        </button>
+      </form>
+    {{end}}
+  </div>
+</div>
+{{end}}

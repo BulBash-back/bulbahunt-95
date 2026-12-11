@@ -1,0 +1,201 @@
+{{template "base" .}}
+
+{{define "title"}}RECRUITER_DESKTOP.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<!-- Главное окно рабочего стола рекрутера -->
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">computer</span>
+      <span>RECRUITER_DESKTOP.EXE — [РАБОЧИЙ СТОЛ РЕКРУТЕРА: {{.Recruiter.FullName}} // v4.2 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Меню и системные индикаторы сессии -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
+    <div style="display:flex;gap:8px;">
+      <span style="cursor:pointer;"><u>Ф</u>айл</span>
+      <span style="cursor:pointer;"><u>П</u>равка</span>
+      <span style="cursor:pointer;"><u>В</u>акансии</span>
+      <span style="cursor:pointer;"><u>К</u>андидаты</span>
+      <span style="cursor:pointer;"><u>С</u>правка</span>
+    </div>
+    <div style="display:flex;gap:4px;font-family:'Courier Prime',monospace;font-size:10px;">
+      <div class="win95-inset" style="padding:1px 6px;color:#000080;font-weight:bold;">
+        СЕССИЯ: #REC-0{{.Recruiter.ID}}
+      </div>
+      <div class="win95-inset" style="padding:1px 6px;color:#008000;font-weight:bold;">
+        СТАТУС: ONLINE
+      </div>
+    </div>
+  </div>
+
+  <!-- Модуль профиля рекрутера -->
+  <div class="win95-sunken-gray" style="padding:8px 10px;margin:3px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:40px;height:40px;background:#000080;color:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span class="material-symbols-outlined" style="font-size:26px;">badge</span>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:14px;font-weight:bold;color:#000080;">{{.Recruiter.FullName}}</span>
+          <span class="win-badge badge-stage-new">IT RECRUITMENT DEPT</span>
+          <span class="win-badge badge-stage-hired">● АКТИВНЫЙ ПОДБОР</span>
+        </div>
+        <div style="font-size:11px;color:#555;margin-top:2px;">
+          Управление воронками IT-вакансий, подбор и технический скрининг кандидатов
+        </div>
+      </div>
+    </div>
+
+    <!-- Быстрые действия -->
+    <div style="display:flex;gap:4px;flex-wrap:wrap;">
+      <a href="/recruiter/vacancies/create" class="win95-btn win95-btn-primary">
+        <span class="material-symbols-outlined" style="font-size:14px;">add_circle</span>
+        <span>+ Создать вакансию</span>
+      </a>
+      <a href="/recruiter/resumes" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;color:#000080;">group</span>
+        <span>База резюме</span>
+      </a>
+      <a href="/recruiter/interviews" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;color:#00629e;">calendar_today</span>
+        <span>Собеседования</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Плашки метрик KPI (4 Sunken Panels) -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:4px;padding:4px;">
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Мои открытые вакансии</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">{{len .Vacancies}}</span>
+        <span class="win-badge badge-stage-new">в работе</span>
+      </div>
+      <div style="font-size:10px;color:#008000;font-family:'Courier Prime',monospace;">● PIPELINE_ACTIVE</div>
+    </div>
+
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Интервью в расписании</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#00629e;font-family:'Courier Prime',monospace;">{{len .Interviews}}</span>
+        <span class="win-badge badge-stage-tech_interview">календарь</span>
+      </div>
+      <div style="font-size:10px;color:#00629e;font-family:'Courier Prime',monospace;">СЛОТЫ_НАЗНАЧЕНЫ</div>
+    </div>
+
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Активных кандидатов</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">{{.Stats.ActiveCandidates}}</span>
+        <span class="win-badge badge-stage-offer">скрининг</span>
+      </div>
+      <div style="font-size:10px;color:#006925;font-family:'Courier Prime',monospace;">MATCH_ENGINE_OK</div>
+    </div>
+
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Трудоустройств за месяц</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#b45309;font-family:'Courier Prime',monospace;">{{.Stats.HiresThisMonth}}</span>
+        <span class="win-badge badge-stage-hired">HIRED 🎉</span>
+      </div>
+      <div style="font-size:10px;color:#b45309;font-family:'Courier Prime',monospace;">KPI_GOAL_ON_TRACK</div>
+    </div>
+  </div>
+
+  <!-- Рабочая область: Воронка вакансий слева + Ближайшие собеседования справа -->
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;padding:4px;">
+    
+    <!-- Вакансии и Канбан -->
+    <div class="win95-outset" style="padding:2px;display:flex;flex-direction:column;">
+      <div class="win95-titlebar" style="background:#000080;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:14px;">view_kanban</span>
+          <span>HIRING_PIPELINE_DESK — Мои открытые вакансии</span>
+        </div>
+        <a href="/recruiter/vacancies" class="win95-btn" style="padding:1px 6px;font-size:10px;text-decoration:none;">Все вакансии →</a>
+      </div>
+
+      <div class="win95-inset" style="overflow-x:auto;min-height:240px;padding:4px;">
+        {{if .Vacancies}}
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            {{range .Vacancies}}
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#dfdfdf;padding:6px 8px;border:1px solid #808080;flex-wrap:wrap;gap:6px;">
+              <div>
+                <div style="font-weight:bold;font-size:13px;color:#000080;">{{.Title}}</div>
+                <div style="font-size:11px;color:#333;">
+                  🏢 <b>{{.CompanyName}}</b> · {{if .SpecialtyName}}{{.SpecialtyName}} · {{end}}<span style="color:#006925;font-weight:bold;font-family:'Courier Prime',monospace;">{{salary .SalaryMin .SalaryMax}}</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <a href="/recruiter/vacancies/{{.ID}}/pipeline" class="win95-btn win95-btn-primary">
+                  <span class="material-symbols-outlined" style="font-size:14px;">view_kanban</span>
+                  <span>Канбан воронки [F2]</span>
+                </a>
+                <a href="/recruiter/vacancies/{{.ID}}" class="win95-btn">
+                  <span>Детали</span>
+                </a>
+              </div>
+            </div>
+            {{end}}
+          </div>
+        {{else}}
+          <div style="padding:30px;text-align:center;color:#666;">
+            <div style="font-size:24px;margin-bottom:6px;">📋</div>
+            <div style="font-weight:bold;">У вас пока нет открытых вакансий</div>
+            <div style="margin-top:10px;">
+              <a href="/recruiter/vacancies/create" class="win95-btn win95-btn-primary">+ Создать вакансию</a>
+            </div>
+          </div>
+        {{end}}
+      </div>
+    </div>
+
+    <!-- Ближайшие собеседования -->
+    <div class="win95-outset" style="padding:2px;display:flex;flex-direction:column;">
+      <div class="win95-titlebar" style="background:#00629e;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:14px;">calendar_today</span>
+          <span>SCHEDULE_VIEW ({{len .Interviews}})</span>
+        </div>
+        <a href="/recruiter/interviews" class="win95-btn" style="padding:1px 6px;font-size:10px;">Все →</a>
+      </div>
+
+      <div class="win95-inset" style="padding:4px;overflow-y:auto;max-height:300px;">
+        {{if .Interviews}}
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            {{range .Interviews}}
+            <div style="background:#dfdfdf;padding:6px;border:1px solid #808080;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+                <span style="font-weight:bold;color:#000080;">{{.CandidateName}}</span>
+                <span class="win-badge badge-stage-interview">{{datetime .ScheduledAt}}</span>
+              </div>
+              <div style="font-size:10px;color:#555;">
+                {{.VacancyTitle}} · {{.CompanyName}}
+              </div>
+            </div>
+            {{end}}
+          </div>
+        {{else}}
+          <div style="color:#666;font-size:11px;padding:16px;text-align:center;">
+            Предстоящих интервью не запланировано.
+          </div>
+        {{end}}
+      </div>
+    </div>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>DISPATCHER: ACTIVE</span>
+    <span>SLA: 99.8%</span>
+  </div>
+</div>
+{{end}}

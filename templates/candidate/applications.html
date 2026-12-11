@@ -1,0 +1,111 @@
+{{template "base" .}}
+
+{{define "title"}}APPLICATIONS_LEDGER.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">send</span>
+      <span>APPLICATIONS_LEDGER.EXE — История откликов кандидата [v4.0 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Тулбар -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
+    <div style="display:flex;gap:4px;">
+      <a href="/candidate/vacancies" class="win95-btn win95-btn-primary">
+        <span class="material-symbols-outlined" style="font-size:14px;">travel_explore</span>
+        <span>+ Найти новые вакансии</span>
+      </a>
+      <a href="/candidate/dashboard" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;">desktop_windows</span>
+        <span>Рабочий стол [F1]</span>
+      </a>
+    </div>
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      ВСЕГО ЗАЯВОК: <b style="color:#000080;">{{len .Applications}}</b>
+    </div>
+  </div>
+
+  <!-- Таблица откликов -->
+  <div class="win95-inset" style="margin:4px;overflow-x:auto;">
+    {{if .Applications}}
+      <table class="win95-table">
+        <thead>
+          <tr>
+            <th>Вакансия</th>
+            <th>Компания</th>
+            <th>Зарплата</th>
+            <th>Дата отклика</th>
+            <th>Текущий этап</th>
+            <th>Собеседование</th>
+            <th style="text-align:right;">Действие</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Applications}}
+          <tr>
+            <td>
+              <a href="/candidate/applications/{{.ID}}" style="font-weight:bold;color:#000080;text-decoration:none;display:block;">{{.VacancyTitle}}</a>
+              <div style="font-size:10px;color:#555;">
+                {{if eq .Source "recruiter_invite"}}
+                  <span class="win-badge badge-stage-tech_interview">Инвайт рекрутера</span>
+                {{else}}
+                  <span style="color:#777;">Прямой отклик</span>
+                {{end}}
+              </div>
+            </td>
+            <td style="font-weight:bold;">{{.CompanyName}}</td>
+            <td style="font-family:'Courier Prime',monospace;font-weight:bold;color:#006925;">
+              {{salary .SalaryMin .SalaryMax}}
+            </td>
+            <td style="font-family:'Courier Prime',monospace;font-size:11px;">
+              {{date .CreatedAt}}
+            </td>
+            <td>
+              <span class="win-badge badge-stage-{{.Stage}}">{{.StageLabel}}</span>
+            </td>
+            <td>
+              {{if .NextInterviewAt}}
+                <div style="color:#000080;font-weight:bold;display:flex;align-items:center;gap:4px;">
+                  <span class="material-symbols-outlined" style="font-size:14px;">event</span>
+                  <span>{{datetime .NextInterviewAt}}</span>
+                </div>
+              {{else}}
+                <span style="color:#777;">—</span>
+              {{end}}
+            </td>
+            <td style="text-align:right;">
+              <a href="/candidate/applications/{{.ID}}" class="win95-btn" style="padding:2px 8px;">
+                Подробнее →
+              </a>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    {{else}}
+      <div style="padding:40px;text-align:center;color:#666;">
+        <div style="font-size:32px;margin-bottom:8px;">📭</div>
+        <div style="font-weight:bold;font-size:14px;color:#000080;">У вас ещё нет активных откликов</div>
+        <div style="font-size:11px;margin-top:4px;">Перейдите в каталог вакансий и выберите подходящую позицию.</div>
+        <div style="margin-top:12px;">
+          <a href="/candidate/vacancies" class="win95-btn win95-btn-primary">Перейти к вакансиям</a>
+        </div>
+      </div>
+    {{end}}
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>PIPELINE_STATUS: ACTIVE</span>
+    <span>SYNCHRONIZED: YES</span>
+  </div>
+</div>
+{{end}}

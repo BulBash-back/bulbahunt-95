@@ -1,0 +1,161 @@
+{{template "base" .}}
+
+{{define "title"}}JOB_CATALOG_EXPLORER.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<!-- Окно проводника каталога вакансий -->
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">travel_explore</span>
+      <span style="letter-spacing:0.5px;">JOB_CATALOG_EXPLORER.EXE — Поиск и сопоставление вакансий [v4.0 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon статусная полоса -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:6px;">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <div class="win95-sunken-gray" style="padding:1px 6px;font-family:'Courier Prime',monospace;font-size:10px;">
+        MATCH_ENGINE: <b style="color:#008000;">V3.42 [ONLINE]</b>
+      </div>
+      <div class="win95-sunken-gray" style="padding:1px 6px;font-family:'Courier Prime',monospace;font-size:10px;">
+        НАЙДЕНО: <b>{{len .Vacancies}} ПОЗИЦИЙ</b>
+      </div>
+    </div>
+
+    {{if eq .Filter.SortBy "match"}}
+      <div style="background:#e0f2fe;border:1px solid #0369a1;padding:1px 8px;font-size:11px;font-weight:bold;color:#0369a1;">
+        🎯 Режим сортировки: Match Score (наивысшее совпадение стека сверху)
+      </div>
+    {{end}}
+  </div>
+
+  <!-- Панель фильтров и поиска (Fieldset GroupBox) -->
+  <div style="padding:8px;">
+    <fieldset class="win95-group" style="background:#c0c0c0;">
+      <legend class="win95-group-title">Параметры фильтрации и поиска по базе:</legend>
+      <form method="GET" action="/candidate/vacancies">
+        <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 1.5fr auto;gap:6px;align-items:end;">
+          <div>
+            <label style="display:block;font-size:10px;font-weight:bold;margin-bottom:2px;">Поисковый запрос (стек, роль, компания):</label>
+            <input type="text" name="search" class="win95-field w-full" placeholder="Например: Go, PostgreSQL, DevOps..." value="{{.Filter.Search}}">
+          </div>
+          <div>
+            <label style="display:block;font-size:10px;font-weight:bold;margin-bottom:2px;">Специализация:</label>
+            <select name="specialty_id" class="win95-field w-full">
+              <option value="">Все специализации</option>
+              {{range .Specialties}}
+                <option value="{{.ID}}" {{if eq $.Filter.SpecialtyID .ID}}selected{{end}}>{{.Name}}</option>
+              {{end}}
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:10px;font-weight:bold;margin-bottom:2px;">Формат работы:</label>
+            <select name="work_format" class="win95-field w-full">
+              <option value="">Любой</option>
+              <option value="remote" {{if eq .Filter.WorkFormat "remote"}}selected{{end}}>Удаленно</option>
+              <option value="hybrid" {{if eq .Filter.WorkFormat "hybrid"}}selected{{end}}>Гибрид</option>
+              <option value="office" {{if eq .Filter.WorkFormat "office"}}selected{{end}}>Офис</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:10px;font-weight:bold;margin-bottom:2px;">Сортировка:</label>
+            <select name="sort_by" class="win95-field w-full">
+              <option value="newest" {{if eq .Filter.SortBy "newest"}}selected{{end}}>Сначала новые</option>
+              <option value="match" {{if eq .Filter.SortBy "match"}}selected{{end}}>🎯 По совпадению навыков (Match Score)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="submit" class="win95-btn win95-btn-primary" style="height:26px;">
+              <span class="material-symbols-outlined" style="font-size:14px;">filter_alt</span>
+              <span>Фильтр [Enter]</span>
+            </button>
+            <a href="/candidate/vacancies" class="win95-btn" style="height:26px;" title="Сбросить все">
+              <span class="material-symbols-outlined" style="font-size:14px;">refresh</span>
+            </a>
+          </div>
+        </div>
+      </form>
+    </fieldset>
+  </div>
+
+  <!-- Список карточек вакансий -->
+  <div style="padding:0 8px 8px 8px;display:flex;flex-direction:column;gap:6px;">
+    {{if .Vacancies}}
+      {{range .Vacancies}}
+      <div class="win95-inset" style="padding:10px 12px;display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h4 style="margin:0 0 2px 0;font-size:14px;">
+              <a href="/candidate/vacancies/{{.ID}}" style="color:#000080;text-decoration:none;font-weight:bold;">
+                {{.Title}}
+              </a>
+            </h4>
+            <div style="font-size:11px;color:#00629e;font-weight:bold;">
+              🏢 {{.CompanyName}}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:14px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">
+              {{salary .SalaryMin .SalaryMax}}
+            </div>
+            {{if gt .MatchScore 0.0}}
+              <div style="margin-top:2px;">
+                <span class="win-badge badge-stage-hired" style="font-size:10px;">
+                  🎯 MATCH SCORE: {{printf "%.0f" .MatchScore}}%
+                </span>
+              </div>
+            {{end}}
+          </div>
+        </div>
+
+        <!-- Описание -->
+        <p style="margin:0;font-size:11px;color:#333;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+          {{.Description}}
+        </p>
+
+        <!-- Теги и футер карточки -->
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid #dfdfdf;margin-top:2px;flex-wrap:wrap;gap:6px;">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            {{if .SpecialtyName}}
+              <span class="win95-btn" style="padding:1px 6px;font-size:10px;cursor:default;">{{.SpecialtyName}}</span>
+            {{end}}
+            {{if .Location}}
+              <span class="win95-btn" style="padding:1px 6px;font-size:10px;cursor:default;">📍 {{.Location}}</span>
+            {{end}}
+            <span class="win95-btn" style="padding:1px 6px;font-size:10px;cursor:default;">
+              {{if eq .WorkFormat "remote"}}🌐 Удаленно{{else if eq .WorkFormat "hybrid"}}🏢 Гибрид{{else}}🏢 Офис{{end}}
+            </span>
+          </div>
+
+          <a href="/candidate/vacancies/{{.ID}}" class="win95-btn win95-btn-primary" style="padding:3px 12px;font-size:11px;">
+            <span>Детали и отклик →</span>
+          </a>
+        </div>
+      </div>
+      {{end}}
+    {{else}}
+      <div class="win95-inset" style="padding:40px;text-align:center;color:#666;">
+        <div style="font-size:32px;margin-bottom:8px;">🔍</div>
+        <div style="font-weight:bold;font-size:14px;color:#000080;">Вакансий по заданным фильтрам не найдено</div>
+        <div style="font-size:11px;margin-top:4px;">Попробуйте изменить поисковый запрос или сбросить фильтрацию.</div>
+        <div style="margin-top:12px;">
+          <a href="/candidate/vacancies" class="win95-btn">Сбросить все фильтры</a>
+        </div>
+      </div>
+    {{end}}
+  </div>
+
+  <!-- Статусбар окна -->
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>TOTAL_VACANCIES: {{len .Vacancies}}</span>
+    <span>FILTER_APPLIED: {{if or .Filter.Search .Filter.SpecialtyID .Filter.WorkFormat (eq .Filter.SortBy "match")}}YES{{else}}NO{{end}}</span>
+  </div>
+</div>
+{{end}}

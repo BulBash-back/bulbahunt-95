@@ -1,0 +1,102 @@
+{{template "base" .}}
+
+{{define "title"}}{{.Vacancy.Title}} — Кандидаты — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:900px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">people</span>
+      <span>CANDIDATES_PIPELINE_VIEW.EXE — [{{.Vacancy.Title}} // Кандидаты]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/employer/vacancies'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/employer/vacancies'">✕</button>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <a href="/employer/vacancies" class="win95-btn" style="text-decoration:none;">
+      ← Назад к вакансиям компании
+    </a>
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      STATUS: <b style="color:#000080;">{{.Vacancy.Status}}</b>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:14px;margin:3px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;border-bottom:1px solid #c0c0c0;padding-bottom:10px;margin-bottom:10px;">
+      <div>
+        <h3 style="margin:0 0 2px 0;font-size:18px;color:#000080;font-weight:bold;">
+          {{.Vacancy.Title}}
+        </h3>
+        <span class="win-badge badge-stage-new">{{.Vacancy.SpecialtyName}}</span>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:16px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">
+          {{salary .Vacancy.SalaryMin .Vacancy.SalaryMax}}
+        </div>
+      </div>
+    </div>
+
+    <fieldset class="win95-group" style="margin-bottom:12px;">
+      <legend class="win95-group-title">ОПИСАНИЕ ПОЗИЦИИ:</legend>
+      <div style="font-size:12px;line-height:1.4;white-space:pre-line;color:#333;padding:4px 0;">
+        {{.Vacancy.Description}}
+      </div>
+    </fieldset>
+
+    <!-- Таблица кандидатов в процессе подбора -->
+    <fieldset class="win95-group">
+      <legend class="win95-group-title">КАНДИДАТЫ В ПРОЦЕССЕ ПОДБОРА ({{len .Applications}}):</legend>
+      {{if .Applications}}
+        <div class="win95-inset" style="overflow-x:auto;margin-top:4px;">
+          <table class="win95-table">
+            <thead>
+              <tr>
+                <th>Кандидат</th>
+                <th>Текущий этап воронки</th>
+                <th>Дата отклика / добавления</th>
+                <th>Собеседование</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{range .Applications}}
+              <tr>
+                <td style="font-weight:bold;color:#000080;">{{.CandidateName}}</td>
+                <td>
+                  <span class="win-badge badge-stage-{{.Stage}}">{{.StageLabel}}</span>
+                </td>
+                <td style="font-family:'Courier Prime',monospace;font-size:11px;">
+                  {{date .CreatedAt}}
+                </td>
+                <td>
+                  {{if .NextInterviewAt}}
+                    <div style="color:#000080;font-weight:bold;display:flex;align-items:center;gap:4px;">
+                      <span class="material-symbols-outlined" style="font-size:14px;">event</span>
+                      <span>{{datetime .NextInterviewAt}}</span>
+                    </div>
+                  {{else}}
+                    <span style="color:#777;">—</span>
+                  {{end}}
+                </td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+      {{else}}
+        <div style="padding:24px;text-align:center;color:#666;font-size:11px;">
+          Рекрутеры агентства в данный момент ведут активный скрининг кандидатов под эту позицию.
+        </div>
+      {{end}}
+    </fieldset>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>VAC_REF: #{{.Vacancy.ID}}</span>
+    <span>CANDIDATES: {{len .Applications}}</span>
+  </div>
+</div>
+{{end}}

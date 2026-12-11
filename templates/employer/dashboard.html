@@ -1,0 +1,177 @@
+{{template "base" .}}
+
+{{define "title"}}EMPLOYER_DESKTOP.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<!-- Главное окно рабочего стола работодателя -->
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">apartment</span>
+      <span>EMPLOYER_DESKTOP.EXE — [КАБИНЕТ КОМПАНИИ // СТАТУС ПОДБОРА v4.2 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Меню и системные индикаторы -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
+    <div style="display:flex;gap:8px;">
+      <span style="cursor:pointer;"><u>Ф</u>айл</span>
+      <span style="cursor:pointer;"><u>П</u>равка</span>
+      <span style="cursor:pointer;"><u>В</u>акансии</span>
+      <span style="cursor:pointer;"><u>К</u>андидаты</span>
+      <span style="cursor:pointer;"><u>С</u>правка</span>
+    </div>
+    <div class="win95-sunken-gray" style="padding:1px 6px;font-family:'Courier Prime',monospace;font-size:10px;">
+      АКТИВНЫХ ПРОЕКТОВ: <b style="color:#000080;">{{len .Vacancies}}</b>
+    </div>
+  </div>
+
+  <!-- Тулбар работодателя -->
+  <div class="win95-sunken-gray" style="padding:8px 10px;margin:3px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:40px;height:40px;background:#000080;color:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span class="material-symbols-outlined" style="font-size:26px;">corporate_fare</span>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:14px;font-weight:bold;color:#000080;">Кабинет заказчика</span>
+          <span class="win-badge badge-stage-hired">● ДОГОВОР ПОДБОРА АКТИВЕН</span>
+        </div>
+        <div style="font-size:11px;color:#555;margin-top:2px;">
+          Отслеживание статуса подбора сотрудников IT-рекрутерами агентства BulBaHunt
+        </div>
+      </div>
+    </div>
+
+    <!-- Быстрые действия -->
+    <div style="display:flex;gap:4px;flex-wrap:wrap;">
+      <a href="/employer/vacancies/create" class="win95-btn win95-btn-primary">
+        <span class="material-symbols-outlined" style="font-size:14px;">add_task</span>
+        <span>+ Подать заявку на подбор [F3]</span>
+      </a>
+      <a href="/employer/vacancies" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;color:#000080;">business_center</span>
+        <span>Наши вакансии [F2]</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Плашки метрик (4 Sunken Panels) -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:4px;padding:4px;">
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Вакансий в агентстве</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">{{len .Vacancies}}</span>
+        <span class="win-badge badge-stage-new">в работе</span>
+      </div>
+      <div style="font-size:10px;color:#008000;font-family:'Courier Prime',monospace;">● 100% SLA_AGENCY</div>
+    </div>
+
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Кандидатов на согласовании</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:22px;font-weight:bold;color:#00629e;font-family:'Courier Prime',monospace;">В процессе</span>
+      </div>
+      <div style="font-size:10px;color:#00629e;font-family:'Courier Prime',monospace;">Скрининг и интервью</div>
+    </div>
+
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Гарантия замены</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:20px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">90 ДНЕЙ</span>
+      </div>
+      <div style="font-size:10px;color:#006925;font-family:'Courier Prime',monospace;">БЕСПЛАТНО</div>
+    </div>
+
+    <div class="win95-inset" style="padding:6px 10px;">
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Условия оплаты</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
+        <span style="font-size:20px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">ПОСТОПЛАТА</span>
+      </div>
+      <div style="font-size:10px;color:#000080;font-family:'Courier Prime',monospace;">По факту выхода кандидата</div>
+    </div>
+  </div>
+
+  <!-- Таблица вакансий компании -->
+  <div class="win95-inset" style="margin:4px;overflow-x:auto;">
+    <div class="win95-titlebar" style="background:#000080;margin:-1px -1px 4px -1px;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="material-symbols-outlined" style="font-size:14px;">business_center</span>
+        <span>COMPANY_VACANCIES_TABLE — Проекты подбора компании ({{len .Vacancies}})</span>
+      </div>
+      <a href="/employer/vacancies/create" class="win95-btn" style="padding:1px 6px;font-size:10px;">+ Заявка</a>
+    </div>
+
+    {{if .Vacancies}}
+      <table class="win95-table">
+        <thead>
+          <tr>
+            <th>Позиция</th>
+            <th>Специализация</th>
+            <th>Зарплатная вилка</th>
+            <th>Ответственный рекрутер</th>
+            <th>Статус</th>
+            <th>Дата заявки</th>
+            <th style="text-align:right;">Кандидаты</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Vacancies}}
+          <tr>
+            <td>
+              <a href="/employer/vacancies/{{.ID}}" style="font-weight:bold;color:#000080;text-decoration:none;">{{.Title}}</a>
+            </td>
+            <td>
+              <span class="win-badge badge-stage-new">{{.SpecialtyName}}</span>
+            </td>
+            <td style="font-family:'Courier Prime',monospace;font-weight:bold;color:#006925;">
+              {{salary .SalaryMin .SalaryMax}}
+            </td>
+            <td>
+              {{if .RecruiterName}}
+                <b style="color:#00629e;">{{.RecruiterName}}</b>
+              {{else}}
+                <span style="color:#666;">Назначается агентством</span>
+              {{end}}
+            </td>
+            <td>
+              <span class="win-badge {{if eq .Status "open"}}badge-stage-hired{{else if eq .Status "closed"}}badge-stage-rejected{{else}}badge-stage-screening{{end}}">
+                {{.Status}}
+              </span>
+            </td>
+            <td style="font-family:'Courier Prime',monospace;font-size:11px;">
+              {{date .CreatedAt}}
+            </td>
+            <td style="text-align:right;">
+              <a href="/employer/vacancies/{{.ID}}" class="win95-btn win95-btn-primary" style="padding:2px 8px;">
+                Кандидаты →
+              </a>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    {{else}}
+      <div style="padding:40px;text-align:center;color:#666;">
+        <div style="font-size:32px;margin-bottom:8px;">🏢</div>
+        <div style="font-weight:bold;font-size:14px;color:#000080;">У вас пока нет открытых заявок на подбор</div>
+        <div style="font-size:11px;margin-top:4px;">Подайте первую заявку, и рекрутеры агентства немедленно возьмут её в работу.</div>
+        <div style="margin-top:12px;">
+          <a href="/employer/vacancies/create" class="win95-btn win95-btn-primary">+ Подать заявку на подбор</a>
+        </div>
+      </div>
+    {{end}}
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>EMPLOYER_WORKSPACE: OK</span>
+    <span>RECRUITMENT_AGENCY_BRIDGE: CONNECTED</span>
+  </div>
+</div>
+{{end}}

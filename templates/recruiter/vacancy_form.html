@@ -1,0 +1,119 @@
+{{template "base" .}}
+
+{{define "title"}}{{if .IsNew}}Новая вакансия{{else}}Редактирование вакансии{{end}} — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:850px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">edit_document</span>
+      <span>VACANCY_EDITOR.EXE — {{if .IsNew}}Создание новой вакансии{{else}}Редактирование вакансии #{{.Vacancy.ID}}{{end}}</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies'">✕</button>
+    </div>
+  </div>
+
+  <div class="win95-inset" style="padding:14px;margin:3px;">
+    <form method="POST" action="{{if .IsNew}}/recruiter/vacancies/create{{else}}/recruiter/vacancies/{{.Vacancy.ID}}/edit{{end}}">
+      
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Название позиции *</label>
+        <input type="text" name="title" class="win95-field w-full" value="{{if not .IsNew}}{{.Vacancy.Title}}{{end}}" placeholder="например: Senior Go Developer" required>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Компания-работодатель *</label>
+          <select name="employer_id" class="win95-field w-full" required>
+            <option value="">-- Выберите компанию --</option>
+            {{range .Employers}}
+              <option value="{{.ID}}" {{if not $.IsNew}}{{if eq $.Vacancy.EmployerID .ID}}selected{{end}}{{end}}>{{.CompanyName}} ({{.ContactPerson}})</option>
+            {{end}}
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Специализация:</label>
+          <select name="specialty_id" class="win95-field w-full">
+            <option value="">-- Выберите специализацию --</option>
+            {{range .Specialties}}
+              <option value="{{.ID}}" {{if not $.IsNew}}{{if eqPtr $.Vacancy.SpecialtyID .ID}}selected{{end}}{{end}}>{{.Name}}</option>
+            {{end}}
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Зарплата от (руб.):</label>
+          <input type="number" name="salary_min" class="win95-field w-full" value="{{if not .IsNew}}{{if .Vacancy.SalaryMin}}{{.Vacancy.SalaryMin}}{{end}}{{end}}" placeholder="150000">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Зарплата до (руб.):</label>
+          <input type="number" name="salary_max" class="win95-field w-full" value="{{if not .IsNew}}{{if .Vacancy.SalaryMax}}{{.Vacancy.SalaryMax}}{{end}}{{end}}" placeholder="250000">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Формат работы:</label>
+          <select name="work_format" class="win95-field w-full">
+            <option value="office" {{if not .IsNew}}{{if eq .Vacancy.WorkFormat "office"}}selected{{end}}{{end}}>Офис</option>
+            <option value="remote" {{if not .IsNew}}{{if eq .Vacancy.WorkFormat "remote"}}selected{{end}}{{end}}>Удаленно</option>
+            <option value="hybrid" {{if not .IsNew}}{{if eq .Vacancy.WorkFormat "hybrid"}}selected{{end}}{{end}}>Гибридный</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Город / Локация:</label>
+          <input type="text" name="location" class="win95-field w-full" value="{{if not .IsNew}}{{.Vacancy.Location}}{{end}}" placeholder="Москва">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Статус вакансии:</label>
+          <select name="status" class="win95-field w-full">
+            <option value="open" {{if not .IsNew}}{{if eq .Vacancy.Status "open"}}selected{{end}}{{end}}>Открыта</option>
+            <option value="in_progress" {{if not .IsNew}}{{if eq .Vacancy.Status "in_progress"}}selected{{end}}{{end}}>В работе</option>
+            <option value="draft" {{if not .IsNew}}{{if eq .Vacancy.Status "draft"}}selected{{end}}{{end}}>Черновик</option>
+            <option value="closed" {{if not .IsNew}}{{if eq .Vacancy.Status "closed"}}selected{{end}}{{end}}>Закрыта</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Описание вакансии и обязанностей:</label>
+        <textarea name="description" class="win95-field w-full" rows="5" placeholder="Опишите задачи, проект и условия...">{{if not .IsNew}}{{.Vacancy.Description}}{{end}}</textarea>
+      </div>
+
+      <!-- Навыки для авто-матчинга -->
+      <fieldset class="win95-group" style="margin-bottom:12px;background:#c0c0c0;">
+        <legend class="win95-group-title">ТРЕБУЕМЫЕ НАВЫКИ ДЛЯ MATCH SCORE:</legend>
+        <div style="font-size:10px;color:#333;margin-bottom:6px;">
+          Отметьте ключевые навыки, необходимые для кандидата:
+        </div>
+        <div class="win95-inset" style="max-height:160px;overflow-y:auto;padding:6px;display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:4px;">
+          {{range .Skills}}
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;background:#dfdfdf;padding:2px 4px;border:1px solid #c0c0c0;">
+              <input type="checkbox" name="skill_ids" value="{{.ID}}" id="sk_{{.ID}}">
+              <span><b>{{.Name}}</b> <small style="color:#555;">({{.Category}})</small></span>
+            </label>
+          {{end}}
+        </div>
+      </fieldset>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c0c0c0;padding-top:10px;">
+        <a href="/recruiter/vacancies" class="win95-btn">← Отмена</a>
+        <button type="submit" class="win95-btn win95-btn-primary" style="padding:5px 20px;">
+          <span class="material-symbols-outlined" style="font-size:16px;">save</span>
+          <span>Сохранить вакансию [OK]</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>VACANCY_FORM: READY</span>
+    <span>TRIGGER_AUDIT: ENABLED</span>
+  </div>
+</div>
+{{end}}

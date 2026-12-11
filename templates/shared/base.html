@@ -1,0 +1,1715 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{block "title" .}}BulBaHunt 95 — Автоматизированная ИС Рекрутинга{{end}}</title>
+  
+  <!-- Retro Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+  
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    
+    :root {
+      --win-desktop-bg: #008080;
+      --win-chassis-bg: #c0c0c0;
+      --win-surface-bg: #ffffff;
+      --win-text-color: #000000;
+      --win-text-muted: #555555;
+      --win-accent-color: #000080;
+      --win-titlebar-bg: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+      --win-titlebar-text: #ffffff;
+      --win-table-hover: #e4edf8;
+      --win-bevel-light: #ffffff;
+      --win-bevel-highlight: #dfdfdf;
+      --win-bevel-shadow: #808080;
+      --win-bevel-dark: #000000;
+      --win-sunken-bg: #dfdfdf;
+    }
+
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--win-desktop-bg, #008080);
+      color: var(--win-text-color, #000000);
+      font-family: 'Arimo', Tahoma, 'MS Sans Serif', sans-serif;
+      font-size: 12px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease;
+    }
+
+    /* Windows 95 Authentic Bevel Borders */
+    .win95-outset, .win-outset, .bevel-outset {
+      box-shadow: inset 1px 1px 0px var(--win-bevel-light, #ffffff),
+                  inset -1px -1px 0px var(--win-bevel-dark, #000000),
+                  inset 2px 2px 0px var(--win-bevel-highlight, #dfdfdf),
+                  inset -2px -2px 0px var(--win-bevel-shadow, #808080);
+      background-color: var(--win-chassis-bg, #c0c0c0);
+      color: var(--win-text-color, #000000);
+    }
+    .win95-inset, .win-inset, .bevel-inset, .win95-sunken {
+      box-shadow: inset 1px 1px 0px var(--win-bevel-dark, #000000),
+                  inset -1px -1px 0px var(--win-bevel-light, #ffffff),
+                  inset 2px 2px 0px var(--win-bevel-shadow, #808080),
+                  inset -2px -2px 0px var(--win-bevel-highlight, #dfdfdf);
+      background-color: var(--win-surface-bg, #ffffff);
+      color: var(--win-text-color, #000000);
+    }
+    .win95-sunken-gray {
+      box-shadow: inset 1px 1px 0px var(--win-bevel-shadow, #808080),
+                  inset -1px -1px 0px var(--win-bevel-light, #ffffff);
+      background-color: var(--win-sunken-bg, #dfdfdf);
+      color: var(--win-text-color, #000000);
+    }
+    .win-depressed, .win95-depressed, .win95-btn:active, .win95-title-btn:active {
+      box-shadow: inset 1px 1px 0px var(--win-bevel-dark, #000000),
+                  inset -1px -1px 0px var(--win-bevel-light, #ffffff) !important;
+      transform: translate(1px, 1px);
+    }
+    .win95-titlebar {
+      background: var(--win-titlebar-bg, linear-gradient(90deg, #000080 0%, #1084d0 100%));
+      color: var(--win-titlebar-text, #ffffff);
+      padding: 3px 6px;
+      font-weight: bold;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      letter-spacing: 0.3px;
+    }
+    .win95-btn {
+      background-color: var(--win-chassis-bg, #c0c0c0);
+      box-shadow: inset 1px 1px 0px var(--win-bevel-light, #ffffff),
+                  inset -1px -1px 0px var(--win-bevel-dark, #000000),
+                  inset 2px 2px 0px var(--win-bevel-highlight, #dfdfdf),
+                  inset -2px -2px 0px var(--win-bevel-shadow, #808080);
+      border: 1px solid var(--win-bevel-dark, #000000);
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--win-text-color, #000000);
+      text-decoration: none;
+      user-select: none;
+    }
+    .win95-btn:hover {
+      filter: brightness(1.08);
+    }
+    .win95-btn-primary {
+      background-color: var(--win-accent-color, #000080) !important;
+      color: #ffffff !important;
+    }
+    .win95-btn-primary:hover {
+      filter: brightness(1.15);
+    }
+    .win95-title-btn {
+      width: 16px;
+      height: 14px;
+      background-color: var(--win-chassis-bg, #c0c0c0);
+      box-shadow: inset 1px 1px 0px var(--win-bevel-light, #ffffff),
+                  inset -1px -1px 0px var(--win-bevel-dark, #000000),
+                  inset 2px 2px 0px var(--win-bevel-highlight, #dfdfdf),
+                  inset -2px -2px 0px var(--win-bevel-shadow, #808080);
+      border: none;
+      font-size: 10px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      line-height: 1;
+      color: var(--win-text-color, #000000);
+      padding: 0;
+    }
+    .win95-field {
+      box-shadow: inset 1px 1px 0px var(--win-bevel-dark, #000000),
+                  inset -1px -1px 0px var(--win-bevel-light, #ffffff),
+                  inset 2px 2px 0px var(--win-bevel-shadow, #808080),
+                  inset -2px -2px 0px var(--win-bevel-highlight, #dfdfdf);
+      background-color: var(--win-surface-bg, #ffffff);
+      color: var(--win-text-color, #000000);
+      border: none;
+      padding: 4px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+    .win95-field:focus {
+      outline: 1px dotted var(--win-accent-color, #000080);
+    }
+    .win95-group {
+      border: 1px solid var(--win-bevel-shadow, #808080);
+      box-shadow: inset 1px 1px 0px var(--win-bevel-light, #ffffff);
+      padding: 8px 12px;
+      margin-top: 8px;
+      position: relative;
+    }
+    .win95-group-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--win-accent-color, #000080);
+      padding: 0 4px;
+    }
+
+    /* Text Selection */
+    *::selection {
+      background-color: var(--win-accent-color, #000080) !important;
+      color: #ffffff !important;
+    }
+    *::-moz-selection {
+      background-color: var(--win-accent-color, #000080) !important;
+      color: #ffffff !important;
+    }
+
+    /* Tables */
+    .win95-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: var(--win-surface-bg, #ffffff);
+      color: var(--win-text-color, #000000);
+    }
+    .win95-table th {
+      background-color: var(--win-chassis-bg, #c0c0c0);
+      color: var(--win-text-color, #000000);
+      box-shadow: inset 1px 1px 0px var(--win-bevel-light, #ffffff),
+                  inset -1px -1px 0px var(--win-bevel-shadow, #808080);
+      padding: 4px 8px;
+      text-align: left;
+      font-weight: bold;
+      border: 1px solid var(--win-bevel-shadow, #808080);
+    }
+    .win95-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--win-bevel-shadow, #dfdfdf);
+      border-right: 1px solid var(--win-bevel-shadow, #dfdfdf);
+      transition: background-color 0.05s ease;
+      color: var(--win-text-color, #000000);
+    }
+    .win95-table tbody tr:hover td {
+      background-color: var(--win-table-hover, #e4edf8) !important;
+      color: var(--win-text-color, #000000);
+    }
+    .win95-table tbody tr:hover td a {
+      color: var(--win-accent-color, #000080);
+      text-decoration: underline;
+    }
+    .win95-table tbody tr:hover td .win95-btn {
+      color: var(--win-text-color, #000000) !important;
+    }
+    .win95-table tbody tr:active td {
+      filter: brightness(0.92);
+    }
+
+    /* Kanban Elements */
+    .kanban-board {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .kanban-col {
+      min-width: 270px;
+      max-width: 300px;
+      background-color: var(--win-chassis-bg, #c0c0c0);
+      box-shadow: inset 1px 1px 0px var(--win-bevel-dark, #000000),
+                  inset -1px -1px 0px var(--win-bevel-light, #ffffff),
+                  inset 2px 2px 0px var(--win-bevel-shadow, #808080),
+                  inset -2px -2px 0px var(--win-bevel-highlight, #dfdfdf);
+      padding: 6px;
+      min-height: 520px;
+      flex-shrink: 0;
+      color: var(--win-text-color, #000000);
+    }
+    .kanban-card {
+      background: var(--win-surface-bg, #ffffff);
+      box-shadow: inset 1px 1px 0px var(--win-bevel-light, #ffffff),
+                  inset -1px -1px 0px var(--win-bevel-dark, #000000),
+                  inset 2px 2px 0px var(--win-bevel-highlight, #dfdfdf),
+                  inset -2px -2px 0px var(--win-bevel-shadow, #808080);
+      padding: 8px;
+      margin-bottom: 6px;
+      color: var(--win-text-color, #000000);
+    }
+
+    /* Global Dynamic Overrides for Accent and Muted Colors */
+    [style*="color:#000080"], [style*="color: #000080"] {
+      color: var(--win-accent-color) !important;
+    }
+    [style*="background:#000080"], [style*="background: #000080"],
+    [style*="background-color:#000080"], [style*="background-color: #000080"] {
+      background: var(--win-accent-color) !important;
+    }
+    [style*="color:#555"], [style*="color: #555"],
+    [style*="color:#666"], [style*="color: #666"],
+    [style*="color:#777"], [style*="color: #777"] {
+      color: var(--win-text-muted) !important;
+    }
+    nav a[style*="color:#000"], nav a[style*="color: #000"],
+    header a[style*="color:#000"], header a[style*="color: #000"] {
+      color: var(--win-text-color) !important;
+    }
+
+    /* Badges */
+    .win-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-family: 'Courier Prime', monospace;
+      font-weight: bold;
+      border: 1px solid #808080;
+    }
+    .badge-stage-new { background-color: #e0f2fe; color: #0369a1; }
+    .badge-stage-screening { background-color: #fef3c7; color: #b45309; }
+    .badge-stage-interview { background-color: #ede9fe; color: #6d28d9; }
+    .badge-stage-tech_interview { background-color: #fae8ff; color: #a21caf; }
+    .badge-stage-offer { background-color: #dcfce7; color: #15803d; }
+    .badge-stage-hired { background-color: #008000; color: #ffffff; }
+    .badge-stage-rejected { background-color: #ba1a1a; color: #ffffff; }
+
+    /* Layout Utility Classes */
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .grid { display: grid; }
+    .w-full { width: 100%; }
+    .font-mono { font-family: 'Courier Prime', monospace; }
+    .text-sm { font-size: 11px; }
+    .font-bold { font-weight: bold; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .htmx-indicator { display: none; }
+    .htmx-request .htmx-indicator { display: inline-block; }
+    .htmx-request.htmx-indicator { display: inline-block; }
+
+    @media (max-width: 768px) {
+      .desktop-sidebar { display: none; }
+      .desktop-main { margin-left: 0 !important; }
+    }
+  </style>
+</head>
+<body style="display:flex;flex-direction:column;min-height:100vh;padding-bottom:38px;">
+
+  <!-- 1. Верхняя панель Windows 95 (Workstation Header) -->
+  <header class="win95-outset" style="position:fixed;top:0;left:0;right:0;height:68px;z-index:90;padding:2px 3px;">
+    <!-- Заголовок окна ОС -->
+    <div class="win95-titlebar" style="height:24px;">
+      <div style="display:flex;align-items:center;gap:6px;overflow:hidden;">
+        <span class="material-symbols-outlined" style="font-size:16px;">terminal</span>
+        <span class="truncate" style="font-size:11px;letter-spacing:0.5px;">
+          BULBAHUNT 95 PROD — [
+          {{if .Session}}
+            {{if eq .Session.Role "candidate"}}CANDIDATE_WORKSPACE: {{.Session.Email}}
+            {{else if eq .Session.Role "recruiter"}}RECRUITER_DESKTOP: {{.Session.Email}}
+            {{else if eq .Session.Role "employer"}}EMPLOYER_CONSOLE: {{.Session.Email}}
+            {{else if eq .Session.Role "admin"}}ADMIN_WORKSTATION.EXE \\AGENCY_ROOT\SYS
+            {{end}}
+          {{else}}
+            GUEST_SESSION
+          {{end}}
+          ]
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;">
+        <button class="win95-title-btn" title="Свернуть">_</button>
+        <button class="win95-title-btn" title="Развернуть">□</button>
+        <button class="win95-title-btn" title="Закрыть" onclick="window.location.href='/'">✕</button>
+      </div>
+    </div>
+
+    <!-- Меню и системные индикаторы -->
+    <div style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 6px;border-top:1px solid #808080;border-bottom:1px solid #ffffff;">
+      <!-- Текстовое меню -->
+      <nav style="display:flex;align-items:center;gap:8px;font-size:12px;">
+        <a href="/" style="color:#000;text-decoration:none;padding:2px 6px;"><u>Ф</u>айл</a>
+        <a href="#" style="color:#000;text-decoration:none;padding:2px 6px;"><u>П</u>равка</a>
+        <a href="#" style="color:#000;text-decoration:none;padding:2px 6px;"><u>В</u>ид</a>
+        {{if .Session}}
+          {{if eq .Session.Role "candidate"}}
+            <a href="/candidate/vacancies" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>В</u>акансии</a>
+            <a href="/candidate/resumes" style="color:#000;text-decoration:none;padding:2px 6px;"><u>Р</u>езюме</a>
+            <a href="/candidate/applications" style="color:#000;text-decoration:none;padding:2px 6px;"><u>О</u>клики</a>
+          {{else if eq .Session.Role "recruiter"}}
+            <a href="/recruiter/vacancies" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>В</u>оронка</a>
+            <a href="/recruiter/resumes" style="color:#000;text-decoration:none;padding:2px 6px;"><u>Р</u>езюме</a>
+            <a href="/recruiter/interviews" style="color:#000;text-decoration:none;padding:2px 6px;"><u>И</u>нтервью</a>
+          {{else if eq .Session.Role "employer"}}
+            <a href="/employer/vacancies" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>В</u>акансии</a>
+            <a href="/employer/vacancies/create" style="color:#000;text-decoration:none;padding:2px 6px;"><u>З</u>аявка</a>
+          {{else if eq .Session.Role "admin"}}
+            <a href="/admin/users" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>П</u>ользователи</a>
+            <a href="/admin/vacancies" style="color:#000;text-decoration:none;padding:2px 6px;"><u>В</u>акансии</a>
+            <a href="/admin/audit-log" style="color:#000;text-decoration:none;padding:2px 6px;"><u>А</u>удит</a>
+          {{end}}
+        {{end}}
+      </nav>
+
+      <!-- Индикаторы пользователя справа -->
+      <div style="display:flex;align-items:center;gap:6px;">
+        {{if .Session}}
+          <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:11px;display:flex;align-items:center;gap:4px;">
+            <span style="display:inline-block;width:7px;height:7px;background:#008000;border-radius:50%;"></span>
+            <span style="font-weight:bold;color:#000080;">{{.Session.Role}}</span>:
+            <span class="truncate" style="max-width:160px;">{{.Session.Email}}</span>
+          </div>
+
+          <form method="POST" action="/logout" style="margin:0;">
+            <button type="submit" class="win95-btn" style="padding:2px 8px;font-size:11px;" title="Завершить сессию">
+              <span class="material-symbols-outlined" style="font-size:13px;color:#ba1a1a;">power_settings_new</span>
+              <span>Выход</span>
+            </button>
+          </form>
+        {{else}}
+          <a href="/login" class="win95-btn" style="padding:2px 8px;font-size:11px;">Войти</a>
+          <a href="/register" class="win95-btn win95-btn-primary" style="padding:2px 8px;font-size:11px;">Регистрация</a>
+        {{end}}
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Рабочее пространство (Сайдбар + Контент) -->
+  <div style="display:flex;flex:1;padding-top:72px;">
+    
+    <!-- Левый классический сайдбар Win95 (240px) -->
+    <aside class="desktop-sidebar win95-outset" style="position:fixed;left:0;top:70px;bottom:36px;width:240px;padding:4px;display:flex;flex-direction:column;justify-content:space-between;z-index:80;overflow-y:auto;">
+      <div style="display:flex;flex-direction:column;gap:3px;">
+        <!-- Заголовок навигатора -->
+        <div class="win95-titlebar" style="padding:2px 6px;font-size:11px;">
+          <span>БЫСТРЫЙ ДОСТУП</span>
+          <span class="material-symbols-outlined" style="font-size:14px;">folder_open</span>
+        </div>
+
+        <!-- Кнопки быстрого доступа по ролям -->
+        <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
+          {{if .Session}}
+            {{if eq .Session.Role "candidate"}}
+              <a href="/candidate/dashboard" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">desktop_windows</span>Рабочий стол</span>
+                <span class="font-mono text-sm" style="color:#555;">[F1]</span>
+              </a>
+              <a href="/candidate/vacancies" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">travel_explore</span>Каталог вакансий</span>
+                <span class="font-mono text-sm" style="color:#555;">[F2]</span>
+              </a>
+              <a href="/candidate/resumes" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">description</span>Мои резюме</span>
+                <span class="font-mono text-sm" style="color:#555;">[F3]</span>
+              </a>
+              <a href="/candidate/applications" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">send</span>Мои отклики</span>
+                <span class="font-mono text-sm" style="color:#555;">[F4]</span>
+              </a>
+              <a href="/candidate/profile" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">badge</span>Профиль соискателя</span>
+                <span class="font-mono text-sm" style="color:#555;">[F5]</span>
+              </a>
+            {{else if eq .Session.Role "recruiter"}}
+              <a href="/recruiter/dashboard" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">desktop_windows</span>Рабочий стол</span>
+                <span class="font-mono text-sm" style="color:#555;">[F1]</span>
+              </a>
+              <a href="/recruiter/vacancies" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">view_kanban</span>Вакансии и воронка</span>
+                <span class="font-mono text-sm" style="color:#555;">[F2]</span>
+              </a>
+              <a href="/recruiter/resumes" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">group</span>База резюме</span>
+                <span class="font-mono text-sm" style="color:#555;">[F3]</span>
+              </a>
+              <a href="/recruiter/interviews" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">calendar_today</span>Собеседования</span>
+                <span class="font-mono text-sm" style="color:#555;">[F4]</span>
+              </a>
+            {{else if eq .Session.Role "employer"}}
+              <a href="/employer/dashboard" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">desktop_windows</span>Рабочий стол</span>
+                <span class="font-mono text-sm" style="color:#555;">[F1]</span>
+              </a>
+              <a href="/employer/vacancies" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">business_center</span>Наши вакансии</span>
+                <span class="font-mono text-sm" style="color:#555;">[F2]</span>
+              </a>
+              <a href="/employer/vacancies/create" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">add_task</span>Подать заявку</span>
+                <span class="font-mono text-sm" style="color:#555;">[F3]</span>
+              </a>
+            {{else if eq .Session.Role "admin"}}
+              <a href="/admin" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">monitoring</span>Главный дашборд</span>
+                <span class="font-mono text-sm" style="color:#555;">[F1]</span>
+              </a>
+              <a href="/admin/users" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">group</span>Пользователи</span>
+                <span class="font-mono text-sm" style="color:#555;">[F2]</span>
+              </a>
+              <a href="/admin/vacancies" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">assignment</span>Все вакансии</span>
+                <span class="font-mono text-sm" style="color:#555;">[F3]</span>
+              </a>
+              <a href="/admin/resumes" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">contact_page</span>База резюме</span>
+                <span class="font-mono text-sm" style="color:#555;">[F4]</span>
+              </a>
+              <a href="/admin/applications" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">schema</span>Все заявки</span>
+                <span class="font-mono text-sm" style="color:#555;">[F5]</span>
+              </a>
+              <a href="/admin/skills" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">menu_book</span>Справочники</span>
+                <span class="font-mono text-sm" style="color:#555;">[F6]</span>
+              </a>
+              <a href="/admin/analytics" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">query_stats</span>KPI и отчеты</span>
+                <span class="font-mono text-sm" style="color:#555;">[F7]</span>
+              </a>
+              <a href="/admin/audit-log" class="win95-btn" style="justify-content:space-between;text-align:left;width:100%;padding:4px 6px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;color:#000080;">verified_user</span>Аудит-лог</span>
+                <span class="font-mono text-sm" style="color:#555;">[F8]</span>
+              </a>
+            {{end}}
+          {{end}}
+        </div>
+      </div>
+
+      <!-- Аутентичный блок системной диагностики внизу сайдбара -->
+      <div class="win95-inset" style="padding:6px;font-family:'Courier Prime',monospace;font-size:10px;margin-top:8px;">
+        <div style="font-weight:bold;color:#000080;border-bottom:1px solid #c0c0c0;padding-bottom:2px;margin-bottom:3px;">
+          SYS_DIAGNOSTICS_BOX
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:#555;">STATUS:</span>
+          <span style="color:#008000;font-weight:bold;">ONLINE [OK]</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:#555;">CLUSTER:</span>
+          <span>PGX_V5_MAIN</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:#555;">PORT:</span>
+          <span>5433 / 8080</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:#555;">ENCRYPT:</span>
+          <span>SSL-128 RSA</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Основное окно приложения (Main Canvas) -->
+    <main class="desktop-main" style="margin-left:240px;flex:1;padding:8px 12px;min-height:calc(100vh - 108px);background-color:var(--win-desktop-bg, #008080);">
+      
+      <!-- Системные уведомления (Flash Alerts) как диалоговые окна Win95 -->
+      {{if .Error}}
+      <div class="win95-outset" style="margin-bottom:10px;padding:2px;">
+        <div class="win95-titlebar" style="background:#ba1a1a;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="material-symbols-outlined" style="font-size:16px;">error</span>
+            <span>SYSTEM_ALERT: Ошибка операции</span>
+          </div>
+          <button class="win95-title-btn" onclick="this.parentElement.parentElement.remove()">✕</button>
+        </div>
+        <div class="win95-inset" style="padding:8px 12px;color:#93000a;font-weight:bold;font-size:12px;">
+          {{.Error}}
+        </div>
+      </div>
+      {{end}}
+
+      {{if .Success}}
+      <div class="win95-outset" style="margin-bottom:10px;padding:2px;">
+        <div class="win95-titlebar" style="background:#006925;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="material-symbols-outlined" style="font-size:16px;">check_circle</span>
+            <span>SYSTEM_INFO: Операция выполнена успешно</span>
+          </div>
+          <button class="win95-title-btn" onclick="this.parentElement.parentElement.remove()">✕</button>
+        </div>
+        <div class="win95-inset" style="padding:8px 12px;color:#006925;font-weight:bold;font-size:12px;">
+          {{.Success}}
+        </div>
+      </div>
+      {{end}}
+
+      <!-- Содержимое конкретной страницы -->
+      {{template "content" .}}
+    </main>
+  </div>
+
+  <!-- Модальное окно свойств оформления и звука (THEMES_CONFIG.EXE) -->
+  <div id="win95-theme-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.35);z-index:2000;align-items:center;justify-content:center;">
+    <div class="win95-outset" style="width:440px;max-width:95vw;padding:3px;box-shadow:4px 4px 10px rgba(0,0,0,0.5);">
+      <!-- Titlebar -->
+      <div class="win95-titlebar">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:16px;">palette</span>
+          <span>THEMES_CONFIG.EXE — Свойства: Темы и Звук</span>
+        </div>
+        <button class="win95-title-btn" onclick="closeThemeModal()">✕</button>
+      </div>
+
+      <div style="padding:10px;background:var(--win-chassis-bg, #c0c0c0);">
+        <!-- Вкладка Оформление -->
+        <fieldset class="win95-group" style="margin-bottom:10px;">
+          <legend class="win95-group-title">ЦВЕТОВАЯ СХЕМА РАБОЧЕГО СТОЛА</legend>
+          
+          <!-- Превью экрана -->
+          <div id="themePreviewBox" class="win95-inset" style="height:96px;background:#008080;display:flex;align-items:center;justify-content:center;margin-bottom:8px;position:relative;overflow:hidden;border:2px inset #fff;">
+            <!-- Миниатюрное окно в превью -->
+            <div id="previewInnerWin" class="win95-outset" style="width:220px;padding:2px;position:relative;box-shadow:2px 2px 5px rgba(0,0,0,0.5);">
+              <div id="previewTitlebar" style="background:linear-gradient(90deg, #000080 0%, #1084d0 100%);color:#fff;font-size:9px;padding:2px 4px;display:flex;justify-content:space-between;font-weight:bold;">
+                <span>Active Window</span>
+                <span>✕</span>
+              </div>
+              <div id="previewInnerContent" style="background:#fff;padding:6px;font-size:9px;color:#000;">
+                <span id="previewAccentText" style="color:#000080;font-weight:bold;">BulBaHunt 95</span>
+                <div id="previewSubText" style="color:#555;font-size:8px;">Automated Recruitment System</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label style="font-size:11px;font-weight:bold;white-space:nowrap;">Схема:</label>
+            <select id="winThemeSelect" class="win95-field" style="flex:1;" onchange="previewSelectedTheme(this.value)">
+              <option value="teal">Teal 95 (Классический Windows 95)</option>
+              <option value="matrix">Matrix Hacker (Зелёный терминал)</option>
+              <option value="cyberpunk">Cyberpunk Neon 2077 (Синтвейв)</option>
+              <option value="desert">Desert Sand (Пустынный пергамент)</option>
+              <option value="nt_blue">Windows NT Cobalt (Индустриальный синий)</option>
+              <option value="burgundy">Burgundy Royale (Винтаж бордо)</option>
+              <option value="slate">Slate Monochrome (Тёмный графит)</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Вкладка Звуковые эффекты -->
+        <fieldset class="win95-group" style="margin-bottom:12px;">
+          <legend class="win95-group-title">ЗВУКОВАЯ СХЕМА (WEB AUDIO PCM)</legend>
+          
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:bold;font-size:11px;margin-bottom:8px;">
+            <input type="checkbox" id="winSoundCheckbox" onchange="toggleSoundCheckbox(this.checked)">
+            <span>Включить ретро-звуки Windows 95 (клики, Tada!, фанфары)</span>
+          </label>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="win95-btn" onclick="Win95Audio.playTada()" style="font-size:10px;">
+              🎵 Тест: Tada!
+            </button>
+            <button type="button" class="win95-btn" onclick="Win95Audio.playChord()" style="font-size:10px;">
+              🔔 Тест: Аккорд
+            </button>
+            <button type="button" class="win95-btn" onclick="Win95Audio.playClick()" style="font-size:10px;">
+              🔘 Тест: Клик
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- Кнопки действия -->
+        <div style="display:flex;justify-content:flex-end;gap:6px;">
+          <button type="button" class="win95-btn win95-btn-primary" onclick="applyThemeAndSave()" style="padding:4px 16px;">
+            OK
+          </button>
+          <button type="button" class="win95-btn" onclick="closeThemeModal()" style="padding:4px 12px;">
+            Отмена
+          </button>
+          <button type="button" class="win95-btn" onclick="applyThemePreviewNow()" style="padding:4px 12px;">
+            Применить
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее меню ПУСК -->
+  <div id="win95-start-menu" style="display:none;position:fixed;bottom:36px;left:2px;width:230px;z-index:2000;padding:2px;box-shadow:3px 3px 10px rgba(0,0,0,0.5);" class="win95-outset">
+    <div style="display:flex;background:var(--win-chassis-bg, #dfdfdf);">
+      <!-- Вертикальная полоса Win95 -->
+      <div style="width:28px;background:var(--win-titlebar-bg, linear-gradient(180deg, #000080 0%, #1084d0 100%));color:var(--win-titlebar-text, #fff);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;">
+        <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Courier Prime',monospace;font-weight:bold;letter-spacing:2px;font-size:13px;">
+          BulBaHunt 95
+        </span>
+      </div>
+      <!-- Пункты меню -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:1px;padding:3px;">
+        <button type="button" class="win95-btn" onclick="openThemeModal(); toggleStartMenu(false);" style="justify-content:flex-start;width:100%;padding:5px 8px;font-size:11px;">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#000080;">palette</span>
+          <span>Темы оформления...</span>
+        </button>
+        <button type="button" class="win95-btn" onclick="toggleSoundFromTray(); toggleStartMenu(false);" style="justify-content:flex-start;width:100%;padding:5px 8px;font-size:11px;">
+          <span class="material-symbols-outlined" id="start-menu-sound-icon" style="font-size:16px;color:#000080;">volume_up</span>
+          <span id="start-menu-sound-label">Звук: ВКЛ</span>
+        </button>
+        <button type="button" class="win95-btn" onclick="summonClippy(); toggleStartMenu(false);" style="justify-content:flex-start;width:100%;padding:5px 8px;font-size:11px;">
+          <span style="font-size:14px;line-height:1;">🥔</span>
+          <span>Бульба-Советник (Alt+C)</span>
+        </button>
+        <div style="height:1px;background:var(--win-bevel-shadow, #808080);margin:3px 0;"></div>
+        <a href="/" class="win95-btn" style="justify-content:flex-start;width:100%;padding:5px 8px;font-size:11px;text-decoration:none;">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#000080;">home</span>
+          <span>Главный лендинг</span>
+        </a>
+        <a href="/login" class="win95-btn" style="justify-content:flex-start;width:100%;padding:5px 8px;font-size:11px;text-decoration:none;">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#000080;">key</span>
+          <span>Сменить аккаунт</span>
+        </a>
+        <div style="height:1px;background:var(--win-bevel-shadow, #808080);margin:3px 0;"></div>
+        <form method="POST" action="/logout" style="margin:0;">
+          <button type="submit" class="win95-btn" style="justify-content:flex-start;width:100%;padding:5px 8px;font-size:11px;">
+            <span class="material-symbols-outlined" style="font-size:16px;color:#ba1a1a;">power_settings_new</span>
+            <span>Завершение работы</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Нижняя панель задач Windows 95 (Taskbar) -->
+  <footer class="win95-outset" style="position:fixed;bottom:0;left:0;right:0;height:36px;display:flex;align-items:center;justify-content:space-between;padding:2px 4px;z-index:100;">
+    <!-- Кнопка Пуск и активные вкладки -->
+    <div style="display:flex;align-items:center;gap:4px;">
+      <button type="button" id="win95-start-btn" class="win95-btn" onclick="toggleStartMenu(); event.stopPropagation();" style="height:28px;padding:2px 10px;font-weight:bold;display:flex;align-items:center;gap:4px;">
+        <span style="display:inline-block;width:14px;height:14px;background:var(--win-accent-color, #000080);color:#fff;text-align:center;line-height:14px;font-size:10px;">❖</span>
+        <span>Пуск</span>
+      </button>
+      <div style="height:24px;width:2px;border-left:1px solid var(--win-bevel-shadow, #808080);border-right:1px solid var(--win-bevel-light, #ffffff);margin:0 4px;"></div>
+      
+      <!-- Вкладка текущего окна -->
+      <div class="win95-sunken-gray" style="padding:4px 10px;font-weight:bold;font-size:11px;display:flex;align-items:center;gap:6px;box-shadow:inset 1px 1px 0 var(--win-bevel-dark, #000),inset -1px -1px 0 var(--win-bevel-light, #fff);">
+        <span class="material-symbols-outlined" style="font-size:14px;color:var(--win-accent-color, #000080);">desktop_windows</span>
+        <span class="truncate" style="max-width:240px;">BulBaHunt_95.exe</span>
+      </div>
+    </div>
+
+    <!-- Трей с часами, темами и звуком -->
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:11px;display:flex;align-items:center;gap:6px;">
+      <button type="button" class="win95-title-btn" id="btn-bulba-tray" onclick="summonClippy()" style="width:22px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px;padding:0;" title="Бульба-Советник системы [Alt+C]">
+        🥔
+      </button>
+      <span class="material-symbols-outlined" style="font-size:14px;color:var(--win-accent-color, #000080);" title="Сеть подключена: 100 Мбит/с">wifi</span>
+      <button type="button" class="win95-title-btn" onclick="openThemeModal()" style="width:20px;height:20px;" title="Настройка темы оформления [Палитра]">
+        <span class="material-symbols-outlined" style="font-size:14px;color:var(--win-accent-color, #000080);">palette</span>
+      </button>
+      <button type="button" class="win95-title-btn" id="btn-sound-toggle" onclick="toggleSoundFromTray()" style="width:20px;height:20px;" title="Звуковые эффекты Windows 95">
+        <span class="material-symbols-outlined" id="sound-tray-icon" style="font-size:14px;color:var(--win-accent-color, #000080);">volume_up</span>
+      </button>
+      <span id="win95-clock">12:00</span>
+    </div>
+  </footer>
+
+  <script>
+    // ─── 1. Часы в трее ──────────────────────────────────────────
+    function updateWinClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const el = document.getElementById('win95-clock');
+      if (el) el.innerText = h + ':' + m;
+    }
+    updateWinClock();
+    setInterval(updateWinClock, 1000);
+
+    // ─── 2. Windows 95 Sound Engine (Web Audio PCM) ─────────────
+    const Win95Audio = (function() {
+      let ctx = null;
+      let enabled = localStorage.getItem('win95_sound_enabled') !== 'false';
+
+      function initCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume();
+        }
+      }
+
+      function playTone(freq, duration, type, gainVal) {
+        if (!enabled) return;
+        try {
+          initCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(gainVal || 0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch(e) {}
+      }
+
+      return {
+        isEnabled: () => enabled,
+        setEnabled: function(val) {
+          enabled = !!val;
+          localStorage.setItem('win95_sound_enabled', enabled ? 'true' : 'false');
+          updateSoundUI();
+          if (enabled) {
+            initCtx();
+            this.playChord();
+          }
+        },
+        toggle: function() {
+          this.setEnabled(!enabled);
+          return enabled;
+        },
+        // Тактильный клик по кнопке (20ms chirp)
+        playClick: function() {
+          if (!enabled) return;
+          try {
+            initCtx();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(700, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.035);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.001, ctx.currentTime + 0.035);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.035);
+          } catch(e) {}
+        },
+        // Аккорд Windows 95 (Chord)
+        playChord: function() {
+          if (!enabled) return;
+          playTone(523.25, 0.25, 'sine', 0.12);
+          setTimeout(() => playTone(659.25, 0.25, 'sine', 0.12), 40);
+          setTimeout(() => playTone(783.99, 0.35, 'sine', 0.14), 80);
+        },
+        // Tada! Фаны Windows 95
+        playTada: function() {
+          if (!enabled) return;
+          try {
+            initCtx();
+            if (!ctx) return;
+            playTone(392.00, 0.15, 'triangle', 0.12);
+            setTimeout(() => playTone(523.25, 0.18, 'triangle', 0.14), 110);
+            setTimeout(() => playTone(659.25, 0.22, 'triangle', 0.15), 220);
+            setTimeout(() => {
+              playTone(523.25, 0.55, 'sine', 0.14);
+              playTone(659.25, 0.55, 'sine', 0.14);
+              playTone(1046.50, 0.65, 'triangle', 0.18);
+            }, 360);
+          } catch(e) {}
+        },
+        // Предупреждение / Ошибка (Ding)
+        playError: function() {
+          if (!enabled) return;
+          try {
+            initCtx();
+            if (!ctx) return;
+            playTone(330, 0.25, 'sawtooth', 0.1);
+            playTone(440, 0.25, 'sawtooth', 0.1);
+          } catch(e) {}
+        }
+      };
+    })();
+
+    function updateSoundUI() {
+      const isEn = Win95Audio.isEnabled();
+      const trayIcon = document.getElementById('sound-tray-icon');
+      const chk = document.getElementById('winSoundCheckbox');
+      const startLbl = document.getElementById('start-menu-sound-label');
+      const startIcon = document.getElementById('start-menu-sound-icon');
+
+      if (trayIcon) {
+        trayIcon.innerText = isEn ? 'volume_up' : 'volume_off';
+        trayIcon.style.color = isEn ? '#000080' : '#ba1a1a';
+      }
+      if (chk) chk.checked = isEn;
+      if (startLbl) startLbl.innerText = isEn ? 'Звук: ВКЛ' : 'Звук: ВЫКЛ';
+      if (startIcon) {
+        startIcon.innerText = isEn ? 'volume_up' : 'volume_off';
+        startIcon.style.color = isEn ? '#000080' : '#ba1a1a';
+      }
+    }
+
+    function toggleSoundFromTray() {
+      Win95Audio.toggle();
+    }
+
+    function toggleSoundCheckbox(checked) {
+      Win95Audio.setEnabled(checked);
+    }
+
+    // Слушатель кликов по кнопкам для звукового эффекта
+    document.addEventListener('click', function(e) {
+      const btn = e.target.closest('.win95-btn, .win95-title-btn, button, input[type="submit"]');
+      if (btn) {
+        Win95Audio.playClick();
+      }
+    });
+
+    // ─── 3. Темы рабочего стола Windows 95 (Глобальная смена UI) ──
+    const WIN95_THEMES = {
+      teal: {
+        name: 'Teal 95 (Классический Windows 95)',
+        desktop: '#008080',
+        chassis: '#c0c0c0',
+        surface: '#ffffff',
+        text: '#000000',
+        textMuted: '#555555',
+        accent: '#000080',
+        titlebar: 'linear-gradient(90deg, #000080 0%, #1084d0 100%)',
+        titlebarText: '#ffffff',
+        tableHover: '#e4edf8',
+        bevelLight: '#ffffff',
+        bevelHighlight: '#dfdfdf',
+        bevelShadow: '#808080',
+        bevelDark: '#000000',
+        sunkenBg: '#dfdfdf'
+      },
+      matrix: {
+        name: 'Matrix Hacker (Зелёный терминал)',
+        desktop: '#050d07',
+        chassis: '#0d1f12',
+        surface: '#040a05',
+        text: '#00ff41',
+        textMuted: '#009926',
+        accent: '#00ff66',
+        titlebar: 'linear-gradient(90deg, #003800 0%, #008f11 100%)',
+        titlebarText: '#00ff41',
+        tableHover: '#13301a',
+        bevelLight: '#00ff41',
+        bevelHighlight: '#1f4d27',
+        bevelShadow: '#06170a',
+        bevelDark: '#000000',
+        sunkenBg: '#09170c'
+      },
+      cyberpunk: {
+        name: 'Cyberpunk Neon 2077 (Синтвейв)',
+        desktop: '#0d0221',
+        chassis: '#1a103c',
+        surface: '#0f0926',
+        text: '#f0e6ff',
+        textMuted: '#9d8ec2',
+        accent: '#00f0ff',
+        titlebar: 'linear-gradient(90deg, #ff007f 0%, #7928ca 100%)',
+        titlebarText: '#ffffff',
+        tableHover: '#291b5c',
+        bevelLight: '#ff007f',
+        bevelHighlight: '#3c236e',
+        bevelShadow: '#090317',
+        bevelDark: '#000000',
+        sunkenBg: '#140c30'
+      },
+      desert: {
+        name: 'Desert Sand (Пустынный пергамент)',
+        desktop: '#7a5230',
+        chassis: '#d7c4b0',
+        surface: '#fcf8f2',
+        text: '#2c1d11',
+        textMuted: '#7a624f',
+        accent: '#8a4b22',
+        titlebar: 'linear-gradient(90deg, #8a4b22 0%, #c47c3b 100%)',
+        titlebarText: '#ffffff',
+        tableHover: '#ebdac9',
+        bevelLight: '#ffffff',
+        bevelHighlight: '#ece2d6',
+        bevelShadow: '#9e856e',
+        bevelDark: '#3b291a',
+        sunkenBg: '#c9b49f'
+      },
+      nt_blue: {
+        name: 'Windows NT Cobalt (Индустриальный синий)',
+        desktop: '#1e3f66',
+        chassis: '#b8c7d9',
+        surface: '#ffffff',
+        text: '#0b1a2b',
+        textMuted: '#486581',
+        accent: '#0e2a47',
+        titlebar: 'linear-gradient(90deg, #0e2a47 0%, #2b6cb0 100%)',
+        titlebarText: '#ffffff',
+        tableHover: '#dce6f2',
+        bevelLight: '#ffffff',
+        bevelHighlight: '#d5e0ec',
+        bevelShadow: '#768fa8',
+        bevelDark: '#102a43',
+        sunkenBg: '#a8bad0'
+      },
+      burgundy: {
+        name: 'Burgundy Royale (Винтаж бордо)',
+        desktop: '#421424',
+        chassis: '#d1b8c2',
+        surface: '#fffbfa',
+        text: '#290613',
+        textMuted: '#754656',
+        accent: '#5e0d29',
+        titlebar: 'linear-gradient(90deg, #590925 0%, #9e1f44 100%)',
+        titlebarText: '#ffffff',
+        tableHover: '#ecd5dd',
+        bevelLight: '#ffffff',
+        bevelHighlight: '#e4cfd7',
+        bevelShadow: '#8f6a78',
+        bevelDark: '#300516',
+        sunkenBg: '#c2a5b1'
+      },
+      slate: {
+        name: 'Slate Monochrome (Тёмный графит)',
+        desktop: '#141416',
+        chassis: '#26282e',
+        surface: '#191a1e',
+        text: '#e2e4e9',
+        textMuted: '#8b8e97',
+        accent: '#60a5fa',
+        titlebar: 'linear-gradient(90deg, #2d3038 0%, #525866 100%)',
+        titlebarText: '#ffffff',
+        tableHover: '#333740',
+        bevelLight: '#4d525f',
+        bevelHighlight: '#383b44',
+        bevelShadow: '#101114',
+        bevelDark: '#000000',
+        sunkenBg: '#1e2025'
+      }
+    };
+
+    function applyTheme(themeKey) {
+      const t = WIN95_THEMES[themeKey] || WIN95_THEMES.teal;
+      const root = document.documentElement;
+      root.style.setProperty('--win-desktop-bg', t.desktop);
+      root.style.setProperty('--win-chassis-bg', t.chassis);
+      root.style.setProperty('--win-surface-bg', t.surface);
+      root.style.setProperty('--win-text-color', t.text);
+      root.style.setProperty('--win-text-muted', t.textMuted);
+      root.style.setProperty('--win-accent-color', t.accent);
+      root.style.setProperty('--win-titlebar-bg', t.titlebar);
+      root.style.setProperty('--win-titlebar-text', t.titlebarText);
+      root.style.setProperty('--win-table-hover', t.tableHover);
+      root.style.setProperty('--win-bevel-light', t.bevelLight);
+      root.style.setProperty('--win-bevel-highlight', t.bevelHighlight);
+      root.style.setProperty('--win-bevel-shadow', t.bevelShadow);
+      root.style.setProperty('--win-bevel-dark', t.bevelDark);
+      root.style.setProperty('--win-sunken-bg', t.sunkenBg);
+    }
+
+    function previewSelectedTheme(themeKey) {
+      const t = WIN95_THEMES[themeKey] || WIN95_THEMES.teal;
+      const pBox = document.getElementById('themePreviewBox');
+      const pWin = document.getElementById('previewInnerWin');
+      const pTitle = document.getElementById('previewTitlebar');
+      const pContent = document.getElementById('previewInnerContent');
+      const pText = document.getElementById('previewAccentText');
+      const pSub = document.getElementById('previewSubText');
+      if (pBox) pBox.style.backgroundColor = t.desktop;
+      if (pWin) {
+        pWin.style.backgroundColor = t.chassis;
+        pWin.style.boxShadow = `inset 1px 1px 0px ${t.bevelLight}, inset -1px -1px 0px ${t.bevelDark}, inset 2px 2px 0px ${t.bevelHighlight}, inset -2px -2px 0px ${t.bevelShadow}`;
+      }
+      if (pTitle) {
+        pTitle.style.background = t.titlebar;
+        pTitle.style.color = t.titlebarText;
+      }
+      if (pContent) {
+        pContent.style.backgroundColor = t.surface;
+        pContent.style.color = t.text;
+      }
+      if (pText) pText.style.color = t.accent;
+      if (pSub) pSub.style.color = t.textMuted;
+    }
+
+    function openThemeModal() {
+      const cur = localStorage.getItem('win95_theme') || 'teal';
+      const sel = document.getElementById('winThemeSelect');
+      if (sel) sel.value = cur;
+      previewSelectedTheme(cur);
+      updateSoundUI();
+      const m = document.getElementById('win95-theme-modal');
+      if (m) m.style.display = 'flex';
+      Win95Audio.playChord();
+    }
+
+    function closeThemeModal() {
+      const m = document.getElementById('win95-theme-modal');
+      if (m) m.style.display = 'none';
+      // Сбрасываем превью на сохранённую
+      const saved = localStorage.getItem('win95_theme') || 'teal';
+      applyTheme(saved);
+    }
+
+    function applyThemePreviewNow() {
+      const sel = document.getElementById('winThemeSelect');
+      if (sel) applyTheme(sel.value);
+      Win95Audio.playClick();
+    }
+
+    function applyThemeAndSave() {
+      const sel = document.getElementById('winThemeSelect');
+      const val = sel ? sel.value : 'teal';
+      localStorage.setItem('win95_theme', val);
+      applyTheme(val);
+      closeThemeModal();
+      Win95Audio.playTada();
+    }
+
+    // ─── 4. Меню Пуск ───────────────────────────────────────────
+    function toggleStartMenu(force) {
+      const m = document.getElementById('win95-start-menu');
+      const btn = document.getElementById('win95-start-btn');
+      if (!m) return;
+      const willShow = force !== undefined ? force : m.style.display === 'none';
+      m.style.display = willShow ? 'block' : 'none';
+      if (btn) {
+        if (willShow) {
+          btn.classList.add('win-depressed');
+          Win95Audio.playClick();
+        } else {
+          btn.classList.remove('win-depressed');
+        }
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      const m = document.getElementById('win95-start-menu');
+      const btn = document.getElementById('win95-start-btn');
+      if (m && m.style.display !== 'none' && !m.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+        toggleStartMenu(false);
+      }
+    });
+
+    // ─── 5. Инициализация при старте страницы ────────────────────
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedTheme = localStorage.getItem('win95_theme') || 'teal';
+      applyTheme(savedTheme);
+      updateSoundUI();
+
+      // Авто-воспроизведение звуков событий
+      if (document.querySelector('.badge-stage-hired') || document.querySelector('[style*="SYSTEM_INFO"]')) {
+        setTimeout(() => Win95Audio.playTada(), 300);
+      } else if (document.querySelector('[style*="SYSTEM_ALERT"]')) {
+        setTimeout(() => Win95Audio.playError(), 300);
+      }
+    });
+
+    // Применяем тему мгновенно до рендера, чтобы не мигало
+    (function() {
+      const t = localStorage.getItem('win95_theme') || 'teal';
+      applyTheme(t);
+    })();
+  </script>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Win95 Draggable Windows — minimize / maximize / close / focus
+       Added as standalone IIFE — does not touch existing scripts
+       ═══════════════════════════════════════════════════════════════ -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── Z-index manager ─────────────────────────────────────────── */
+    let topZ = 20;
+
+    function bringToFront(el) {
+      el.style.zIndex = ++topZ;
+    }
+
+    /* ── Clamp a value between [min, max] ────────────────────────── */
+    function clamp(val, min, max) {
+      return Math.min(Math.max(val, min), max);
+    }
+
+    /* ── Fixate a window into position:fixed keeping visual position ─ */
+    function fixateWindow(win) {
+      if (win.dataset.win95Fixed === 'true') return;
+      const r = win.getBoundingClientRect();
+      win.style.position = 'fixed';
+      win.style.top      = r.top  + 'px';
+      win.style.left     = r.left + 'px';
+      win.style.width    = r.width + 'px';
+      win.style.margin   = '0';
+      win.dataset.win95Fixed = 'true';
+    }
+
+    /* ── Make one window draggable + wire control buttons ──────────── */
+    function makeWindowDraggable(win) {
+      /* Must have a titlebar as first meaningful child */
+      const titlebar = win.querySelector(':scope > .win95-titlebar');
+      if (!titlebar) return;
+
+      /* ── Control buttons ──────────────────────────────────────── */
+      const btns = titlebar.querySelectorAll('.win95-title-btn');
+      let minimizeBtn = null, maximizeBtn = null, closeBtn = null;
+
+      btns.forEach(function (btn) {
+        const txt = btn.textContent.trim();
+        if (txt === '_')  minimizeBtn = btn;
+        if (txt === '□')  maximizeBtn = btn;
+        if (txt === '✕' || txt === '×' || txt === 'X') closeBtn = btn;
+      });
+
+      /* Content area = everything in win except the titlebar */
+      function getContentEls() {
+        return Array.from(win.children).filter(function (c) {
+          return c !== titlebar;
+        });
+      }
+
+      /* ── Minimize / Restore ───────────────────────────────────── */
+      let minimized = false;
+      if (minimizeBtn) {
+        minimizeBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          minimized = !minimized;
+          getContentEls().forEach(function (c) {
+            c.style.display = minimized ? 'none' : '';
+          });
+          minimizeBtn.textContent = minimized ? '▲' : '_';
+          /* When restoring from minimize while maximized, keep maximize state */
+        });
+      }
+
+      /* ── Maximize / Restore ───────────────────────────────────── */
+      let maximized = false;
+      let savedStyle = {};
+
+      function getMaxBounds() {
+        const mobile = window.innerWidth < 768;
+        return {
+          top:    72,
+          left:   mobile ? 0 : 240,
+          width:  window.innerWidth  - (mobile ? 0 : 240),
+          height: window.innerHeight - 72 - 36  /* header=72, taskbar=36 */
+        };
+      }
+
+      if (maximizeBtn) {
+        maximizeBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          maximized = !maximized;
+
+          if (maximized) {
+            /* Save current state before maximizing */
+            fixateWindow(win);
+            savedStyle = {
+              top:    win.style.top,
+              left:   win.style.left,
+              width:  win.style.width,
+              height: win.style.height || ''
+            };
+            const mb = getMaxBounds();
+            win.style.top    = mb.top    + 'px';
+            win.style.left   = mb.left   + 'px';
+            win.style.width  = mb.width  + 'px';
+            win.style.height = mb.height + 'px';
+            win.style.overflow = 'auto';
+            maximizeBtn.textContent = '❐';
+          } else {
+            /* Restore */
+            win.style.top    = savedStyle.top;
+            win.style.left   = savedStyle.left;
+            win.style.width  = savedStyle.width;
+            win.style.height = savedStyle.height;
+            win.style.overflow = '';
+            maximizeBtn.textContent = '□';
+          }
+          bringToFront(win);
+        });
+      }
+
+      /* ── Close ────────────────────────────────────────────────── */
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          win.style.display = 'none';
+        });
+      }
+
+      /* ── Drag logic ───────────────────────────────────────────── */
+      let isDragging = false;
+      let dragOffsetX = 0, dragOffsetY = 0;
+
+      titlebar.style.cursor = 'grab';
+
+      function getEventCoords(e) {
+        if (e.touches && e.touches.length > 0) {
+          return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      function onDragStart(e) {
+        /* Skip if click was on a button or inside a form control */
+        if (e.target.closest('.win95-title-btn')) return;
+        if (e.target.closest('button, input, select, textarea, a')) return;
+
+        bringToFront(win);
+
+        /* Only fixate when user actually starts dragging */
+        fixateWindow(win);
+
+        const coords = getEventCoords(e);
+        const r = win.getBoundingClientRect();
+        dragOffsetX = coords.x - r.left;
+        dragOffsetY = coords.y - r.top;
+
+        isDragging = true;
+        titlebar.style.cursor = 'grabbing';
+
+        if (e.type === 'mousedown') {
+          e.preventDefault();  /* prevent text selection */
+        }
+      }
+
+      function onDragMove(e) {
+        if (!isDragging) return;
+
+        const coords = getEventCoords(e);
+        const winW   = win.offsetWidth;
+        const winH   = win.offsetHeight;
+        const vw     = window.innerWidth;
+        const vh     = window.innerHeight;
+
+        let newLeft = coords.x - dragOffsetX;
+        let newTop  = coords.y - dragOffsetY;
+
+        /* Constrain to viewport — keep at least 60px of titlebar visible */
+        newLeft = clamp(newLeft, -(winW - 60), vw - 60);
+        newTop  = clamp(newTop,  0, vh - 28);  /* 28 ≈ min titlebar height */
+
+        win.style.left = newLeft + 'px';
+        win.style.top  = newTop  + 'px';
+
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        titlebar.style.cursor = 'grab';
+      }
+
+      /* Mouse events */
+      titlebar.addEventListener('mousedown', onDragStart);
+      document.addEventListener('mousemove', onDragMove);
+      document.addEventListener('mouseup',   onDragEnd);
+
+      /* Touch events */
+      titlebar.addEventListener('touchstart', onDragStart, { passive: false });
+      document.addEventListener('touchmove',  onDragMove,  { passive: false });
+      document.addEventListener('touchend',   onDragEnd);
+    }
+
+    /* ── Boot on DOMContentLoaded ────────────────────────────────── */
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.win95-outset').forEach(function (el) {
+        /* Attach drag only if window has a direct .win95-titlebar child */
+        if (el.querySelector(':scope > .win95-titlebar')) {
+          makeWindowDraggable(el);
+        }
+        /* Bring any window to front on click */
+        el.addEventListener('mousedown', function () {
+          bringToFront(el);
+        });
+      });
+    });
+
+  })();
+  </script>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       БулБа-Скрепка (BulBa Clippy) — Интерактивный ретро-советник
+       ═══════════════════════════════════════════════════════════════ -->
+  <style>
+    @keyframes bulbaWiggle {
+      0%,  100% { transform: rotate(0deg) scale(1);     }
+      15%        { transform: rotate(-6deg) scale(1.05); }
+      30%        { transform: rotate(5deg) scale(1.03);  }
+      45%        { transform: rotate(-3deg) scale(1.04); }
+      60%        { transform: rotate(2deg) scale(1.02);  }
+      75%        { transform: rotate(0deg) scale(1);     }
+    }
+    @keyframes bulbaBounce {
+      0%,100% { transform: translateY(0);   }
+      40%     { transform: translateY(-6px); }
+      60%     { transform: translateY(-3px); }
+    }
+    @keyframes bulbaEyeBlink {
+      0%,90%,100% { transform: scaleY(1);    }
+      95%          { transform: scaleY(0.08); }
+    }
+    @keyframes bulbaFadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0)   scale(1);    }
+    }
+
+    #bulba-clippy-container {
+      position: fixed;
+      bottom: 46px;
+      right: 12px;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-family: 'Arimo', Tahoma, sans-serif;
+    }
+
+    #bulba-speech {
+      animation: bulbaFadeIn 0.18s ease;
+      position: relative;
+      background: var(--win-chassis-bg, #c0c0c0);
+      border: none;
+      box-shadow:
+        inset 1px 1px 0 var(--win-bevel-light, #fff),
+        inset -1px -1px 0 var(--win-bevel-dark, #000),
+        inset 2px 2px 0 var(--win-bevel-highlight, #dfdfdf),
+        inset -2px -2px 0 var(--win-bevel-shadow, #808080);
+      min-width: 190px;
+      max-width: 230px;
+    }
+
+    #bulba-speech-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--win-titlebar-bg, linear-gradient(90deg,#000080,#1084d0));
+      color: var(--win-titlebar-text, #fff);
+      padding: 2px 3px 2px 5px;
+      font-size: 10px;
+      font-weight: bold;
+      user-select: none;
+      gap: 4px;
+    }
+
+    #bulba-speech-titlebar span {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #bulba-speech-close {
+      background: var(--win-chassis-bg, #c0c0c0);
+      color: var(--win-text-color, #000);
+      border: none;
+      box-shadow:
+        inset 1px 1px 0 var(--win-bevel-light, #fff),
+        inset -1px -1px 0 var(--win-bevel-dark, #000);
+      width: 16px;
+      height: 14px;
+      font-size: 9px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: bold;
+      padding: 0;
+    }
+    #bulba-speech-close:active {
+      box-shadow:
+        inset -1px -1px 0 var(--win-bevel-light, #fff),
+        inset 1px 1px 0 var(--win-bevel-dark, #000);
+    }
+
+    #bulba-speech-body {
+      padding: 7px 10px 10px 10px;
+      font-size: 11px;
+      color: var(--win-text-color, #000);
+      line-height: 1.4;
+    }
+
+    #bulba-speech-text {
+      min-height: 32px;
+    }
+
+    .bulba-speech-tail {
+      position: absolute;
+      bottom: -8px;
+      right: 18px;
+      width: 0; height: 0;
+      border-left: 8px solid transparent;
+      border-right: 0 solid transparent;
+      border-top: 8px solid var(--win-chassis-bg, #c0c0c0);
+    }
+
+    #bulba-char {
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+      position: relative;
+      animation: bulbaWiggle 4.5s ease-in-out infinite;
+    }
+    #bulba-char:hover {
+      animation: bulbaBounce 0.5s ease-in-out;
+    }
+
+    .bulba-potato-body {
+      width: 44px;
+      height: 50px;
+      background: radial-gradient(ellipse at 38% 35%, #f5e06b 0%, #d4a940 55%, #b8821e 100%);
+      border-radius: 60% 55% 65% 50% / 55% 60% 50% 60%;
+      position: relative;
+      margin: 0 auto;
+      filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.35));
+    }
+
+    .bulba-eye {
+      width: 6px;
+      height: 6px;
+      background: #1a1a1a;
+      border-radius: 50%;
+      position: absolute;
+      top: 16px;
+      animation: bulbaEyeBlink 3.8s ease-in-out infinite;
+    }
+    .bulba-eye.left  { left: 10px;  animation-delay: 0s;    }
+    .bulba-eye.right { right: 10px; animation-delay: 0.06s; }
+
+    .bulba-eye::after {
+      content: '';
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 1px; left: 1px;
+    }
+
+    .bulba-smile {
+      width: 14px;
+      height: 7px;
+      border: 2px solid #5a3000;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      position: absolute;
+      bottom: 13px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .bulba-label {
+      text-align: center;
+      font-size: 7px;
+      font-weight: bold;
+      color: var(--win-text-color, #000);
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 0 var(--win-bevel-light, #fff);
+    }
+  </style>
+
+  <div id="bulba-clippy-container">
+    <!-- Speech bubble -->
+    <div id="bulba-speech" style="display:none;">
+      <div id="bulba-speech-titlebar">
+        <span>💡 BULBA.EXE — Советник</span>
+        <button id="bulba-speech-close" onclick="closeSpeech()" title="Закрыть облачко совета">✕</button>
+      </div>
+      <div id="bulba-speech-body">
+        <div id="bulba-speech-text"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0 8px 6px 8px;font-size:10px;">
+        <button type="button" class="win95-btn" onclick="nextClippyTip()" style="font-size:10px;padding:2px 6px;" title="Показать следующий совет">
+          Дальше ❯
+        </button>
+        <button type="button" class="win95-btn" onclick="dismissClippy()" style="font-size:10px;padding:2px 6px;" title="Полностью убрать советника (можно вызвать кнопкой 🥔 в трее или через Пуск)">
+          Убрать ✕
+        </button>
+      </div>
+      <div class="bulba-speech-tail"></div>
+    </div>
+
+    <!-- Potato character -->
+    <div id="bulba-char" onclick="toggleClippySpeech()" title="BULBA.EXE — Нажмите для совета!">
+      <div class="bulba-potato-body">
+        <div class="bulba-eye left"></div>
+        <div class="bulba-eye right"></div>
+        <div class="bulba-smile"></div>
+      </div>
+      <div class="bulba-label">BULBA.EXE</div>
+    </div>
+  </div>
+
+  <script>
+    // ─── BulBa-Clippy widget ──────────────────────────────────────────
+    (function () {
+      'use strict';
+
+      // ── Context-aware tips ─────────────────────────────────────────
+      var TIPS = {
+        recruiter: [
+          'Совет: Используйте воронку [F2] для управления кандидатами!',
+          'Не забудьте назначить интервью перед переводом на оффер!',
+          'Нажмите [F4] чтобы посмотреть расписание собеседований.',
+          'Фильтруйте кандидатов по навыкам — экономит время!'
+        ],
+        candidate: [
+          'Загрузите резюме в PDF формате для лучших результатов!',
+          'Нажмите [F2] чтобы найти подходящие вакансии!',
+          'Следите за статусом ваших откликов в разделе [F4]!',
+          'Заполните профиль полностью — это повысит ваш рейтинг!'
+        ],
+        employer: [
+          'Создайте вакансию через [F3] — Подать заявку!',
+          'Просматривайте кандидатов во вкладке Детали вакансии!',
+          'Укажите навыки для точного подбора кандидатов.',
+          'Система автоматически рассчитает match-score!'
+        ],
+        admin: [
+          'Аудит-лог [F8] показывает все действия системы!',
+          'Используйте KPI отчёты [F7] для анализа эффективности!',
+          'Триггер after_candidate_hired закрывает вакансию авто.',
+          'Не забудьте про резервное копирование БД!'
+        ],
+        fallback: [
+          'Добро пожаловать в BulBaHunt 95!',
+          'Нажмите Пуск для смены темы оформления!',
+          'Система работает на Go + PostgreSQL 17!',
+          'Совет: Alt+C вызывает меня в любой момент!'
+        ]
+      };
+
+      function getTipSet() {
+        var p = window.location.pathname;
+        if (p.indexOf('/recruiter') === 0) return TIPS.recruiter;
+        if (p.indexOf('/candidate') === 0) return TIPS.candidate;
+        if (p.indexOf('/employer')  === 0) return TIPS.employer;
+        if (p.indexOf('/admin')     === 0) return TIPS.admin;
+        return TIPS.fallback;
+      }
+
+      // ── State ───────────────────────────────────────────────────────
+      var tipIndex   = 0;
+      var typeTimer  = null;
+      var cycleTimer = null;
+      var speechOpen = false;
+
+      var container = document.getElementById('bulba-clippy-container');
+      var bubble    = document.getElementById('bulba-speech');
+      var textEl    = document.getElementById('bulba-speech-text');
+
+      // ── Typewriter effect ──────────────────────────────────────────
+      function typeText(text, el) {
+        if (typeTimer) clearInterval(typeTimer);
+        el.textContent = '';
+        var i = 0;
+        typeTimer = setInterval(function () {
+          el.textContent += text[i];
+          i++;
+          if (i >= text.length) clearInterval(typeTimer);
+        }, 28);
+      }
+
+      function showTip(tips, idx) {
+        var tip = tips[idx % tips.length];
+        typeText(tip, textEl);
+        // Optional click sound
+        try {
+          if (typeof Win95Audio !== 'undefined' && typeof Win95Audio.playClick === 'function') {
+            var snd = localStorage.getItem('win95_sound');
+            if (snd !== 'off') Win95Audio.playClick();
+          }
+        } catch (e) { /* silent */ }
+      }
+
+      // ── Open / close bubble ────────────────────────────────────────
+      function openSpeech() {
+        bubble.style.display = 'block';
+        speechOpen = true;
+        var tips = getTipSet();
+        showTip(tips, tipIndex);
+        startCycle(tips);
+      }
+
+      function closeSpeech() {
+        bubble.style.display = 'none';
+        speechOpen = false;
+        if (cycleTimer) clearInterval(cycleTimer);
+        if (typeTimer)  clearInterval(typeTimer);
+      }
+
+      function startCycle(tips) {
+        if (cycleTimer) clearInterval(cycleTimer);
+        cycleTimer = setInterval(function () {
+          tipIndex = (tipIndex + 1) % tips.length;
+          showTip(tips, tipIndex);
+        }, 8000);
+      }
+
+      // ── Public API (called from buttons / tray / start menu) ──────
+      window.summonClippy = function () {
+        localStorage.removeItem('bulba_dismissed');
+        if (container) {
+          container.style.display = 'flex';
+        }
+        var tips = getTipSet();
+        tipIndex = (tipIndex + 1) % tips.length;
+        openSpeech();
+        try {
+          if (typeof Win95Audio !== 'undefined' && typeof Win95Audio.playChord === 'function') {
+            Win95Audio.playChord();
+          }
+        } catch (e) {}
+      };
+
+      window.nextClippyTip = function () {
+        var tips = getTipSet();
+        tipIndex = (tipIndex + 1) % tips.length;
+        showTip(tips, tipIndex);
+      };
+
+      window.closeSpeech = closeSpeech;
+
+      window.toggleClippySpeech = function () {
+        if (!container || container.style.display === 'none') {
+          window.summonClippy();
+          return;
+        }
+        if (speechOpen) { closeSpeech(); } else { openSpeech(); }
+      };
+
+      window.dismissClippy = function () {
+        closeSpeech();
+        if (container) container.style.display = 'none';
+        localStorage.setItem('bulba_dismissed', '1');
+      };
+
+      // ── Alt+C shortcut to restore ──────────────────────────────────
+      document.addEventListener('keydown', function (e) {
+        if (e.altKey && (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С')) {
+          if (container.style.display === 'none') {
+            container.style.display = 'flex';
+            localStorage.removeItem('bulba_dismissed');
+            tipIndex = 0;
+            openSpeech();
+          } else {
+            window.toggleClippySpeech();
+          }
+        }
+      });
+
+      // ── Init ───────────────────────────────────────────────────────
+      document.addEventListener('DOMContentLoaded', function () {
+        if (localStorage.getItem('bulba_dismissed') === '1') {
+          container.style.display = 'none';
+          return;
+        }
+        // Auto-open after short delay
+        setTimeout(openSpeech, 1200);
+      });
+    })();
+  </script>
+
+</body>
+</html>
+{{end}}

@@ -1,0 +1,596 @@
+{{template "base" .}}
+
+{{define "title"}}INTERVIEW_SCHEDULER.EXE — BulBaHunt 95{{end}}
+
+{{define "content"}}
+
+{{/* ── Скрытые данные о собеседованиях для JS-календаря ─────────────────── */}}
+<div id="idata-store" style="display:none" aria-hidden="true">
+  {{range .Interviews}}
+  <span class="idata-point"
+    data-id="{{.ID}}"
+    data-date="{{datetime .ScheduledAt}}"
+    data-name="{{.CandidateName}}"
+    data-vacancy="{{.VacancyTitle}}"
+    data-result="{{.Result}}"></span>
+  {{end}}
+</div>
+
+{{/* ── Главное окно ────────────────────────────────────────────────────────── */}}
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+
+  {{/* Titlebar */}}
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">calendar_month</span>
+      <span>INTERVIEW_SCHEDULER.EXE — Расписание и результаты собеседований [v4.2 PROD]</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">□</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  {{/* Toolbar — переключатель видов */}}
+  <div id="view-toolbar" style="display:flex;align-items:center;gap:4px;padding:4px 6px;border-bottom:1px solid var(--win-bevel-dark);background:var(--win-chassis-bg);">
+    <button id="btn-view-calendar" class="win95-btn win95-depressed" onclick="switchView('calendar')" style="font-size:11px;padding:2px 10px;">
+      📅 Календарь
+    </button>
+    <button id="btn-view-list" class="win95-btn" onclick="switchView('list')" style="font-size:11px;padding:2px 10px;">
+      📋 Список
+    </button>
+    <div class="win95-sunken-gray" style="margin-left:auto;padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      ЗАПЛАНИРОВАНО ВСТРЕЧ: <b style="color:#000080;">{{len .Interviews}}</b>
+    </div>
+    <div style="font-size:10px;color:#008000;font-family:'Courier Prime',monospace;">
+      DB_TRIGGER: CHECK_CONFLICT_ACTIVE
+    </div>
+  </div>
+
+  {{/* ════ КАЛЕНДАРНЫЙ ВИД ════════════════════════════════════════════════ */}}
+  <div id="view-calendar" style="padding:8px;display:block;">
+
+    {{/* Месячный календарь */}}
+    <div class="win95-outset" style="padding:3px;margin-bottom:8px;">
+      {{/* Cal titlebar */}}
+      <div class="win95-titlebar" style="font-size:11px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:13px;">date_range</span>
+          <span id="cal-month-label">Загрузка…</span>
+        </div>
+        <div style="display:flex;gap:3px;">
+          <button class="win95-btn" onclick="calNav(-1)" style="padding:1px 7px;font-size:12px;line-height:1;" title="Предыдущий месяц">◄</button>
+          <button class="win95-btn" onclick="calNav(0)"  style="padding:1px 7px;font-size:11px;line-height:1;" title="Сегодня">●</button>
+          <button class="win95-btn" onclick="calNav(+1)" style="padding:1px 7px;font-size:12px;line-height:1;" title="Следующий месяц">►</button>
+        </div>
+      </div>
+
+      {{/* Day-of-week header */}}
+      <div id="cal-dow-header" style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:4px 4px 2px;">
+        <div style="text-align:center;font-size:10px;font-weight:bold;padding:2px 0;color:var(--win-text-muted);">Пн</div>
+        <div style="text-align:center;font-size:10px;font-weight:bold;padding:2px 0;color:var(--win-text-muted);">Вт</div>
+        <div style="text-align:center;font-size:10px;font-weight:bold;padding:2px 0;color:var(--win-text-muted);">Ср</div>
+        <div style="text-align:center;font-size:10px;font-weight:bold;padding:2px 0;color:var(--win-text-muted);">Чт</div>
+        <div style="text-align:center;font-size:10px;font-weight:bold;padding:2px 0;color:var(--win-text-muted);">Пт</div>
+        <div style="text-align:center;font-size:10px;font-weight:bold;padding:2px 0;color:#cc0000;">Сб</div>
+        <div style="text-align:center;font-size:10px;font-weight:bold;padding:2px 0;color:#cc0000;">Вс</div>
+      </div>
+
+      {{/* Day cells */}}
+      <div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px 4px 4px;"></div>
+
+      {{/* Legend */}}
+      <div style="display:flex;gap:10px;padding:3px 6px;font-size:10px;color:var(--win-text-muted);font-family:'Courier Prime',monospace;border-top:1px solid var(--win-bevel-dark);">
+        <span><span style="display:inline-block;width:9px;height:9px;background:#4caf50;border-radius:50%;vertical-align:middle;margin-right:3px;"></span>Пройдено</span>
+        <span><span style="display:inline-block;width:9px;height:9px;background:#f44336;border-radius:50%;vertical-align:middle;margin-right:3px;"></span>Не прошёл</span>
+        <span><span style="display:inline-block;width:9px;height:9px;background:#ff9800;border-radius:50%;vertical-align:middle;margin-right:3px;"></span>Ожидает</span>
+        <span><span style="display:inline-block;width:9px;height:9px;background:#9e9e9e;border-radius:50%;vertical-align:middle;margin-right:3px;"></span>Не явился</span>
+        <span style="margin-left:auto;font-style:italic;">Клик по дню — фильтр карточек</span>
+      </div>
+    </div>
+
+    {{/* ── Дневная полоса (TODAY) ────────────────────────────────────────── */}}
+    <div class="win95-outset" style="padding:3px;margin-bottom:8px;">
+      <div class="win95-titlebar" style="font-size:11px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:13px;">schedule</span>
+          <span id="day-strip-label">График на сегодня</span>
+        </div>
+      </div>
+      <div style="padding:4px 6px;overflow-x:auto;">
+        <div id="day-strip" style="display:flex;align-items:stretch;gap:0;min-width:600px;height:46px;position:relative;"></div>
+      </div>
+    </div>
+
+  </div>{{/* /view-calendar */}}
+
+  {{/* ════ СПИСОК (карточки) ════════════════════════════════════════════ */}}
+  <div id="view-list" style="padding:8px;display:none;">
+    {{/* filter notice */}}
+    <div id="filter-banner" style="display:none;padding:3px 8px;margin-bottom:6px;font-size:11px;font-family:'Courier Prime',monospace;background:var(--win-accent-color);color:#fff;border:1px solid var(--win-bevel-dark);">
+      ФИЛЬТР: <span id="filter-banner-date"></span>
+      &nbsp;<button onclick="clearFilter()" style="font-size:10px;padding:1px 6px;cursor:pointer;float:right;">✕ Сброс</button>
+    </div>
+
+    {{if .Interviews}}
+      <div id="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));gap:6px;">
+        {{range .Interviews}}
+        <div class="interview-card win95-inset"
+             data-scheduled="{{datetime .ScheduledAt}}"
+             data-id="{{.ID}}"
+             style="padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfdfdf;padding-bottom:4px;margin-bottom:4px;">
+              <span class="win-badge badge-stage-interview" style="font-size:11px;">
+                {{datetime .ScheduledAt}}
+              </span>
+              <span class="win-badge {{if eq .Result "passed"}}badge-stage-hired{{else if eq .Result "failed"}}badge-stage-rejected{{else}}badge-stage-screening{{end}}">
+                {{if eq .Result "passed"}}Пройдено ✅{{else if eq .Result "failed"}}Не пройдено ❌{{else}}Ожидает проведения{{end}}
+              </span>
+            </div>
+
+            <h4 style="margin:0 0 2px 0;font-size:14px;color:#000080;font-weight:bold;">
+              {{.CandidateName}}
+            </h4>
+            <div style="font-size:11px;color:#333;margin-bottom:4px;">
+              Вакансия: <b>{{.VacancyTitle}}</b> · 🏢 {{.CompanyName}}
+            </div>
+
+            <div style="font-size:10px;color:#555;font-family:'Courier Prime',monospace;margin-bottom:6px;">
+              Формат: <b>{{if eq .Format "online"}}Онлайн{{else}}Очно{{end}}</b> ({{.DurationMin}} мин)
+            </div>
+
+            {{if .LinkOrAddr}}
+              <div style="font-size:11px;color:#00629e;margin-bottom:6px;" class="truncate">
+                🔗 <a href="{{.LinkOrAddr}}" target="_blank" style="color:#00629e;">{{.LinkOrAddr}}</a>
+              </div>
+            {{end}}
+
+            {{if .Feedback}}
+              <div class="win95-sunken-gray" style="padding:4px 6px;font-size:11px;color:#333;margin-bottom:6px;">
+                <b>Фидбек:</b> {{.Feedback}}
+              </div>
+            {{end}}
+          </div>
+
+          {{/* Форма проставления результата */}}
+          <form method="POST" action="/recruiter/interviews/{{.ID}}/feedback" style="border-top:1px solid #dfdfdf;padding-top:6px;margin:0;">
+            <div style="display:flex;gap:4px;align-items:center;">
+              <select name="result" class="win95-field" style="font-size:11px;padding:2px 4px;">
+                <option value="pending"  {{if eq .Result "pending"}} selected{{end}}>Ожидает</option>
+                <option value="passed"   {{if eq .Result "passed"}}  selected{{end}}>Успешно</option>
+                <option value="failed"   {{if eq .Result "failed"}}  selected{{end}}>Не прошёл</option>
+                <option value="no_show"  {{if eq .Result "no_show"}} selected{{end}}>Не явился</option>
+              </select>
+              <input type="text" name="feedback" class="win95-field"
+                     style="flex:1;font-size:11px;padding:2px 4px;"
+                     value="{{.Feedback}}" placeholder="Заметка / фидбек...">
+              <button type="submit" class="win95-btn win95-btn-primary" style="padding:2px 8px;" title="Сохранить результат">
+                [OK]
+              </button>
+            </div>
+          </form>
+        </div>
+        {{end}}
+      </div>
+    {{else}}
+      <div class="win95-inset" style="padding:40px;text-align:center;color:#666;">
+        <div style="font-size:32px;margin-bottom:8px;">📅</div>
+        <div style="font-weight:bold;font-size:14px;color:#000080;">Нет запланированных собеседований</div>
+        <div style="font-size:11px;margin-top:4px;">Назначить интервью можно прямо из Канбан-воронки конкретной вакансии.</div>
+      </div>
+    {{end}}
+  </div>{{/* /view-list */}}
+
+  {{/* Status bar */}}
+  <div style="box-shadow:inset 1px 1px 0 var(--win-bevel-dark),inset -1px -1px 0 var(--win-bevel-light);background:var(--win-chassis-bg);padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>DISPATCHER: RUNNING</span>
+    <span id="cal-active-filter-status" style="color:var(--win-accent-color);"></span>
+    <span>CONFLICT_DETECTION: ONLINE</span>
+  </div>
+
+</div>{{/* /main window */}}
+
+{{/* ════════════════════════════════════════════════════════════════════════
+     CALENDAR STYLES
+════════════════════════════════════════════════════════════════════════ */}}
+<style>
+#cal-grid .cal-day {
+  min-height: 54px;
+  padding: 3px;
+  font-size: 10px;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid var(--win-bevel-dark);
+  background: var(--win-surface-bg);
+  transition: background 0.1s;
+  overflow: hidden;
+}
+#cal-grid .cal-day:hover {
+  background: var(--win-desktop-bg);
+}
+#cal-grid .cal-day.cal-today {
+  background: var(--win-accent-color);
+  color: #fff;
+  font-weight: bold;
+  border-color: var(--win-bevel-shadow);
+}
+#cal-grid .cal-day.cal-today .cal-dot-name {
+  color: #fff;
+}
+#cal-grid .cal-day.cal-other-month {
+  color: var(--win-text-muted);
+  background: var(--win-chassis-bg);
+}
+#cal-grid .cal-day.cal-selected {
+  outline: 2px solid var(--win-accent-color);
+  outline-offset: -2px;
+}
+#cal-grid .cal-day.cal-today.cal-selected {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.cal-day-num {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 2px;
+}
+.cal-dot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 2px;
+}
+.cal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.cal-dot-name {
+  font-size: 9px;
+  color: var(--win-text-muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: block;
+}
+/* Day strip */
+.day-strip-hour {
+  flex: 1;
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-right: 1px solid var(--win-bevel-dark);
+}
+.day-strip-hour-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  color: var(--win-text-muted);
+  text-align: center;
+  padding: 2px 0 1px;
+  border-bottom: 1px solid var(--win-bevel-dark);
+  background: var(--win-chassis-bg);
+}
+.day-strip-slot {
+  flex: 1;
+  background: var(--win-surface-bg);
+}
+.day-strip-event {
+  position: absolute;
+  top: 18px;
+  bottom: 1px;
+  left: 1px;
+  right: 1px;
+  font-size: 9px;
+  font-weight: bold;
+  color: #fff;
+  padding: 2px 3px;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 1px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+</style>
+
+{{/* ════════════════════════════════════════════════════════════════════════
+     CALENDAR JAVASCRIPT
+════════════════════════════════════════════════════════════════════════ */}}
+<script>
+(function() {
+  "use strict";
+
+  /* ── 1. Загружаем данные из скрытых спанов ─────────────────────────── */
+  var interviews = [];
+
+  document.querySelectorAll('#idata-store .idata-point').forEach(function(el) {
+    var raw = el.dataset.date; // формат: "08.11.2026 10:00"
+    var dt  = parseDatetime(raw);
+    if (!dt) return;
+    interviews.push({
+      id:      el.dataset.id,
+      date:    dt,
+      name:    el.dataset.name,
+      vacancy: el.dataset.vacancy,
+      result:  el.dataset.result
+    });
+  });
+
+  /**
+   * Разбирает строку формата "DD.MM.YYYY HH:MM" (вывод datetime-функции Go).
+   */
+  function parseDatetime(s) {
+    if (!s) return null;
+    s = s.trim();
+    // "08.11.2026 10:00"
+    var m = s.match(/^(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})$/);
+    if (!m) return null;
+    return new Date(+m[3], +m[2]-1, +m[1], +m[4], +m[5]);
+  }
+
+  function dateKey(d) {
+    return d.getFullYear() + '-' +
+           String(d.getMonth()+1).padStart(2,'0') + '-' +
+           String(d.getDate()).padStart(2,'0');
+  }
+
+  function resultColor(r) {
+    switch (r) {
+      case 'passed':  return '#4caf50';
+      case 'failed':  return '#f44336';
+      case 'no_show': return '#9e9e9e';
+      default:        return '#ff9800'; // pending
+    }
+  }
+
+  /* ── 2. Состояние ──────────────────────────────────────────────────── */
+  var today        = new Date();
+  today.setHours(0,0,0,0);
+  var calYear      = today.getFullYear();
+  var calMonth     = today.getMonth();   // 0-based
+  var selectedDay  = null;              // строка "YYYY-MM-DD" или null
+  var currentView  = 'calendar';
+
+  /* ── 3. Переключатель видов ────────────────────────────────────────── */
+  window.switchView = function(v) {
+    currentView = v;
+    document.getElementById('view-calendar').style.display = v === 'calendar' ? 'block' : 'none';
+    document.getElementById('view-list').style.display     = v === 'list'     ? 'block' : 'none';
+    document.getElementById('btn-view-calendar').className =
+      'win95-btn' + (v === 'calendar' ? ' win95-depressed' : '');
+    document.getElementById('btn-view-list').className =
+      'win95-btn' + (v === 'list' ? ' win95-depressed' : '');
+  };
+
+  /* ── 4. Навигация по месяцу ────────────────────────────────────────── */
+  window.calNav = function(delta) {
+    if (delta === 0) {
+      calYear  = today.getFullYear();
+      calMonth = today.getMonth();
+    } else {
+      calMonth += delta;
+      if (calMonth < 0)  { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0;  calYear++; }
+    }
+    renderCalendar(calYear, calMonth);
+  };
+
+  /* ── 5. Рендер месячного календаря ────────────────────────────────── */
+  var RU_MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь',
+                   'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+
+  function renderCalendar(year, month) {
+    document.getElementById('cal-month-label').textContent =
+      RU_MONTHS[month] + ' ' + year;
+
+    /* Строим карту: "YYYY-MM-DD" → [interview, …] */
+    var byDay = {};
+    interviews.forEach(function(iv) {
+      var k = dateKey(iv.date);
+      if (!byDay[k]) byDay[k] = [];
+      byDay[k].push(iv);
+    });
+
+    /* Первый день месяца (0=Вс…6=Сб → нужен Пн-первый) */
+    var firstDay = new Date(year, month, 1);
+    var startDow = (firstDay.getDay() + 6) % 7; // 0=Пн
+    var daysInMonth = new Date(year, month+1, 0).getDate();
+
+    var grid = document.getElementById('cal-grid');
+    grid.innerHTML = '';
+
+    var todayKey = dateKey(today);
+    var totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
+
+    for (var i = 0; i < totalCells; i++) {
+      var dayOffset = i - startDow;
+      var cellDate  = new Date(year, month, 1 + dayOffset);
+      var cellKey   = dateKey(cellDate);
+      var isThisMonth = (cellDate.getMonth() === month && cellDate.getFullYear() === year);
+      var isToday   = (cellKey === todayKey);
+      var isSelected = (cellKey === selectedDay);
+      var dayIvs = byDay[cellKey] || [];
+
+      var cell = document.createElement('div');
+      cell.className = 'cal-day' +
+        (isToday    ? ' cal-today'       : '') +
+        (!isThisMonth ? ' cal-other-month' : '') +
+        (isSelected ? ' cal-selected'    : '');
+      cell.dataset.datekey = cellKey;
+
+      /* Номер дня */
+      var numSpan = document.createElement('span');
+      numSpan.className = 'cal-day-num';
+      numSpan.textContent = cellDate.getDate();
+      cell.appendChild(numSpan);
+
+      /* Метки интервью */
+      if (dayIvs.length > 0) {
+        var dotRow = document.createElement('div');
+        dotRow.className = 'cal-dot-row';
+
+        var maxDots = Math.min(dayIvs.length, 3);
+        for (var d = 0; d < maxDots; d++) {
+          var dot = document.createElement('span');
+          dot.className = 'cal-dot';
+          dot.style.background = resultColor(dayIvs[d].result);
+          dot.title = dayIvs[d].name;
+          dotRow.appendChild(dot);
+        }
+        if (dayIvs.length > 3) {
+          var more = document.createElement('span');
+          more.style.fontSize = '8px';
+          more.style.color = isToday ? '#fff' : 'var(--win-text-muted)';
+          more.textContent = '+' + (dayIvs.length - 3);
+          dotRow.appendChild(more);
+        }
+        cell.appendChild(dotRow);
+
+        /* Имя первого кандидата */
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'cal-dot-name';
+        var shortName = dayIvs[0].name.split(' ').slice(0,2).join(' ');
+        nameSpan.textContent = shortName;
+        cell.appendChild(nameSpan);
+      }
+
+      /* Клик — фильтрация */
+      (function(key, hasEvents) {
+        cell.addEventListener('click', function() {
+          if (typeof Win95Audio !== 'undefined' && Win95Audio.playClick) {
+            Win95Audio.playClick();
+          }
+          if (selectedDay === key) {
+            selectedDay = null;
+            clearFilter();
+          } else {
+            selectedDay = key;
+            filterByDay(key);
+          }
+          renderCalendar(calYear, calMonth); // обновить выделение
+        });
+      })(cellKey, dayIvs.length > 0);
+
+      grid.appendChild(cell);
+    }
+  }
+
+  /* ── 6. Дневная полоса ─────────────────────────────────────────────── */
+  function renderDayStrip() {
+    var strip     = document.getElementById('day-strip');
+    var todayKey  = dateKey(today);
+    var todayIvs  = interviews.filter(function(iv) {
+      return dateKey(iv.date) === todayKey;
+    });
+
+    var label = document.getElementById('day-strip-label');
+    var ruDate = today.getDate() + ' ' + RU_MONTHS[today.getMonth()] + ' ' + today.getFullYear();
+    label.textContent = 'График на сегодня — ' + ruDate;
+
+    strip.innerHTML = '';
+
+    var START_H = 9, END_H = 19;
+    for (var h = START_H; h < END_H; h++) {
+      var col = document.createElement('div');
+      col.className = 'day-strip-hour';
+
+      var lbl = document.createElement('div');
+      lbl.className = 'day-strip-hour-label';
+      lbl.textContent = String(h).padStart(2,'0') + ':00';
+      col.appendChild(lbl);
+
+      var slot = document.createElement('div');
+      slot.className = 'day-strip-slot';
+      col.appendChild(slot);
+
+      /* События в этот час */
+      var hourIvs = todayIvs.filter(function(iv) {
+        return iv.date.getHours() === h;
+      });
+      hourIvs.forEach(function(iv) {
+        var ev = document.createElement('div');
+        ev.className = 'day-strip-event';
+        ev.style.background = resultColor(iv.result);
+        ev.textContent = iv.name.split(' ')[0]; // Имя
+        ev.title = iv.name + ' — ' + iv.vacancy;
+        ev.addEventListener('click', function() {
+          scrollToCard(iv.id);
+        });
+        col.appendChild(ev);
+      });
+
+      strip.appendChild(col);
+    }
+
+    if (todayIvs.length === 0) {
+      var empty = document.createElement('div');
+      empty.style.cssText = 'flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--win-text-muted);font-family:\'Courier Prime\',monospace;';
+      empty.textContent = '— Собеседований на сегодня не запланировано —';
+      strip.appendChild(empty);
+    }
+  }
+
+  /* ── 7. Фильтрация карточек ────────────────────────────────────────── */
+  window.filterByDay = function(key) {
+    var parts = key.split('-');
+    var display = parts[2] + '.' + parts[1] + '.' + parts[0];
+
+    var banner = document.getElementById('filter-banner');
+    var bannerDate = document.getElementById('filter-banner-date');
+    banner.style.display = 'block';
+    bannerDate.textContent = display;
+
+    document.getElementById('cal-active-filter-status').textContent =
+      'ФИЛЬТР: ' + display;
+
+    document.querySelectorAll('.interview-card').forEach(function(card) {
+      var scheduled = card.dataset.scheduled || '';
+      /* scheduled = "08.11.2026 10:00" → парсим */
+      var dt = parseDatetime(scheduled);
+      var cardKey = dt ? dateKey(dt) : '';
+      card.style.display = cardKey === key ? '' : 'none';
+    });
+
+    /* Переключаемся в список */
+    switchView('list');
+  };
+
+  window.clearFilter = function() {
+    selectedDay = null;
+    document.getElementById('filter-banner').style.display = 'none';
+    document.getElementById('cal-active-filter-status').textContent = '';
+    document.querySelectorAll('.interview-card').forEach(function(c) {
+      c.style.display = '';
+    });
+    renderCalendar(calYear, calMonth);
+  };
+
+  /* ── 8. Скролл к карточке ──────────────────────────────────────────── */
+  function scrollToCard(id) {
+    switchView('list');
+    var card = document.querySelector('.interview-card[data-id="' + id + '"]');
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.style.outline = '2px solid var(--win-accent-color)';
+      setTimeout(function() { card.style.outline = ''; }, 2000);
+    }
+  }
+
+  /* ── 9. Инициализация ──────────────────────────────────────────────── */
+  document.addEventListener('DOMContentLoaded', function() {
+    renderCalendar(calYear, calMonth);
+    renderDayStrip();
+    switchView('calendar'); // начинаем с календаря
+  });
+
+})();
+</script>
+
+{{end}}

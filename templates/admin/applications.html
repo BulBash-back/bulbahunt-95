@@ -1,0 +1,105 @@
+{{template "base" .}}
+
+{{define "title"}}Все заявки — Админ-панель — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;margin-bottom:16px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">account_tree</span>
+      <span>APPLICATIONS_MASTER_LEDGER.EXE — Полный реестр откликов и воронки</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="font-weight:bold;color:#000080;">SQL VIEW:</span>
+      <span class="win95-sunken-gray" style="padding:2px 6px;font-family:'Courier Prime',monospace;">vw_applications_full</span>
+      <span style="color:#555;">| Процедура: <code>advance_application_stage(...)</code></span>
+    </div>
+    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+      TOTAL_RECORDS: {{len .Applications}}
+    </div>
+  </div>
+
+  <!-- Table container -->
+  <div style="padding:8px;overflow-x:auto;">
+    <table class="win95-table">
+      <thead>
+        <tr>
+          <th style="width:60px;">ID</th>
+          <th>Кандидат</th>
+          <th>Вакансия</th>
+          <th>Компания</th>
+          <th>Рекрутер</th>
+          <th>Этап воронки</th>
+          <th>Собеседование</th>
+          <th style="text-align:right;">Сменить этап [PROC]</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Applications}}
+        <tr>
+          <td style="font-family:'Courier Prime',monospace;color:#555;">#{{.ID}}</td>
+          <td style="font-weight:bold;color:#000080;">
+            <span class="material-symbols-outlined" style="font-size:13px;vertical-align:middle;">person</span>
+            {{.CandidateName}}
+          </td>
+          <td style="font-weight:bold;">{{.VacancyTitle}}</td>
+          <td>{{.CompanyName}}</td>
+          <td>
+            {{if .RecruiterName}}
+              <span class="win95-sunken-gray" style="padding:1px 6px;font-size:10px;">{{.RecruiterName}}</span>
+            {{else}}
+              <span style="color:#777;">—</span>
+            {{end}}
+          </td>
+          <td>
+            <span class="win-badge badge-stage-{{.Stage}}">{{.StageLabel}}</span>
+          </td>
+          <td style="font-family:'Courier Prime',monospace;font-size:11px;">
+            {{if .NextInterviewAt}}
+              <span style="color:#00629e;font-weight:bold;">
+                <span class="material-symbols-outlined" style="font-size:13px;vertical-align:middle;">calendar_today</span>
+                {{datetime .NextInterviewAt}}
+              </span>
+            {{else}}
+              <span style="color:#777;">—</span>
+            {{end}}
+          </td>
+          <td style="text-align:right;">
+            <form method="POST" action="/admin/applications/{{.ID}}/advance" style="display:inline-flex;gap:3px;align-items:center;">
+              <select name="stage" class="win95-field" style="height:22px;font-size:11px;padding:0 4px;">
+                {{range $.StageOrder}}
+                  <option value="{{.}}" {{if eq $.Stage .}}selected{{end}}>{{stageLabel .}}</option>
+                {{end}}
+                <option value="rejected" {{if eq $.Stage "rejected"}}selected{{end}}>Отказ ❌</option>
+              </select>
+              <button type="submit" class="win95-btn" style="height:22px;padding:0 8px;font-size:10px;font-weight:bold;" title="Вызвать хранимую процедуру advance_application_stage">
+                OK
+              </button>
+            </form>
+          </td>
+        </tr>
+        {{else}}
+        <tr>
+          <td colspan="8" style="text-align:center;padding:20px;color:#777;">Нет зарегистрированных заявок</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Status Bar -->
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>TABLE: APPLICATIONS_MASTER</span>
+    <span>STATUS: READY</span>
+  </div>
+</div>
+{{end}}

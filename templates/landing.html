@@ -1,0 +1,1108 @@
+﻿<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>BulBaHunt 95</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.bevel-outset{box-shadow:inset 1.5px 1.5px 0px #ffffff,inset -1.5px -1.5px 0px #6e7979,inset -2.5px -2.5px 0px #1a1c1c;}.bevel-inset{box-shadow:inset 1.5px 1.5px 0px #6e7979,inset 2.5px 2.5px 0px #1a1c1c,inset -1.5px -1.5px 0px #ffffff;}.bevel-button{box-shadow:inset 1.5px 1.5px 0px #ffffff,inset -1.5px -1.5px 0px #6e7979,inset -2.5px -2.5px 0px #1a1c1c;}.bevel-button:active{box-shadow:inset 1.5px 1.5px 0px #1a1c1c,inset 2.5px 2.5px 0px #6e7979,inset -1.5px -1.5px 0px #ffffff;transform:translate(1px,1px);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-container":"#1b218f","surface-container-lowest":"#ffffff","on-surface":"#1a1c1c","secondary-fixed-dim":"#bfc2ff","primary":"#006565","on-error":"#ffffff","on-primary":"#ffffff","surface-variant":"#e3e2e2","tertiary":"#006925","primary-fixed":"#93f2f2","primary-container":"#008080","inverse-surface":"#2f3131","outline":"#6e7979","surface-container":"#eeeeee","secondary-fixed":"#e0e0ff","on-primary-container":"#e3fffe","surface":"#faf9f9","primary-fixed-dim":"#76d6d5","surface-container-high":"#e8e8e8","surface-container-highest":"#e3e2e2","tertiary-fixed-dim":"#00e55b","background":"#faf9f9","surface-tint":"#006a6a","on-secondary-fixed":"#00006e","surface-bright":"#faf9f9","error":"#ba1a1a","secondary-container":"#8991fe","surface-container-low":"#f4f3f3","surface-dim":"#dadada","on-background":"#1a1c1c","on-primary-fixed-variant":"#004f4f","tertiary-fixed":"#6bff83","on-tertiary-fixed":"#002107","inverse-primary":"#76d6d5","on-tertiary":"#ffffff","outline-variant":"#bdc9c8","tertiary-container":"#008531","on-tertiary-fixed-variant":"#00531b","inverse-on-surface":"#f1f0f0","error-container":"#ffdad6","on-tertiary-container":"#ebffe6","secondary":"#4b53bc","on-surface-variant":"#3e4949","on-secondary-fixed-variant":"#3239a3","on-error-container":"#93000a","on-primary-fixed":"#002020","on-secondary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-desktop":"2.5rem","space-xl":"2rem","space-xs":"0.25rem","space-sm":"0.5rem","gutter-desktop":"1.5rem","space-md":"0.75rem","space-lg":"1.25rem","gutter":"1rem","margin":"1rem"},"fontFamily":{"headline-xl":["Courier Prime"],"headline-lg-mobile":["Courier Prime"],"mono-code":["Courier Prime"],"label-sm":["Courier Prime"],"titlebar":["Courier Prime"],"body-lg":["Work Sans"],"body-md":["Work Sans"],"body-sm":["Work Sans"],"headline-xl-mobile":["Courier Prime"],"label-md":["Courier Prime"],"headline-lg":["Courier Prime"],"headline-md":["Courier Prime"]},"fontSize":{"headline-xl":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"0em","fontWeight":"700"}],"mono-code":["13px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"700"}],"titlebar":["13px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"22px","fontWeight":"400"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"700"}],"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"700"}]}}}};</script></head><body class="bg-primary-container text-on-surface select-none pb-12"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container bevel-outset"><div class="h-14 px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 bg-primary flex items-center justify-center bevel-button"><span class="material-symbols-outlined text-on-primary text-[18px]">terminal</span></div><div class="flex flex-col leading-none"><span class="font-titlebar text-titlebar text-on-surface">BULBA_HUNT.EXE</span><span class="font-label-sm text-label-sm text-on-surface-variant">v4.0.1995 [PROD]</span></div></div><nav class="hidden lg:flex items-center gap-space-xs bevel-inset bg-surface-container-high p-space-xs" data-active-classes="bevel-inset bg-surface-container-highest text-on-surface font-bold"><a aria-current="page" class="px-space-md py-space-xs transition-none bevel-inset bg-surface-container-highest text-on-surface font-bold" href="/login">Вакансии</a><a class="font-mono-code text-mono-code px-space-md py-space-xs bevel-outset bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-none" href="#for-candidates">Соискателям</a><a class="font-mono-code text-mono-code px-space-md py-space-xs bevel-outset bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-none" href="#for-employers">Работодателям</a><a class="font-mono-code text-mono-code px-space-md py-space-xs bevel-outset bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-none" href="#how-it-works">Как это работает</a></nav><div class="flex items-center gap-space-sm"><div class="hidden sm:flex items-center bevel-inset bg-surface-container-highest p-space-xs"><button class="font-label-sm text-label-sm px-space-sm py-space-xs bevel-outset bg-surface-container text-on-surface font-bold" type="button">КАНДИДАТ</button><button class="font-label-sm text-label-sm px-space-sm py-space-xs bg-transparent text-on-surface-variant hover:text-on-surface" type="button">КОМПАНИЯ</button></div><a class="font-mono-code text-mono-code px-space-md py-space-xs bevel-button bg-surface-container text-on-surface hover:bg-surface-container-low transition-none flex items-center gap-space-xs" href="/login"><span class="material-symbols-outlined text-[16px]">key</span>Войти</a><a class="font-mono-code text-mono-code px-space-md py-space-xs bevel-button bg-tertiary text-on-tertiary font-bold hover:bg-tertiary-container transition-none flex items-center gap-space-xs" href="/register"><span class="material-symbols-outlined text-[16px]">play_arrow</span>Начать работу</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14"><div class="flex flex-col w-full">
+<!-- DESKTOP CONTAINER -->
+<div class="w-full max-w-[1400px] mx-auto px-margin sm:px-gutter-desktop py-space-lg flex flex-col gap-space-xl">
+<!-- ==================== SECTION 2: HERO SECTION ==================== -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
+<!-- Left Column: Primary Pitch + Interactive Search Box -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- OS Title Badge -->
+<div class="inline-flex items-center gap-space-xs bevel-inset bg-surface-container-highest px-space-md py-space-xs w-fit">
+<span class="w-2.5 h-2.5 bg-tertiary-fixed-dim"></span>
+<span class="font-mono-code text-mono-code text-on-surface font-bold tracking-wider">SYSTEM_INIT // MATCH_ENGINE_V1.0</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-xs bevel-outset">ACTIVE</span>
+</div>
+<!-- Headline & Description -->
+<div class="flex flex-col gap-space-sm">
+<h1 class="font-headline-xl text-headline-xl text-surface-container-lowest tracking-tight">
+            Умный IT-найм на основе точного сопоставления навыков
+          </h1>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-2xl leading-relaxed">
+            Поиск идеального мэтча без спама, сотен нерелевантных откликов и бесконечных кругов собеседований. Прямой коннект проверенных инженеров с сильными продуктовыми командами.
+          </p>
+</div>
+<!-- Interactive Search Window -->
+<div class="bevel-outset bg-surface-container p-space-xs flex flex-col">
+<!-- Window Titlebar -->
+<div class="bg-on-secondary-container text-on-primary px-space-sm py-[3px] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">search</span>
+<span class="font-titlebar text-titlebar font-bold">QUERY_TERMINAL.EXE — Поиск вакансий и кандидатов</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">_</button>
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">□</button>
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">✕</button>
+</div>
+</div>
+<!-- Window Inner Canvas -->
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Tabs Strip -->
+<div class="flex items-center gap-space-xs">
+<button class="font-mono-code text-mono-code font-bold px-space-md py-space-xs bevel-inset bg-surface-container-lowest text-on-surface border-b-2 border-surface-container-lowest" id="tab-candidate" onclick="switchHeroTab('candidate')">
+                [&gt;] Ищу работу
+              </button>
+<button class="font-mono-code text-mono-code font-bold px-space-md py-space-xs bevel-outset bg-surface-container text-on-surface-variant hover:text-on-surface" id="tab-employer" onclick="switchHeroTab('employer')">
+                [ ] Ищу сотрудника
+              </button>
+</div>
+<!-- Tab Content: Candidate Search -->
+<div class="flex flex-col gap-space-md" id="panel-candidate">
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-space-sm">
+<div class="sm:col-span-7 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Стек / Специализация</label>
+<div class="bevel-inset bg-surface-container-lowest px-space-sm py-space-xs flex items-center gap-space-xs">
+<span class="font-mono-code text-mono-code text-outline">&gt;</span>
+<input class="w-full bg-transparent font-mono-code text-mono-code text-on-surface focus:outline-none" id="tech-query" placeholder="Введите технологии..." type="text" value="Golang, Kubernetes, Highload"/>
+</div>
+</div>
+<div class="sm:col-span-5 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Формат / Город</label>
+<div class="bevel-inset bg-surface-container-lowest px-space-sm py-space-xs flex items-center justify-between">
+<select class="w-full bg-transparent font-mono-code text-mono-code text-on-surface focus:outline-none appearance-none cursor-pointer">
+<option>Удаленно (Worldwide)</option>
+<option>Москва (Гибрид/Офис)</option>
+<option>Санкт-Петербург</option>
+<option>Релокация / Кипр</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant pointer-events-none">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<!-- Quick Chips -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">БЫСТРЫЙ ВЫБОР:</span>
+<button class="font-mono-code text-mono-code px-space-sm py-[2px] bevel-button bg-surface-container hover:bg-surface-container-low text-on-surface" onclick="setQuery('Golang')">[Golang]</button>
+<button class="font-mono-code text-mono-code px-space-sm py-[2px] bevel-button bg-surface-container hover:bg-surface-container-low text-on-surface" onclick="setQuery('Python, ML')">[Python]</button>
+<button class="font-mono-code text-mono-code px-space-sm py-[2px] bevel-button bg-surface-container hover:bg-surface-container-low text-on-surface" onclick="setQuery('DevOps, K8s')">[DevOps]</button>
+<button class="font-mono-code text-mono-code px-space-sm py-[2px] bevel-button bg-surface-container hover:bg-surface-container-low text-on-surface" onclick="setQuery('React, TypeScript')">[Frontend]</button>
+<button class="font-mono-code text-mono-code px-space-sm py-[2px] bevel-button bg-surface-container hover:bg-surface-container-low text-on-surface" onclick="setQuery('Rust, Systems')">[Rust]</button>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span class="font-mono-code text-mono-code">Доступно: 48 актуальных позиций</span>
+</div>
+<button class="font-mono-code text-mono-code px-space-lg py-space-xs bevel-button bg-tertiary text-on-tertiary font-bold flex items-center gap-space-xs hover:bg-tertiary-container">
+<span>Найти вакансии</span>
+<span class="material-symbols-outlined text-[16px]">keyboard_return</span>
+</button>
+</div>
+</div>
+<!-- Tab Content: Employer Search (hidden by default) -->
+<div class="hidden flex flex-col gap-space-md" id="panel-employer">
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-space-sm">
+<div class="sm:col-span-7 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Требуемая роль</label>
+<div class="bevel-inset bg-surface-container-lowest px-space-sm py-space-xs">
+<input class="w-full bg-transparent font-mono-code text-mono-code text-on-surface focus:outline-none" placeholder="Например: Senior DevOps" type="text" value="Senior Backend / Teamlead (Go)"/>
+</div>
+</div>
+<div class="sm:col-span-5 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Бюджет / Вилка (RUB net)</label>
+<div class="bevel-inset bg-surface-container-lowest px-space-sm py-space-xs">
+<input class="w-full bg-transparent font-mono-code text-mono-code text-on-surface focus:outline-none" type="text" value="380 000 — 480 000 ₽"/>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-mono-code text-mono-code text-on-surface-variant">Средний срок подбора: 14 календарных дней</span>
+<button class="font-mono-code text-mono-code px-space-lg py-space-xs bevel-button bg-secondary text-on-secondary font-bold flex items-center gap-space-xs hover:bg-on-secondary-container">
+<span>Оставить заявку на подбор</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Window Status Line -->
+<div class="bg-surface-container-high px-space-sm py-[2px] flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm">STATUS: READY FOR MATCHING</span>
+<span class="font-label-sm text-label-sm">DATABASE: 1,524 PROFILES LOADED</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Interactive Candidate Profile Window -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="bevel-outset bg-surface-container p-space-xs shadow-xl">
+<!-- Window Header -->
+<div class="bg-on-secondary-container text-on-primary px-space-sm py-[3px] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">badge</span>
+<span class="font-titlebar text-titlebar font-bold">candidate_profile.win [ID: #8942]</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">_</button>
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">✕</button>
+</div>
+</div>
+<!-- Window Content Body -->
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Candidate Quick Info -->
+<div class="flex items-center justify-between bevel-inset bg-surface-container-lowest p-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 bevel-outset bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]">account_box</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Игорь В. (Senior Go Developer)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Опыт: 7.5 лет | Финтех / Высокие нагрузки</span>
+<span class="font-mono-code text-mono-code text-tertiary font-bold">Ожидания: 420 000 ₽ net</span>
+</div>
+</div>
+</div>
+<!-- Match Score Visual Meter -->
+<div class="bevel-inset bg-surface-container-high p-space-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Алгоритмический мэтч</span>
+<span class="font-headline-md text-headline-md font-bold text-tertiary">94.8% MATCH</span>
+<span class="font-label-sm text-label-sm text-on-surface">Полное соответствие стеку вакансии</span>
+</div>
+<!-- Inline SVG Progress Gauge -->
+<div class="w-16 h-16 relative flex items-center justify-center">
+<svg class="w-16 h-16 -rotate-90" viewbox="0 0 36 36">
+<path class="text-outline-variant" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path class="text-tertiary-fixed-dim" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="95, 100" stroke-linecap="square" stroke-width="4"></path>
+</svg>
+<span class="absolute font-mono-code text-mono-code font-bold text-on-surface">94%</span>
+</div>
+</div>
+<!-- Matched Skills Matrix -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Подтвержденный стек (Verified):</span>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="bevel-outset bg-surface-container px-space-xs py-[2px] flex items-center justify-between">
+<span class="font-mono-code text-mono-code text-on-surface">Golang (1.22)</span>
+<span class="text-tertiary font-bold text-label-sm">✓ 100%</span>
+</div>
+<div class="bevel-outset bg-surface-container px-space-xs py-[2px] flex items-center justify-between">
+<span class="font-mono-code text-mono-code text-on-surface">PostgreSQL / SQL</span>
+<span class="text-tertiary font-bold text-label-sm">✓ 95%</span>
+</div>
+<div class="bevel-outset bg-surface-container px-space-xs py-[2px] flex items-center justify-between">
+<span class="font-mono-code text-mono-code text-on-surface">Kubernetes / Helm</span>
+<span class="text-tertiary font-bold text-label-sm">✓ 90%</span>
+</div>
+<div class="bevel-outset bg-surface-container px-space-xs py-[2px] flex items-center justify-between">
+<span class="font-mono-code text-mono-code text-on-surface">Kafka / RabbitMQ</span>
+<span class="text-tertiary font-bold text-label-sm">✓ 92%</span>
+</div>
+</div>
+</div>
+<!-- Status Indicator Strip -->
+<div class="bevel-inset bg-surface-container-lowest p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 bg-tertiary-fixed-dim inline-block animate-ping"></span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface">ЭТАП: Техническое интервью назначено</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Завтра, 15:00</span>
+</div>
+<!-- Action buttons inside candidate window -->
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 bevel-button bg-surface-container py-space-xs text-on-surface font-mono-code text-mono-code font-bold hover:bg-surface-container-low">
+                [ Посмотреть резюме .PDF ]
+              </button>
+<button class="bevel-button bg-tertiary px-space-md py-space-xs text-on-tertiary font-mono-code text-mono-code font-bold hover:bg-tertiary-container">
+                Принять оффер
+              </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== SECTION 3: STATS BAR & TRUST ==================== -->
+<section class="flex flex-col gap-space-md">
+<!-- 4 Bevel Panels Grid -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Metric 1 -->
+<div class="bevel-outset bg-surface-container p-space-md flex flex-col gap-1">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm tracking-wider uppercase">SPEED_BENCHMARK</span>
+<span class="material-symbols-outlined text-[18px] text-primary">timer</span>
+</div>
+<span class="font-headline-lg text-headline-lg font-bold text-primary">14 ДНЕЙ</span>
+<span class="font-body-sm text-body-sm text-on-surface">Средний срок закрытия senior-позиции до выхода</span>
+</div>
+<!-- Metric 2 -->
+<div class="bevel-outset bg-surface-container p-space-md flex flex-col gap-1">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm tracking-wider uppercase">MATCH_ACCURACY</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">target</span>
+</div>
+<span class="font-headline-lg text-headline-lg font-bold text-tertiary">89%</span>
+<span class="font-body-sm text-body-sm text-on-surface">Кандидатов проходят первый технический скрининг</span>
+</div>
+<!-- Metric 3 -->
+<div class="bevel-outset bg-surface-container p-space-md flex flex-col gap-1">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm tracking-wider uppercase">VERIFIED_TALENT</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+</div>
+<span class="font-headline-lg text-headline-lg font-bold text-secondary">1 500+</span>
+<span class="font-body-sm text-body-sm text-on-surface">Проверенных Middle+/Lead спецов в закрытой базе</span>
+</div>
+<!-- Metric 4 -->
+<div class="bevel-outset bg-surface-container p-space-md flex flex-col gap-1">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm tracking-wider uppercase">ZERO_RISK_MODEL</span>
+<span class="material-symbols-outlined text-[18px] text-error">payments</span>
+</div>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">0 ₽</span>
+<span class="font-body-sm text-body-sm text-on-surface">Предоплата: оплата агентству только по факту выхода</span>
+</div>
+</div>
+<!-- Monochrome Pixel-art Client Logos Window -->
+<div class="bevel-inset bg-surface-container-high p-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase px-space-xs font-bold whitespace-nowrap">
+          ДОТИРОВАНО &amp; ИСПОЛЬЗУЕТСЯ КОМАНДАМИ:
+        </div>
+<div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-around gap-space-md w-full">
+<span class="font-mono-code text-mono-code font-bold text-on-surface-variant hover:text-on-surface tracking-widest">[YANDEX.TECH]</span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface-variant hover:text-on-surface tracking-widest">[TINKOFF.FIN]</span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface-variant hover:text-on-surface tracking-widest">[OZON.DEV]</span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface-variant hover:text-on-surface tracking-widest">[VK_CORP]</span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface-variant hover:text-on-surface tracking-widest">[AVITO.PROD]</span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface-variant hover:text-on-surface tracking-widest">[TG_ECOSYSTEM]</span>
+</div>
+</div>
+</section>
+<!-- ==================== SECTION 4: AUDIENCE SPLIT ==================== --><div id="for-candidates"></div><div id="for-employers"></div>
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-desktop items-stretch">
+<!-- Window for Candidates -->
+<div class="bevel-outset bg-surface-container p-space-xs flex flex-col justify-between">
+<div>
+<!-- Titlebar -->
+<div class="bg-on-secondary-container text-on-primary px-space-sm py-[3px] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">person_search</span>
+<span class="font-titlebar text-titlebar font-bold">FOR_CANDIDATES.EXE — Соискателям</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">_</button>
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">✕</button>
+</div>
+</div>
+<!-- Content List -->
+<div class="p-space-md flex flex-col gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">percent</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Точный расчет Match Score до отклика</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Вы сразу видите процент совпадения вашего стека с реальными ожиданиями лида. Никаких догадок.</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[20px]">visibility</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Прозрачный пайплайн без гостинга</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Каждый отклик имеет статус: «Просмотрено тимлидом», «Скрининг», «Оффер». Никаких висящих недель без ответа.</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[20px]">send</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Мгновенный Telegram-апдейт</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Приглашения на технические интервью и прямые офферы приходят напрямую в системный чат-бот.</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[20px]">upload_file</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Загрузка резюме в 1 клик</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Перетащите PDF/DOCX — система сама распарсит проекты, репозитории и выставит грейд.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Window Action Bottom -->
+<div class="p-space-md pt-0">
+<button class="w-full bevel-button bg-tertiary py-space-sm text-on-tertiary font-mono-code text-mono-code font-bold flex items-center justify-center gap-space-xs hover:bg-tertiary-container">
+<a href="/register?account_type=candidate" class="text-on-tertiary text-decoration-none">[ ЗАГРУЗИТЬ РЕЗЮМЕ И НАЙТИ РАБОТУ ]</a>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Window for Employers -->
+<div class="bevel-outset bg-surface-container p-space-xs flex flex-col justify-between">
+<div>
+<!-- Titlebar -->
+<div class="bg-primary text-on-primary px-space-sm py-[3px] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">corporate_fare</span>
+<span class="font-titlebar text-titlebar font-bold">FOR_EMPLOYERS.SYS — Работодателям</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">_</button>
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">✕</button>
+</div>
+</div>
+<!-- Content List -->
+<div class="p-space-md flex flex-col gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">filter_alt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Отсев 90% нецелевого спама на входе</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Наши сеньор-рекрутеры и парсер отсекают кандидатов с накрученным опытом и неподходящим стеком.</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[20px]">view_kanban</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Живая Канбан-воронка по каждой роли</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Все кандидаты собраны в едином окне управления: статусы, фидбек, видеозаписи созвонов и код-ревью.</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[20px]">support_agent</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Персональный выделенный IT-рекрутер</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Специалист с техническим бэкграундом проводит первичные скрининги и доводит спецов до финала.</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error text-[20px]">security</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Гарантия бесплатной замены до 90 дней</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Если сотрудник не проходит испытательный срок, мы бесплатно подбираем равноценную замену.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Window Action Bottom -->
+<div class="p-space-md pt-0">
+<button class="w-full bevel-button bg-primary py-space-sm text-on-primary font-mono-code text-mono-code font-bold flex items-center justify-center gap-space-xs hover:bg-on-primary-fixed-variant">
+<a href="/register?account_type=employer" class="text-on-primary text-decoration-none">[ ОСТАВИТЬ ЗАЯВКУ НА ПОДБОР КОМАНДЫ ]</a>
+<span class="material-symbols-outlined text-[16px]">group_add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ==================== SECTION 5: PLATFORM UI SHOWCASE ==================== -->
+<section class="flex flex-col gap-space-xs">
+<div class="bevel-outset bg-surface-container p-space-xs">
+<!-- Main Application Titlebar -->
+<div class="bg-on-secondary-container text-on-primary px-space-sm py-[4px] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">desktop_windows</span>
+<span class="font-titlebar text-titlebar font-bold">RECRUIT_PIPELINE.EXE — Рабочее место рекрутера / Команды v4.0</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">_</button>
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">□</button>
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">✕</button>
+</div>
+</div>
+<!-- System Menu Strip -->
+<div class="bg-surface-container-high px-space-sm py-1 flex items-center gap-space-md font-mono-code text-mono-code text-on-surface border-b border-outline-variant">
+<span class="cursor-pointer hover:bg-on-secondary-container hover:text-on-primary px-1">Файл(F)</span>
+<span class="cursor-pointer hover:bg-on-secondary-container hover:text-on-primary px-1">Кандидаты(C)</span>
+<span class="cursor-pointer hover:bg-on-secondary-container hover:text-on-primary px-1">Мэтчинг(M)</span>
+<span class="cursor-pointer hover:bg-on-secondary-container hover:text-on-primary px-1">Вид(V)</span>
+<span class="cursor-pointer hover:bg-on-secondary-container hover:text-on-primary px-1">Справка(H)</span>
+</div>
+<!-- Window View Switcher Tabs -->
+<div class="bg-surface-container-low px-space-sm pt-space-xs flex items-center gap-space-xs border-b border-outline">
+<button class="font-mono-code text-mono-code px-space-md py-space-xs bevel-inset bg-surface-container-lowest font-bold text-on-surface" id="showcase-tab-1" onclick="switchShowcaseTab(1)">
+            [1] Канбан-воронка найма
+          </button>
+<button class="font-mono-code text-mono-code px-space-md py-space-xs bevel-outset bg-surface-container text-on-surface-variant hover:text-on-surface" id="showcase-tab-2" onclick="switchShowcaseTab(2)">
+            [2] Алгоритм Match Score (Радар)
+          </button>
+<button class="font-mono-code text-mono-code px-space-md py-space-xs bevel-outset bg-surface-container text-on-surface-variant hover:text-on-surface" id="showcase-tab-3" onclick="switchShowcaseTab(3)">
+            [3] Системная база резюме
+          </button>
+</div>
+<!-- Showcase View 1: Kanban Pipeline -->
+<div class="p-space-md bg-surface-container-lowest flex flex-col gap-space-md" id="showcase-view-1">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-sm items-start">
+<!-- Column 1: Новые отклики -->
+<div class="bevel-inset bg-surface-container-low p-space-xs flex flex-col gap-space-xs">
+<div class="bevel-outset bg-surface-container p-space-xs flex items-center justify-between font-mono-code text-mono-code font-bold">
+<span>01. Новые отклики</span>
+<span class="bevel-inset bg-surface-container-lowest px-1.5 text-primary">12</span>
+</div>
+<!-- Card 1 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col gap-1 cursor-grab active:cursor-grabbing">
+<div class="flex items-center justify-between">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Артём Л.</span>
+<span class="font-label-sm text-label-sm bg-tertiary text-on-tertiary px-1">96% MATCH</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Senior Go / K8s</span>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary">410 000 ₽</span>
+<span class="font-label-sm text-label-sm text-outline">10 мин назад</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col gap-1 cursor-grab">
+<div class="flex items-center justify-between">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Денис К.</span>
+<span class="font-label-sm text-label-sm bg-tertiary text-on-tertiary px-1">91% MATCH</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Lead Python / ML</span>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary">450 000 ₽</span>
+<span class="font-label-sm text-label-sm text-outline">1 час назад</span>
+</div>
+</div>
+</div>
+<!-- Column 2: Скрининг -->
+<div class="bevel-inset bg-surface-container-low p-space-xs flex flex-col gap-space-xs">
+<div class="bevel-outset bg-surface-container p-space-xs flex items-center justify-between font-mono-code text-mono-code font-bold">
+<span>02. Скрининг</span>
+<span class="bevel-inset bg-surface-container-lowest px-1.5 text-secondary">5</span>
+</div>
+<!-- Card 3 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Мария С.</span>
+<span class="font-label-sm text-label-sm bg-tertiary text-on-tertiary px-1">88% MATCH</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">DevOps / AWS Platform</span>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary">370 000 ₽</span>
+<span class="font-label-sm text-label-sm text-primary">Звонок 16:00</span>
+</div>
+</div>
+</div>
+<!-- Column 3: Собеседование -->
+<div class="bevel-inset bg-surface-container-low p-space-xs flex flex-col gap-space-xs">
+<div class="bevel-outset bg-surface-container p-space-xs flex items-center justify-between font-mono-code text-mono-code font-bold">
+<span>03. Интервью</span>
+<span class="bevel-inset bg-surface-container-lowest px-1.5 text-tertiary">2</span>
+</div>
+<!-- Card 4 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col gap-1 border-l-4 border-tertiary">
+<div class="flex items-center justify-between">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Илья Н.</span>
+<span class="font-label-sm text-label-sm bg-tertiary text-on-tertiary px-1">95% MATCH</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Staff Rust Engineer</span>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary">500 000 ₽</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Тех-этап: СЕГОДНЯ</span>
+</div>
+</div>
+</div>
+<!-- Column 4: Оффер -->
+<div class="bevel-inset bg-surface-container-low p-space-xs flex flex-col gap-space-xs">
+<div class="bevel-outset bg-surface-container p-space-xs flex items-center justify-between font-mono-code text-mono-code font-bold bg-primary text-on-primary">
+<span>04. Оффер</span>
+<span class="bevel-inset bg-surface-container px-1.5 text-on-surface">1</span>
+</div>
+<!-- Card 5 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col gap-1 bg-surface-bright">
+<div class="flex items-center justify-between">
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Кирилл М.</span>
+<span class="font-label-sm text-label-sm bg-primary text-on-primary px-1">ACCEPTED</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Lead Frontend / React</span>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary font-bold">460 000 ₽ net</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Выход 01.12</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Showcase View 2: Match Score Radar (hidden by default) -->
+<div class="hidden p-space-md bg-surface-container-lowest grid grid-cols-1 md:grid-cols-2 gap-space-lg items-center" id="showcase-view-2">
+<div class="flex flex-col gap-space-sm">
+<span class="font-mono-code text-mono-code font-bold text-primary">&gt; АЛГОРИТМ_ОЦЕНКИ_КОМПЕТЕНЦИЙ:</span>
+<p class="font-body-md text-body-md text-on-surface">
+              Движок производит векторный анализ репозиториев, коммерческого опыта и архитектурных ответов кандидата, сравнивая их с эталонным профилем позиции.
+            </p>
+<div class="flex flex-col gap-2 pt-2">
+<div class="flex justify-between font-mono-code text-mono-code"><span>Архитектура распределенных систем</span><span class="font-bold text-tertiary">96%</span></div>
+<div class="w-full bg-surface-container bevel-inset h-3"><div class="bg-tertiary h-full w-[96%]"></div></div>
+<div class="flex justify-between font-mono-code text-mono-code"><span>Глубина языка (Golang Internals / GC)</span><span class="font-bold text-tertiary">94%</span></div>
+<div class="w-full bg-surface-container bevel-inset h-3"><div class="bg-tertiary h-full w-[94%]"></div></div>
+<div class="flex justify-between font-mono-code text-mono-code"><span>Базы данных (PostgreSQL / Sharding)</span><span class="font-bold text-tertiary">91%</span></div>
+<div class="w-full bg-surface-container bevel-inset h-3"><div class="bg-tertiary h-full w-[91%]"></div></div>
+</div>
+</div>
+<!-- Inline Radar Chart Simulation -->
+<div class="flex justify-center items-center p-space-md bevel-inset bg-surface-container">
+<svg class="w-64 h-64" viewbox="0 0 100 100">
+<polygon fill="none" points="50,5 95,35 77,90 23,90 5,35" stroke="#6e7979" stroke-width="0.5"></polygon>
+<polygon fill="none" points="50,20 80,42 68,80 32,80 20,42" stroke="#6e7979" stroke-width="0.5"></polygon>
+<polygon fill="none" points="50,35 65,48 59,70 41,70 35,48" stroke="#6e7979" stroke-width="0.5"></polygon>
+<!-- Radar Match Fill Polygon -->
+<polygon class="text-tertiary/30" fill="currentColor" points="50,10 90,38 72,85 28,82 10,40" stroke="currentColor" stroke-width="1.5"></polygon>
+<!-- Axis lines -->
+<line stroke="#6e7979" stroke-width="0.5" x1="50" x2="50" y1="50" y2="5"></line>
+<line stroke="#6e7979" stroke-width="0.5" x1="50" x2="95" y1="50" y2="35"></line>
+<line stroke="#6e7979" stroke-width="0.5" x1="50" x2="77" y1="50" y2="90"></line>
+<line stroke="#6e7979" stroke-width="0.5" x1="50" x2="23" y1="50" y2="90"></line>
+<line stroke="#6e7979" stroke-width="0.5" x1="50" x2="5" y1="50" y2="35"></line>
+</svg>
+</div>
+</div>
+<!-- Showcase View 3: Resume Database Table (hidden by default) -->
+<div class="hidden p-space-sm bg-surface-container-lowest overflow-x-auto" id="showcase-view-3">
+<table class="w-full text-left font-mono-code text-mono-code">
+<thead>
+<tr class="bevel-outset bg-surface-container text-on-surface">
+<th class="p-space-xs">ФАЙЛ_ID</th>
+<th class="p-space-xs">СПЕЦИАЛИСТ</th>
+<th class="p-space-xs">СТЕК</th>
+<th class="p-space-xs">ГРЕЙД</th>
+<th class="p-space-xs">МЭТЧ</th>
+<th class="p-space-xs">ДЕЙСТВИЕ</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-on-secondary-container hover:text-on-primary cursor-pointer">
+<td class="p-space-xs">RES_#901.DAT</td>
+<td class="p-space-xs font-bold">Олег В.</td>
+<td class="p-space-xs">Go, Kafka, Docker</td>
+<td class="p-space-xs">Senior (6 лет)</td>
+<td class="p-space-xs text-tertiary font-bold">97%</td>
+<td class="p-space-xs">[ Открыть ]</td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-on-secondary-container hover:text-on-primary cursor-pointer">
+<td class="p-space-xs">RES_#902.DAT</td>
+<td class="p-space-xs font-bold">Татьяна С.</td>
+<td class="p-space-xs">React, Next.js, TS</td>
+<td class="p-space-xs">Lead (8 лет)</td>
+<td class="p-space-xs text-tertiary font-bold">93%</td>
+<td class="p-space-xs">[ Открыть ]</td>
+</tr>
+<tr class="hover:bg-on-secondary-container hover:text-on-primary cursor-pointer">
+<td class="p-space-xs">RES_#903.DAT</td>
+<td class="p-space-xs font-bold">Роман Б.</td>
+<td class="p-space-xs">Kubernetes, Terraform</td>
+<td class="p-space-xs">Senior (5 лет)</td>
+<td class="p-space-xs text-tertiary font-bold">89%</td>
+<td class="p-space-xs">[ Открыть ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Window Status Bar -->
+<div class="bg-surface-container-high px-space-sm py-[2px] flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span class="font-label-sm text-label-sm">ОБЪЕКТОВ В ПАЙПЛАЙНЕ: 20</span>
+<span class="font-label-sm text-label-sm">СКОРОСТЬ ОТКЛИКА: 12.4 МС</span>
+</div>
+<span class="font-label-sm text-label-sm">БАЗА ДАННЫХ СИНХРОНИЗИРОВАНА</span>
+</div>
+</div>
+</section>
+<!-- ==================== SECTION 6: JOB BOARD PREVIEW ==================== -->
+<section class="flex flex-col gap-space-md">
+<!-- Title & Filters Window -->
+<div class="bevel-outset bg-surface-container p-space-xs flex flex-col gap-space-sm">
+<div class="bg-on-secondary-container text-on-primary px-space-sm py-[3px] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">work</span>
+<span class="font-titlebar text-titlebar font-bold">VACANCY_CATALOG.DB — Горячие IT-вакансии</span>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary text-on-tertiary px-space-xs font-bold">48 ПОЗИЦИЙ ОНЛАЙН</span>
+</div>
+<!-- Tag Filters Toolbar -->
+<div class="p-space-sm flex flex-wrap items-center gap-space-xs bg-surface-container-high">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mr-space-xs">ФИЛЬТР СТЕКА:</span>
+<button class="font-mono-code text-mono-code px-space-md py-[2px] bevel-inset bg-surface-container-lowest text-on-surface font-bold" onclick="filterJobs('all')">Все (48)</button>
+<button class="font-mono-code text-mono-code px-space-md py-[2px] bevel-button bg-surface-container text-on-surface hover:bg-surface-container-low" onclick="filterJobs('backend')">Backend (22)</button>
+<button class="font-mono-code text-mono-code px-space-md py-[2px] bevel-button bg-surface-container text-on-surface hover:bg-surface-container-low" onclick="filterJobs('frontend')">Frontend (9)</button>
+<button class="font-mono-code text-mono-code px-space-md py-[2px] bevel-button bg-surface-container text-on-surface hover:bg-surface-container-low" onclick="filterJobs('devops')">DevOps (7)</button>
+<button class="font-mono-code text-mono-code px-space-md py-[2px] bevel-button bg-surface-container text-on-surface hover:bg-surface-container-low" onclick="filterJobs('qa')">QA Auto (5)</button>
+<button class="font-mono-code text-mono-code px-space-md py-[2px] bevel-button bg-surface-container text-on-surface hover:bg-surface-container-low" onclick="filterJobs('mobile')">Mobile (5)</button>
+</div>
+</div>
+<!-- Job Cards Grid (6 Jobs) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Job 1 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-1 bevel-inset">JOB_#101.EXE</span>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-1 font-bold">МЭТЧ 98%</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Senior Golang Engineer</h3>
+<span class="font-mono-code text-mono-code text-on-surface-variant font-bold">Highload FinTech Platform</span>
+<div class="bevel-inset bg-surface-container-lowest p-space-xs">
+<span class="font-mono-code text-mono-code font-bold text-tertiary">380 000 – 450 000 ₽</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">(net, белая)</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">public</span>
+<span class="font-body-sm text-body-sm">Удаленно (Worldwide)</span>
+</div>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Go]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[K8s]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Kafka]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Redis]</span>
+</div>
+</div>
+<button class="w-full bevel-button bg-tertiary py-space-xs text-on-tertiary font-mono-code text-mono-code font-bold flex items-center justify-center gap-space-xs hover:bg-tertiary-container">
+<span>Откликнуться</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+</div>
+<!-- Job 2 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-1 bevel-inset">JOB_#102.EXE</span>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-1 font-bold">МЭТЧ 94%</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Lead Frontend Developer</h3>
+<span class="font-mono-code text-mono-code text-on-surface-variant font-bold">B2B SaaS / Interactive Engine</span>
+<div class="bevel-inset bg-surface-container-lowest p-space-xs">
+<span class="font-mono-code text-mono-code font-bold text-tertiary">400 000 – 480 000 ₽</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">(net)</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_city</span>
+<span class="font-body-sm text-body-sm">Москва / Гибрид / Офис</span>
+</div>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[React]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[TypeScript]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Next.js]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[WebGL]</span>
+</div>
+</div>
+<button class="w-full bevel-button bg-tertiary py-space-xs text-on-tertiary font-mono-code text-mono-code font-bold flex items-center justify-center gap-space-xs hover:bg-tertiary-container">
+<span>Откликнуться</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+</div>
+<!-- Job 3 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-1 bevel-inset">JOB_#103.EXE</span>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-1 font-bold">МЭТЧ 92%</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Senior DevOps / Platform</h3>
+<span class="font-mono-code text-mono-code text-on-surface-variant font-bold">Cloud Infrastructure</span>
+<div class="bevel-inset bg-surface-container-lowest p-space-xs">
+<span class="font-mono-code text-mono-code font-bold text-tertiary">350 000 – 420 000 ₽</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">(net)</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">public</span>
+<span class="font-body-sm text-body-sm">Удаленно (любая локация)</span>
+</div>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Terraform]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[AWS]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[K8s]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Helm]</span>
+</div>
+</div>
+<button class="w-full bevel-button bg-tertiary py-space-xs text-on-tertiary font-mono-code text-mono-code font-bold flex items-center justify-center gap-space-xs hover:bg-tertiary-container">
+<span>Откликнуться</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+</div>
+<!-- Job 4 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-1 bevel-inset">JOB_#104.EXE</span>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-1 font-bold">МЭТЧ 90%</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Python AI / ML Backend</h3>
+<span class="font-mono-code text-mono-code text-on-surface-variant font-bold">LLM &amp; Agents Studio</span>
+<div class="bevel-inset bg-surface-container-lowest p-space-xs">
+<span class="font-mono-code text-mono-code font-bold text-tertiary">320 000 – 400 000 ₽</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">(net)</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">public</span>
+<span class="font-body-sm text-body-sm">Удаленно (РФ / СНГ)</span>
+</div>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Python]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[PyTorch]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[FastAPI]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[VectorDB]</span>
+</div>
+</div>
+<button class="w-full bevel-button bg-tertiary py-space-xs text-on-tertiary font-mono-code text-mono-code font-bold flex items-center justify-center gap-space-xs hover:bg-tertiary-container">
+<span>Откликнуться</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+</div>
+<!-- Job 5 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-1 bevel-inset">JOB_#105.EXE</span>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-1 font-bold">МЭТЧ 95%</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">QA Automation Lead</h3>
+<span class="font-mono-code text-mono-code text-on-surface-variant font-bold">E-Commerce Ecosystem</span>
+<div class="bevel-inset bg-surface-container-lowest p-space-xs">
+<span class="font-mono-code text-mono-code font-bold text-tertiary">280 000 – 350 000 ₽</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">(net)</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">public</span>
+<span class="font-body-sm text-body-sm">Удаленно</span>
+</div>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[PyTest]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Go]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Allure]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Docker]</span>
+</div>
+</div>
+<button class="w-full bevel-button bg-tertiary py-space-xs text-on-tertiary font-mono-code text-mono-code font-bold flex items-center justify-center gap-space-xs hover:bg-tertiary-container">
+<span>Откликнуться</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+</div>
+<!-- Job 6 -->
+<div class="bevel-outset bg-surface-container p-space-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-1 bevel-inset">JOB_#106.EXE</span>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-1 font-bold">МЭТЧ 91%</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Senior iOS Architect</h3>
+<span class="font-mono-code text-mono-code text-on-surface-variant font-bold">FinTech Mobile Core</span>
+<div class="bevel-inset bg-surface-container-lowest p-space-xs">
+<span class="font-mono-code text-mono-code font-bold text-tertiary">370 000 – 440 000 ₽</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">(net)</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_city</span>
+<span class="font-body-sm text-body-sm">Санкт-Петербург / Remote</span>
+</div>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Swift]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[SwiftUI]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Modular]</span>
+<span class="bevel-outset bg-surface-container px-1 font-mono-code text-label-sm">[Combine]</span>
+</div>
+</div>
+<button class="w-full bevel-button bg-tertiary py-space-xs text-on-tertiary font-mono-code text-mono-code font-bold flex items-center justify-center gap-space-xs hover:bg-tertiary-container">
+<span>Откликнуться</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+</div>
+</div>
+<!-- Action Button Centered -->
+<div class="flex justify-center pt-space-sm">
+<button class="bevel-button bg-surface-container px-space-xl py-space-sm text-on-surface font-mono-code text-mono-code font-bold flex items-center gap-space-sm hover:bg-surface-container-low shadow-md">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Смотреть все вакансии (48 позиций в каталоге) &gt;&gt;</span>
+</button>
+</div>
+</section>
+<!-- ==================== SECTION 7: HOW IT WORKS (STEP PIPELINE) ==================== -->
+<section class="bevel-outset bg-surface-container p-space-xs">
+<div class="bg-on-secondary-container text-on-primary px-space-sm py-[3px] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">account_tree</span>
+<span class="font-titlebar text-titlebar font-bold">WORKFLOW_SEQUENCE.SYS — Прозрачный процесс найма</span>
+</div>
+<span class="font-label-sm text-label-sm">ОТ АНКЕТЫ ДО ОФФЕРА: 14 ДНЕЙ</span>
+</div>
+<div class="p-space-lg grid grid-cols-1 md:grid-cols-4 gap-gutter relative">
+<!-- Step 1 -->
+<div class="bevel-inset bg-surface-container-lowest p-space-md flex flex-col gap-space-xs relative">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center font-mono-code text-mono-code font-bold text-primary">
+            01
+          </div>
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Заявка или Резюме</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Кандидат загружает профиль или GitHub. Работодатель формирует стек и зарплатную вилку.
+          </p>
+<span class="font-label-sm text-label-sm text-outline mt-auto">ДЛИТЕЛЬНОСТЬ: 5 МИНУТ</span>
+</div>
+<!-- Step 2 -->
+<div class="bevel-inset bg-surface-container-lowest p-space-md flex flex-col gap-space-xs relative">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center font-mono-code text-mono-code font-bold text-tertiary">
+            02
+          </div>
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Скоринг &amp; Скрининг</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Автоматический расчет Match Score и быстрый 20-минутный созвон с IT-рекрутером агентства.
+          </p>
+<span class="font-label-sm text-label-sm text-outline mt-auto">ДЛИТЕЛЬНОСТЬ: 1-2 ДНЯ</span>
+</div>
+<!-- Step 3 -->
+<div class="bevel-inset bg-surface-container-lowest p-space-md flex flex-col gap-space-xs relative">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center font-mono-code text-mono-code font-bold text-secondary">
+            03
+          </div>
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Интервью с лидом</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Единое техническое собеседование напрямую с нанимающей командой без бюрократических фильтров.
+          </p>
+<span class="font-label-sm text-label-sm text-outline mt-auto">ДЛИТЕЛЬНОСТЬ: 3-5 ДНЕЙ</span>
+</div>
+<!-- Step 4 -->
+<div class="bevel-inset bg-surface-container-lowest p-space-md flex flex-col gap-space-xs relative">
+<div class="w-8 h-8 bevel-outset bg-surface-container flex items-center justify-center font-mono-code text-mono-code font-bold text-error">
+            04
+          </div>
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Оффер и Выход</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Согласование финальных условий, подписание оффера и плавный онбординг специалиста в прод.
+          </p>
+<span class="font-label-sm text-label-sm text-tertiary font-bold mt-auto">ФИНИШ: 14-Й ДЕНЬ</span>
+</div>
+</div>
+</section>
+<!-- ==================== SECTION 8: TESTIMONIALS (RETRO CHAT / DIALOGS) ==================== -->
+<section class="bevel-outset bg-surface-container p-space-xs">
+<div class="bg-on-secondary-container text-on-primary px-space-sm py-[3px] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">forum</span>
+<span class="font-titlebar text-titlebar font-bold">CLIENT_FEEDBACK_LOG.TXT — Реальные кейсы и отзывы</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">_</button>
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">✕</button>
+</div>
+</div>
+<div class="p-space-md grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Testimonial 1 -->
+<div class="bevel-inset bg-surface-container-lowest p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 bg-tertiary-fixed-dim"></span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Александр П.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Senior Go Developer</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+              «Получил оффер за 9 дней без бесконечных тестовых заданий и шаблонных отписок HR. Статус в боте обновлялся в реальном времени, сразу понимал, на каком этапе нахожусь.»
+            </p>
+</div>
+<div class="bevel-outset bg-surface-container p-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ЗАРПЛАТА:</span>
+<span class="font-mono-code text-mono-code font-bold text-tertiary">420 000 ₽ / Финтех</span>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bevel-inset bg-surface-container-lowest p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 bg-secondary"></span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Елена М.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">HRD в ScaleTech</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+              «Закрыли 3 позиции сеньоров за 2 недели. Ноль нерелевантных резюме в почте — рекрутеры агентства отсекли всех кандидатов не в стек еще до первого показа нам.»
+            </p>
+</div>
+<div class="bevel-outset bg-surface-container p-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">РЕЗУЛЬТАТ:</span>
+<span class="font-mono-code text-mono-code font-bold text-primary">3 найма / Срок 12 дней</span>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bevel-inset bg-surface-container-lowest p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 bg-primary"></span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Михаил К.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tech Lead в CloudCore</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+              «На технический этап дошли только те ребята, которые действительно умеют писать продакшн-код. Сэкономили больше 40 часов времени тимлидов на пустых собеседованиях.»
+            </p>
+</div>
+<div class="bevel-outset bg-surface-container p-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ЭКОНОМИЯ:</span>
+<span class="font-mono-code text-mono-code font-bold text-secondary">40+ часов лидов</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== SECTION 9: DUAL CTA DIALOG ==================== -->
+<section class="bevel-outset bg-surface-container p-space-xs">
+<div class="bg-primary text-on-primary px-space-sm py-[4px] flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-titlebar text-titlebar font-bold">SYSTEM_PROMPT: ВЫБЕРИТЕ ВАШЕ ДЕЙСТВИЕ ДЛЯ СТАРТА</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-4 h-3.5 bg-surface-container bevel-button text-on-surface text-[10px] font-bold flex items-center justify-center">✕</button>
+</div>
+</div>
+<div class="p-space-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-desktop">
+<!-- Left CTA: Candidates -->
+<div class="bevel-inset bg-surface-container-low p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[24px]">contact_page</span>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Ищете новую работу?</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Загрузите резюме в формате PDF/DOCX. Мы мгновенно рассчитаем Match Score и покажем вакансии с прямым доступом к лидам.
+            </p>
+<!-- Drag Drop Dropzone Simulation -->
+<div class="bevel-inset bg-surface-container-lowest p-space-lg flex flex-col items-center justify-center gap-space-xs text-center cursor-pointer hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-outline text-[32px]">cloud_upload</span>
+<span class="font-mono-code text-mono-code font-bold text-on-surface">Перетащите резюме сюда (.PDF / .DOC)</span>
+<span class="font-label-sm text-label-sm text-outline">или нажмите для выбора файла на диске C:\</span>
+</div>
+</div>
+<button class="w-full bevel-button bg-tertiary py-space-sm text-on-tertiary font-mono-code text-mono-code font-bold hover:bg-tertiary-container flex items-center justify-center gap-space-xs">
+<a href="/register?account_type=candidate" class="text-on-tertiary text-decoration-none">[ ЗАРЕГИСТРИРОВАТЬСЯ КАК СОИСКАТЕЛЬ ]</a>
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+</button>
+</div>
+<!-- Right CTA: Employers -->
+<div class="bevel-inset bg-surface-container-low p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">domain_add</span>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Формируете IT-команду?</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Опишите требования к роли. Мы пришлем первых 3-5 проверенных кандидатов с расчетом Match Score уже через 48 часов.
+            </p>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Описание роли и стек:</label>
+<textarea class="w-full bevel-inset bg-surface-container-lowest p-space-xs font-mono-code text-mono-code text-on-surface focus:outline-none" placeholder="Пример: Senior Go developer, опыт с Highload, вилка до 450к ₽..." rows="3"></textarea>
+</div>
+</div>
+<button class="w-full bevel-button bg-secondary py-space-sm text-on-secondary font-mono-code text-mono-code font-bold hover:bg-on-secondary-container flex items-center justify-center gap-space-xs">
+<a href="/register?account_type=employer" class="text-on-secondary text-decoration-none">[ ОСТАВИТЬ ЗАЯВКУ НА ПОДБОР ПЕРСОНАЛА ]</a>
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ==================== SECTION 10: RETRO FOOTER ==================== -->
+<footer class="bevel-outset bg-surface-container p-space-md flex flex-col gap-space-md mb-space-lg">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+<!-- Column 1: Brand Info -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<div class="w-6 h-6 bg-primary flex items-center justify-center bevel-button">
+<span class="material-symbols-outlined text-on-primary text-[14px]">terminal</span>
+</div>
+<span class="font-titlebar text-titlebar font-bold text-on-surface">BulBaHunt 95 OS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Специализированная IT-рекрутинговая платформа и агентство прямого подбора талантов на базе алгоритмического матчинга.
+          </p>
+<span class="font-label-sm text-label-sm text-outline pt-2">© 2024–2026 BulBaHunt Corp. All rights reserved.</span>
+</div>
+<!-- Column 2: Соискателям -->
+<div class="flex flex-col gap-1">
+<span class="font-mono-code text-mono-code font-bold text-on-surface uppercase border-b border-outline-variant pb-1">СОИСКАТЕЛЯМ</span>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface pt-1" href="#">&gt; Каталог вакансий</a>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface" href="#">&gt; Калькулятор зарплат IT</a>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface" href="#">&gt; Помощь по резюме</a>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface" href="#">&gt; Личный кабинет</a>
+</div>
+<!-- Column 3: Работодателям -->
+<div class="flex flex-col gap-1">
+<span class="font-mono-code text-mono-code font-bold text-on-surface uppercase border-b border-outline-variant pb-1">РАБОТОДАТЕЛЯМ</span>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface pt-1" href="#">&gt; Подать заявку на подбор</a>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface" href="#">&gt; Доступ к базе резюме</a>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface" href="#">&gt; Условия и гарантия 90 дней</a>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface" href="#">&gt; Тарифы и постоплата</a>
+</div>
+<!-- Column 4: Контакты & Системные каналы -->
+<div class="flex flex-col gap-1">
+<span class="font-mono-code text-mono-code font-bold text-on-surface uppercase border-b border-outline-variant pb-1">СВЯЗЬ &amp; СЕТЬ</span>
+<a class="font-mono-code text-mono-code text-tertiary font-bold hover:underline pt-1 flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[14px]">send</span>
+<span>@BulBaHuntBot (Telegram)</span>
+</a>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[14px]">rss_feed</span>
+<span>TG-канал с вакансиями</span>
+</a>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface" href="#">&gt; Политика конфиденциальности</a>
+<a class="font-mono-code text-mono-code text-on-surface-variant hover:text-on-surface" href="#">&gt; Пользовательское соглашение</a>
+</div>
+</div>
+<!-- Segmented System Tray Bar in Footer -->
+<div class="bevel-inset bg-surface-container-high p-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-space-md">
+<span>PORT: 8080 (PROD_SSL)</span>
+<span>BUILD: WIN95_BULBAHUNT_V4.0</span>
+<span>LATENCY: 14ms</span>
+</div>
+<span>MEMORY: 16MB RAM OK</span>
+</div>
+</footer>
+</div>
+<!-- Interactive Client-side Scripting -->
+<script>
+    // Tab switching in Hero section
+    function switchHeroTab(type) {
+      const tabCand = document.getElementById('tab-candidate');
+      const tabEmp = document.getElementById('tab-employer');
+      const panelCand = document.getElementById('panel-candidate');
+      const panelEmp = document.getElementById('panel-employer');
+
+      if (type === 'candidate') {
+        tabCand.className = 'font-mono-code text-mono-code font-bold px-space-md py-space-xs bevel-inset bg-surface-container-lowest text-on-surface border-b-2 border-surface-container-lowest';
+        tabEmp.className = 'font-mono-code text-mono-code font-bold px-space-md py-space-xs bevel-outset bg-surface-container text-on-surface-variant hover:text-on-surface';
+        panelCand.classList.remove('hidden');
+        panelEmp.classList.add('hidden');
+      } else {
+        tabEmp.className = 'font-mono-code text-mono-code font-bold px-space-md py-space-xs bevel-inset bg-surface-container-lowest text-on-surface border-b-2 border-surface-container-lowest';
+        tabCand.className = 'font-mono-code text-mono-code font-bold px-space-md py-space-xs bevel-outset bg-surface-container text-on-surface-variant hover:text-on-surface';
+        panelEmp.classList.remove('hidden');
+        panelCand.classList.add('hidden');
+      }
+    }
+
+    // Set search query by clicking chip
+    function setQuery(query) {
+      const input = document.getElementById('tech-query');
+      if (input) {
+        input.value = query;
+        input.focus();
+      }
+    }
+
+    // Tab switching in Platform Showcase Window
+    function switchShowcaseTab(index) {
+      for (let i = 1; i <= 3; i++) {
+        const tab = document.getElementById('showcase-tab-' + i);
+        const view = document.getElementById('showcase-view-' + i);
+        if (i === index) {
+          tab.className = 'font-mono-code text-mono-code px-space-md py-space-xs bevel-inset bg-surface-container-lowest font-bold text-on-surface';
+          view.classList.remove('hidden');
+        } else {
+          tab.className = 'font-mono-code text-mono-code px-space-md py-space-xs bevel-outset bg-surface-container text-on-surface-variant hover:text-on-surface';
+          view.classList.add('hidden');
+        }
+      }
+    }
+
+    // Filter jobs simulation
+    function filterJobs(category) {
+      const buttons = event.currentTarget.parentElement.querySelectorAll('button');
+      buttons.forEach(b => {
+        b.className = 'font-mono-code text-mono-code px-space-md py-[2px] bevel-button bg-surface-container text-on-surface hover:bg-surface-container-low';
+      });
+      event.currentTarget.className = 'font-mono-code text-mono-code px-space-md py-[2px] bevel-inset bg-surface-container-lowest text-on-surface font-bold';
+    }
+  </script>
+</div></main><footer class="fixed bottom-0 left-0 right-0 z-50 h-11 bg-surface-container bevel-outset flex items-center justify-between px-space-sm"><div class="flex items-center gap-space-xs"><button class="h-8 px-space-md bg-surface-container bevel-button flex items-center gap-space-xs text-on-surface active:bevel-inset" type="button"><div class="w-4 h-4 bg-error flex items-center justify-center"><span class="material-symbols-outlined text-on-error text-[12px]">window</span></div><span class="font-titlebar text-titlebar font-bold tracking-wider">Пуск</span></button><div class="h-6 w-[2px] bevel-inset mx-space-xs"></div><div class="hidden md:flex items-center gap-space-xs"><div class="h-8 px-space-md bevel-inset bg-surface-container-low flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary-fixed animate-pulse"></span><span class="font-mono-code text-mono-code text-on-surface">BulBaHunt_95.exe</span></div><div class="h-8 px-space-md bevel-outset bg-surface-container flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">folder</span><span class="font-mono-code text-mono-code">C:\CANDIDATES</span></div></div></div><div class="flex items-center gap-space-xs"><div class="bevel-inset bg-surface-container-high px-space-md py-space-xs flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px]" title="Telegram Connected">send</span><span class="font-label-sm text-label-sm text-tertiary">ON</span></div><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px]" title="Audio 16-bit Sound Blaster">volume_up</span></div><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px]" title="Dial-up Active 28.8kbps">wifi</span></div><div class="h-4 w-[1px] bg-outline"></div><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[14px] text-on-surface">schedule</span><span class="font-mono-code text-mono-code font-bold text-on-surface">13:37</span></div></div></div></footer></body></html>

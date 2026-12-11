@@ -1,0 +1,105 @@
+{{template "base" .}}
+
+{{define "title"}}Справочник навыков — Админ-панель — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<div class="win95-outset" style="padding:3px;max-width:850px;margin:0 auto 16px auto;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">sell</span>
+      <span>DICTIONARY_SKILLS.EXE — Глобальный справочник профессиональных навыков</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn">_</button>
+      <button class="win95-title-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="font-weight:bold;color:#000080;">ДИРЕКТОРИЯ:</span>
+      <span>Справочники системы</span>
+    </div>
+    <div>
+      <a href="/admin/specialties" class="win95-btn" style="text-decoration:none;font-size:11px;">
+        Специализации →
+      </a>
+    </div>
+  </div>
+
+  <!-- Add skill group -->
+  <div style="padding:10px;">
+    <fieldset class="win95-group" style="margin-bottom:12px;">
+      <legend class="win95-group-title">
+        <span class="material-symbols-outlined" style="font-size:13px;vertical-align:middle;color:#000080;">add_box</span>
+        ДОБАВИТЬ НАВЫК В СПРАВОЧНИК
+      </legend>
+      <form method="POST" action="/admin/skills/create" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0;">
+        <div style="flex:2;min-width:200px;">
+          <input type="text" name="name" class="win95-field w-full" placeholder="Название навыка (например: Docker, Go, Kubernetes, Redis)" required>
+        </div>
+        <div style="flex:1;min-width:140px;">
+          <select name="category" class="win95-field w-full" required>
+            <option value="backend">backend</option>
+            <option value="frontend">frontend</option>
+            <option value="db">db (Базы данных)</option>
+            <option value="devops">devops</option>
+            <option value="other">other</option>
+          </select>
+        </div>
+        <button type="submit" class="win95-btn win95-btn-primary" style="height:26px;padding:0 14px;">
+          <span class="material-symbols-outlined" style="font-size:14px;">add</span>
+          <span>Добавить [Enter]</span>
+        </button>
+      </form>
+    </fieldset>
+
+    <!-- Table -->
+    <fieldset class="win95-group">
+      <legend class="win95-group-title">РЕЕСТР НАВЫКОВ (ВСЕГО: {{len .Skills}})</legend>
+      <div style="max-height:480px;overflow-y:auto;">
+        <table class="win95-table">
+          <thead>
+            <tr>
+              <th style="width:60px;">ID</th>
+              <th>Название навыка</th>
+              <th>Категория</th>
+              <th style="text-align:right;width:80px;">Удаление</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Skills}}
+            <tr>
+              <td style="font-family:'Courier Prime',monospace;color:#555;">#{{.ID}}</td>
+              <td style="font-weight:bold;color:#000080;">{{.Name}}</td>
+              <td>
+                <span class="win95-sunken-gray" style="padding:1px 6px;font-size:10px;font-family:'Courier Prime',monospace;">{{.Category}}</span>
+              </td>
+              <td style="text-align:right;">
+                <form method="POST" action="/admin/skills/{{.ID}}/delete" style="display:inline;margin:0;" onsubmit="return confirm('Удалить навык? Он также удалится у кандидатов и вакансий.');">
+                  <button type="submit" class="win95-btn win95-btn-danger" style="padding:0 6px;font-size:11px;" title="Удалить">
+                    ✕
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {{else}}
+            <tr>
+              <td colspan="4" style="text-align:center;padding:16px;color:#777;">В справочнике нет навыков</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </fieldset>
+  </div>
+
+  <!-- Status Bar -->
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>TABLE: SKILLS</span>
+    <span>STATUS: READY</span>
+  </div>
+</div>
+{{end}}

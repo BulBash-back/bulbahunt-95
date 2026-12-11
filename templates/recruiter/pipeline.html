@@ -1,0 +1,158 @@
+{{template "base" .}}
+
+{{define "title"}}Воронка: {{.Vacancy.Title}} — BulBaHunt 95{{end}}
+
+{{define "content"}}
+<!-- Главное окно Канбан-воронки -->
+<div class="win95-outset" style="padding:3px;margin-bottom:12px;">
+  <!-- Titlebar -->
+  <div class="win95-titlebar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">view_kanban</span>
+      <span>HIRING_FUNNEL_KANBAN.EXE — Воронка найма: {{.Vacancy.Title}}</span>
+    </div>
+    <div style="display:flex;gap:2px;">
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies'">_</button>
+      <button class="win95-title-btn" onclick="window.location.href='/recruiter/vacancies'">✕</button>
+    </div>
+  </div>
+
+  <!-- Ribbon тулбар -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:6px;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <a href="/recruiter/vacancies" class="win95-btn">← Все вакансии</a>
+      <div>
+        <b style="font-size:13px;color:#000080;">{{.Vacancy.Title}}</b>
+        <span style="color:#555;">[Компания: <b>{{.Vacancy.CompanyName}}</b> · Вилка: <span style="font-family:'Courier Prime',monospace;color:#006925;font-weight:bold;">{{salary .Vacancy.SalaryMin .Vacancy.SalaryMax}}</span>]</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:4px;">
+      <a href="/recruiter/vacancies/{{.Vacancy.ID}}" class="win95-btn">
+        <span class="material-symbols-outlined" style="font-size:14px;">description</span>
+        <span>Карточка</span>
+      </a>
+      <a href="/recruiter/resumes" class="win95-btn win95-btn-primary">
+        <span class="material-symbols-outlined" style="font-size:14px;">person_add</span>
+        <span>Подобрать резюме</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Канбан-доска со столбцами этапов воронки -->
+  <div class="kanban-board" style="padding:6px;overflow-x:auto;">
+    
+    <!-- 1. Новые -->
+    <div class="kanban-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#000080;color:#fff;padding:3px 6px;font-weight:bold;margin-bottom:6px;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span>01. НОВЫЕ</span>
+        <span class="win95-inset" style="padding:0 5px;font-size:10px;color:#000;">{{len (index .Pipeline "new")}}</span>
+      </div>
+      <div id="col-new">
+        {{range (index .Pipeline "new")}}
+          {{template "_kanban_card.html" .}}
+        {{else}}
+          <div style="text-align:center;padding:24px 8px;color:#666;font-size:11px;">Нет кандидатов</div>
+        {{end}}
+      </div>
+    </div>
+
+    <!-- 2. Скрининг -->
+    <div class="kanban-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#00629e;color:#fff;padding:3px 6px;font-weight:bold;margin-bottom:6px;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span>02. СКРИНИНГ</span>
+        <span class="win95-inset" style="padding:0 5px;font-size:10px;color:#000;">{{len (index .Pipeline "screening")}}</span>
+      </div>
+      <div id="col-screening">
+        {{range (index .Pipeline "screening")}}
+          {{template "_kanban_card.html" .}}
+        {{else}}
+          <div style="text-align:center;padding:24px 8px;color:#666;font-size:11px;">Нет кандидатов</div>
+        {{end}}
+      </div>
+    </div>
+
+    <!-- 3. Собеседование -->
+    <div class="kanban-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#4b53bc;color:#fff;padding:3px 6px;font-weight:bold;margin-bottom:6px;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span>03. ИНТЕРВЬЮ</span>
+        <span class="win95-inset" style="padding:0 5px;font-size:10px;color:#000;">{{len (index .Pipeline "interview")}}</span>
+      </div>
+      <div id="col-interview">
+        {{range (index .Pipeline "interview")}}
+          {{template "_kanban_card.html" .}}
+        {{else}}
+          <div style="text-align:center;padding:24px 8px;color:#666;font-size:11px;">Нет кандидатов</div>
+        {{end}}
+      </div>
+    </div>
+
+    <!-- 4. Тех. интервью -->
+    <div class="kanban-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#006925;color:#fff;padding:3px 6px;font-weight:bold;margin-bottom:6px;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span>04. ТЕХ. ЭТАП</span>
+        <span class="win95-inset" style="padding:0 5px;font-size:10px;color:#000;">{{len (index .Pipeline "tech_interview")}}</span>
+      </div>
+      <div id="col-tech_interview">
+        {{range (index .Pipeline "tech_interview")}}
+          {{template "_kanban_card.html" .}}
+        {{else}}
+          <div style="text-align:center;padding:24px 8px;color:#666;font-size:11px;">Нет кандидатов</div>
+        {{end}}
+      </div>
+    </div>
+
+    <!-- 5. Оффер -->
+    <div class="kanban-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#b45309;color:#fff;padding:3px 6px;font-weight:bold;margin-bottom:6px;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span>05. ОФФЕР</span>
+        <span class="win95-inset" style="padding:0 5px;font-size:10px;color:#000;">{{len (index .Pipeline "offer")}}</span>
+      </div>
+      <div id="col-offer">
+        {{range (index .Pipeline "offer")}}
+          {{template "_kanban_card.html" .}}
+        {{else}}
+          <div style="text-align:center;padding:24px 8px;color:#666;font-size:11px;">Нет кандидатов</div>
+        {{end}}
+      </div>
+    </div>
+
+    <!-- 6. Нанят -->
+    <div class="kanban-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#008000;color:#fff;padding:3px 6px;font-weight:bold;margin-bottom:6px;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span>06. НАНЯТ 🎉</span>
+        <span class="win95-inset" style="padding:0 5px;font-size:10px;color:#000;">{{len (index .Pipeline "hired")}}</span>
+      </div>
+      <div id="col-hired">
+        {{range (index .Pipeline "hired")}}
+          {{template "_kanban_card.html" .}}
+        {{else}}
+          <div style="text-align:center;padding:24px 8px;color:#666;font-size:11px;">Нет кандидатов</div>
+        {{end}}
+      </div>
+    </div>
+
+    <!-- 7. Отказ -->
+    <div class="kanban-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#ba1a1a;color:#fff;padding:3px 6px;font-weight:bold;margin-bottom:6px;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000;">
+        <span>07. ОТКАЗ ✕</span>
+        <span class="win95-inset" style="padding:0 5px;font-size:10px;color:#000;">{{len (index .Pipeline "rejected")}}</span>
+      </div>
+      <div id="col-rejected">
+        {{range (index .Pipeline "rejected")}}
+          {{template "_kanban_card.html" .}}
+        {{else}}
+          <div style="text-align:center;padding:24px 8px;color:#666;font-size:11px;">Нет кандидатов</div>
+        {{end}}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Статусбар -->
+  <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
+    <span>VACANCY_ID: #{{.Vacancy.ID}}</span>
+    <span>STATUS: {{.Vacancy.Status}}</span>
+  </div>
+</div>
+{{end}}
