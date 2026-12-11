@@ -1,7 +1,7 @@
 .env
 .cache/
-app.exe
-server
+*.exe
+/server
 uploads/resumes/*
 !uploads/resumes/.gitkeep
 *.log
