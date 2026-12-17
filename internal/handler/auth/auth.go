@@ -33,7 +33,7 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	http.ServeFile(w, r, "templates/landing.html")
+	http.Redirect(w, r, "/login", http.StatusSeeOther)
 }
 
 func (h *Handler) LoginPage(w http.ResponseWriter, r *http.Request) {
@@ -311,7 +311,7 @@ const loginTmpl = `<!DOCTYPE html>
         <div class="flex items-center space-x-1 shrink-0 ml-2">
           <button type="button" aria-label="Minimize" class="win-btn w-4 h-4 text-[10px] leading-none flex items-center justify-center font-bold">_</button>
           <button type="button" aria-label="Maximize" class="win-btn w-4 h-4 text-[10px] leading-none flex items-center justify-center font-bold">□</button>
-          <button type="button" aria-label="Close" class="win-btn w-4 h-4 text-[10px] leading-none flex items-center justify-center font-bold hover:bg-red-600 hover:text-white" onclick="window.location.href='/'">✕</button>
+          <button type="button" aria-label="Close" class="win-btn w-4 h-4 text-[10px] leading-none flex items-center justify-center font-bold hover:bg-red-600 hover:text-white" onclick="document.getElementById('auth-form').reset()">✕</button>
         </div>
       </header>
 
@@ -417,8 +417,8 @@ const loginTmpl = `<!DOCTYPE html>
               STATUS: AWAITING_INPUT
             </span>
           </div>
-          <a class="hover:underline font-bold whitespace-nowrap pl-2" style="color: var(--win-accent-color, #000080);" href="/">
-            [ ← На главную ]
+          <a class="hover:underline font-bold whitespace-nowrap pl-2" style="color: var(--win-accent-color, #000080);" href="/register">
+            [ Регистрация → ]
           </a>
         </footer>
 
@@ -471,9 +471,9 @@ const loginTmpl = `<!DOCTYPE html>
         </span>
       </div>
       <div class="flex-1 py-1 text-xs" style="background-color: var(--win-chassis-bg, #c0c0c0);">
-        <a class="flex items-center px-3 py-1.5 hover:bg-blue-800 hover:text-white space-x-2 no-underline text-inherit" href="/" onclick="toggleStartMenu();">
-          <span>🏠</span>
-          <span>Главная витрина</span>
+        <a class="flex items-center px-3 py-1.5 hover:bg-blue-800 hover:text-white space-x-2 no-underline text-inherit" href="/login" onclick="toggleStartMenu();">
+          <span>🔑</span>
+          <span>Вход в систему</span>
         </a>
         <a class="flex items-center px-3 py-1.5 hover:bg-blue-800 hover:text-white space-x-2 no-underline text-inherit" href="/register" onclick="toggleStartMenu();">
           <span>📝</span>
@@ -1175,9 +1175,9 @@ const registerTmpl = `<!DOCTYPE html>
 
   <footer class="win-taskbar">
     <div style="display:flex;align-items:center;gap:4px;">
-      <a href="/" class="win-btn" style="height:28px;padding:2px 8px;font-weight:bold;text-decoration:none;">
+      <a href="/login" class="win-btn" style="height:28px;padding:2px 8px;font-weight:bold;text-decoration:none;">
         <span style="display:inline-block;width:14px;height:14px;background:#000080;color:#fff;text-align:center;line-height:14px;font-size:10px;margin-right:4px;">❖</span>
-        <span>Пуск</span>
+        <span>Вход</span>
       </a>
       <div style="height:24px;width:2px;border-left:1px solid #808080;border-right:1px solid #ffffff;margin:0 4px;"></div>
       <div style="box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #fff;background:#dfdfdf;padding:4px 8px;font-weight:bold;font-size:11px;display:flex;align-items:center;gap:4px;">

@@ -91,6 +91,7 @@ func main() {
 
 	// Публичные маршруты
 	r.Get("/",          authHandler.Home)
+	r.Head("/",         authHandler.Home)
 	r.Get("/login",     authHandler.LoginPage)
 	r.Post("/login",    authHandler.Login)
 	r.Get("/register",  authHandler.RegisterPage)
