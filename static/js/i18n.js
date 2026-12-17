@@ -762,7 +762,7 @@
     if (!node || !node.parentElement) return;
     var tag = node.parentElement.tagName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return;
-    if (node.parentElement.closest && node.parentElement.closest('[data-i18n], #bulba-speech-text')) return;
+    if (node.parentElement.closest && node.parentElement.closest('[data-i18n], .win95-lang-toggle, .win95-lang-menu-label, #bulba-speech-text')) return;
 
     if (!origTextMap.has(node)) {
       origTextMap.set(node, node.nodeValue);
@@ -816,10 +816,21 @@
   }
 
   var isApplying = false;
+  var obs = null;
+  var obsTimer = null;
+
+  function startObserving() {
+    if (obs && document.body) {
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  }
 
   function applySubtree(root) {
     if (!root || isApplying) return;
     isApplying = true;
+    if (obs) {
+      obs.disconnect();
+    }
     try {
       document.documentElement.lang = currentLang;
 
@@ -847,18 +858,28 @@
 
       updateToggleButtons();
     } finally {
+      if (obs) {
+        obs.takeRecords();
+        startObserving();
+      }
       isApplying = false;
     }
   }
 
   function updateToggleButtons() {
+    var nextBtn = currentLang === 'en' ? '🌐 EN' : '🌐 RU';
     var btns = document.querySelectorAll('.win95-lang-toggle');
     for (var i = 0; i < btns.length; i++) {
-      btns[i].textContent = currentLang === 'en' ? '🌐 EN' : '🌐 RU';
+      if (btns[i].textContent.trim() !== nextBtn) {
+        btns[i].textContent = nextBtn;
+      }
     }
+    var nextLbl = currentLang === 'en' ? 'Language: English (EN)' : 'Язык: Русский (RU)';
     var menuLbls = document.querySelectorAll('.win95-lang-menu-label');
     for (var j = 0; j < menuLbls.length; j++) {
-      menuLbls[j].textContent = currentLang === 'en' ? 'Language: English (EN)' : 'Язык: Русский (RU)';
+      if (menuLbls[j].textContent.trim() !== nextLbl) {
+        menuLbls[j].textContent = nextLbl;
+      }
     }
   }
 
@@ -898,23 +919,33 @@
 
   function initObserver() {
     if (!document.body || typeof MutationObserver === 'undefined') return;
-    var pending = false;
-    var obs = new MutationObserver(function (mutations) {
+    obs = new MutationObserver(function (mutations) {
       if (isApplying || currentLang !== 'en') return;
+      var hasNewElements = false;
       for (var i = 0; i < mutations.length; i++) {
         var m = mutations[i];
-        if (m.target && m.target.closest && m.target.closest('#bulba-speech-text')) continue;
+        if (m.target && m.target.closest && m.target.closest('#bulba-speech-text, .win95-lang-toggle, .win95-lang-menu-label')) continue;
         if (m.addedNodes && m.addedNodes.length > 0) {
-          pending = true;
-          break;
+          for (var k = 0; k < m.addedNodes.length; k++) {
+            if (m.addedNodes[k].nodeType === 1) {
+              hasNewElements = true;
+              break;
+            }
+          }
         }
+        if (hasNewElements) break;
       }
-      if (pending) {
-        pending = false;
-        applySubtree(document.body);
+      if (hasNewElements) {
+        if (obsTimer) clearTimeout(obsTimer);
+        obsTimer = setTimeout(function () {
+          obsTimer = null;
+          if (!isApplying && currentLang === 'en' && document.body) {
+            applySubtree(document.body);
+          }
+        }, 60);
       }
     });
-    obs.observe(document.body, { childList: true, subtree: true });
+    startObserving();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
