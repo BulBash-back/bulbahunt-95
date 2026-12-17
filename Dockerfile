@@ -13,6 +13,7 @@ COPY --from=builder /app/server .
 COPY --from=builder /app/templates ./templates
 COPY --from=builder /app/static ./static
 COPY --from=builder /app/migrations ./migrations
+COPY --from=builder /app/uploads ./uploads
 RUN mkdir -p /app/uploads/resumes
 EXPOSE 8080
 CMD ["./server"]

@@ -5,6 +5,7 @@ import (
 	"html/template"
 	"io"
 	"log"
+	"mime"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -302,8 +303,22 @@ func (h *Handler) DownloadResume(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="%s"`, res.FileName))
-	http.ServeFile(w, r, res.FilePath)
+	data, contentType, fileName, err := h.resumes.ReadDownloadFile(r.Context(), res)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusNotFound)
+		return
+	}
+
+	disp := mime.FormatMediaType("attachment", map[string]string{"filename": fileName})
+	if disp == "" {
+		disp = `attachment; filename="resume.pdf"`
+	}
+
+	w.Header().Set("Content-Type", contentType)
+	w.Header().Set("Content-Disposition", disp)
+	w.Header().Set("Content-Length", strconv.Itoa(len(data)))
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(data)
 }
 
 // ─── Вакансии ─────────────────────────────────────────────

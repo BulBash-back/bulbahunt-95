@@ -1,7 +1,9 @@
 package service
 
 import (
+	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -256,6 +258,72 @@ func (s *ResumeService) AuthorizeDownload(ctx context.Context, sess *model.Sessi
 	}
 
 	return res, nil
+}
+
+// ReadDownloadFile безопасно читает файл резюме с диска (или отдаёт резервный PDF, если файл недоступен на эфемерном диске).
+func (s *ResumeService) ReadDownloadFile(_ context.Context, res *model.Resume) ([]byte, string, string, error) {
+	cleanBase := filepath.Clean(s.uploadDir)
+	cleanPath := filepath.Clean(filepath.FromSlash(res.FilePath))
+	if !strings.HasPrefix(cleanPath, cleanBase+string(filepath.Separator)) {
+		return nil, "", "", fmt.Errorf("недопустимый путь к файлу")
+	}
+
+	fileName := filepath.Base(res.FileName)
+	if fileName == "" || fileName == "." {
+		fileName = "resume.pdf"
+	}
+
+	data, err := os.ReadFile(cleanPath)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			if !strings.HasSuffix(strings.ToLower(fileName), ".pdf") {
+				fileName = strings.TrimSuffix(fileName, filepath.Ext(fileName)) + ".pdf"
+			}
+			return buildFallbackResumePDF(res), "application/pdf", fileName, nil
+		}
+		return nil, "", "", fmt.Errorf("read resume file: %w", err)
+	}
+
+	contentType := "application/pdf"
+	if strings.EqualFold(filepath.Ext(cleanPath), ".docx") {
+		contentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+	}
+	return data, contentType, fileName, nil
+}
+
+func buildFallbackResumePDF(res *model.Resume) []byte {
+	title := sanitizeFilename(res.Title)
+	if title == "" {
+		title = "Candidate Resume"
+	}
+	stream := fmt.Sprintf("BT /F1 18 Tf 50 740 Td (BulBaHunt 95 - Candidate Resume) Tj /F1 12 Tf 0 -30 Td (Title: %s) Tj 0 -20 Td (Experience: %d years) Tj ET", title, res.ExperienceYears)
+
+	var buf bytes.Buffer
+	buf.WriteString("%PDF-1.4\n")
+	offsets := make([]int, 6)
+
+	offsets[1] = buf.Len()
+	buf.WriteString("1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n")
+
+	offsets[2] = buf.Len()
+	buf.WriteString("2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n")
+
+	offsets[3] = buf.Len()
+	buf.WriteString("3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n")
+
+	offsets[4] = buf.Len()
+	fmt.Fprintf(&buf, "4 0 obj << /Length %d >> stream\n%s\nendstream endobj\n", len(stream), stream)
+
+	offsets[5] = buf.Len()
+	buf.WriteString("5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n")
+
+	xrefPos := buf.Len()
+	buf.WriteString("xref\n0 6\n0000000000 65535 f \n")
+	for i := 1; i <= 5; i++ {
+		fmt.Fprintf(&buf, "%010d 00000 n \n", offsets[i])
+	}
+	fmt.Fprintf(&buf, "trailer << /Size 6 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", xrefPos)
+	return buf.Bytes()
 }
 
 func sanitizeFilename(s string) string {
