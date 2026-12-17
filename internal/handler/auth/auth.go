@@ -160,6 +160,7 @@ const loginTmpl = `<!DOCTYPE html>
   <title>LOGIN.EXE — Авторизация пользователя [BulBaHunt 95]</title>
   <!-- Tailwind CSS v3 -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/static/js/i18n.js"></script>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
@@ -450,8 +451,11 @@ const loginTmpl = `<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Tray: Theme Switcher, Audio, Clock -->
+    <!-- Tray: Lang, Theme Switcher, Audio, Clock -->
     <div class="win-status-sunken h-full py-0.5 px-2 flex items-center space-x-2 text-xs font-mono">
+      <button class="win-btn win95-lang-toggle px-1.5 py-0.5 text-[11px] font-bold" onclick="Win95I18n.toggle()" title="Сменить язык (RU / EN)" type="button">
+        🌐 RU
+      </button>
       <button class="win-btn px-1.5 py-0.5 text-[11px] font-bold" onclick="openThemeModal()" title="Выбор цветовой темы рабочего стола" type="button">
         🎨 Темы
       </button>
@@ -483,6 +487,10 @@ const loginTmpl = `<!DOCTYPE html>
           <span>🎨</span>
           <span>Сменить тему...</span>
         </a>
+        <button class="w-full flex items-center px-3 py-1.5 hover:bg-blue-800 hover:text-white space-x-2 text-left" onclick="Win95I18n.toggle(); toggleStartMenu();" type="button">
+          <span>🌐</span>
+          <span class="win95-lang-menu-label">Язык: Русский (RU)</span>
+        </button>
         <div class="border-t border-gray-500 border-b border-white my-1"></div>
         <a class="flex items-center px-3 py-1.5 hover:bg-blue-800 hover:text-white space-x-2 font-bold no-underline text-inherit" href="#" onclick="window.location.reload();">
           <span>🔌</span>
@@ -895,7 +903,8 @@ const loginTmpl = `<!DOCTYPE html>
         passInput.value = password;
 
         if (statusText) {
-          statusText.textContent = 'STATUS: LOADED_' + roleName;
+          var rawStatus = 'STATUS: LOADED_' + roleName;
+          statusText.textContent = (window.Win95I18n && Win95I18n.getLang() === 'en') ? Win95I18n.t(rawStatus) : rawStatus;
           statusText.style.color = 'var(--win-accent-color, #000080)';
         }
         if (statusIndicator) {
@@ -952,6 +961,7 @@ const registerTmpl = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SETUP.EXE — Мастер регистрации BulBaHunt 95</title>
+  <script src="/static/js/i18n.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Courier+Prime:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
@@ -1186,6 +1196,7 @@ const registerTmpl = `<!DOCTYPE html>
       </div>
     </div>
     <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #ffffff;background:#c0c0c0;padding:3px 10px;font-family:'Courier Prime',monospace;font-size:11px;display:flex;align-items:center;gap:6px;">
+      <button type="button" class="win-btn win95-lang-toggle" onclick="Win95I18n.toggle()" style="padding:1px 6px;font-size:10px;font-weight:bold;" title="Сменить язык (RU / EN)">🌐 RU</button>
       <span class="material-symbols-outlined" style="font-size:14px;">volume_up</span>
       <span id="win-clock">12:00</span>
     </div>
@@ -1229,15 +1240,20 @@ const registerTmpl = `<!DOCTYPE html>
         document.getElementById('inpFirstName').removeAttribute('required');
         document.getElementById('inpLastName').removeAttribute('required');
         document.getElementById('inpCompanyName').setAttribute('required', 'required');
-        document.getElementById('submitBtn').innerHTML = '[ Далее &gt; ] Зарегистрировать компанию';
+        const txt = '[ Далее > ] Зарегистрировать компанию';
+        document.getElementById('submitBtn').textContent = (window.Win95I18n && Win95I18n.getLang() === 'en') ? Win95I18n.t(txt) : txt;
       } else {
         document.getElementById('inpCompanyName').removeAttribute('required');
         document.getElementById('inpFirstName').setAttribute('required', 'required');
         document.getElementById('inpLastName').setAttribute('required', 'required');
-        document.getElementById('submitBtn').innerHTML = '[ Далее &gt; ] Зарегистрироваться как соискатель';
+        const txt = '[ Далее > ] Зарегистрироваться как соискатель';
+        document.getElementById('submitBtn').textContent = (window.Win95I18n && Win95I18n.getLang() === 'en') ? Win95I18n.t(txt) : txt;
       }
     }
     window.addEventListener('DOMContentLoaded', () => {
+      setRole(document.getElementById('accountTypeInput').value);
+    });
+    window.addEventListener('win95:langchange', () => {
       setRole(document.getElementById('accountTypeInput').value);
     });
     function updateClock() {

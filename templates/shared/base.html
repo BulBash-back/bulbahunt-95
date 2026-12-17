@@ -11,8 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
   
-  <!-- HTMX -->
+  <!-- HTMX & i18n -->
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <script src="/static/js/i18n.js"></script>
 
   <style>
     * { box-sizing: border-box; }
@@ -337,25 +338,25 @@
     <div style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 6px;border-top:1px solid #808080;border-bottom:1px solid #ffffff;">
       <!-- Текстовое меню -->
       <nav style="display:flex;align-items:center;gap:8px;font-size:12px;">
-        <a href="/" style="color:#000;text-decoration:none;padding:2px 6px;"><u>Ф</u>айл</a>
-        <a href="#" style="color:#000;text-decoration:none;padding:2px 6px;"><u>П</u>равка</a>
-        <a href="#" style="color:#000;text-decoration:none;padding:2px 6px;"><u>В</u>ид</a>
+        <a href="/" data-i18n="Файл" style="color:#000;text-decoration:none;padding:2px 6px;"><u>Ф</u>айл</a>
+        <a href="#" data-i18n="Правка" style="color:#000;text-decoration:none;padding:2px 6px;"><u>П</u>равка</a>
+        <a href="#" data-i18n="Вид" style="color:#000;text-decoration:none;padding:2px 6px;"><u>В</u>ид</a>
         {{if .Session}}
           {{if eq .Session.Role "candidate"}}
-            <a href="/candidate/vacancies" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>В</u>акансии</a>
-            <a href="/candidate/resumes" style="color:#000;text-decoration:none;padding:2px 6px;"><u>Р</u>езюме</a>
-            <a href="/candidate/applications" style="color:#000;text-decoration:none;padding:2px 6px;"><u>О</u>клики</a>
+            <a href="/candidate/vacancies" data-i18n="Вакансии" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>В</u>акансии</a>
+            <a href="/candidate/resumes" data-i18n="Резюме" style="color:#000;text-decoration:none;padding:2px 6px;"><u>Р</u>езюме</a>
+            <a href="/candidate/applications" data-i18n="Отклики" style="color:#000;text-decoration:none;padding:2px 6px;"><u>О</u>тклики</a>
           {{else if eq .Session.Role "recruiter"}}
-            <a href="/recruiter/vacancies" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>В</u>оронка</a>
-            <a href="/recruiter/resumes" style="color:#000;text-decoration:none;padding:2px 6px;"><u>Р</u>езюме</a>
-            <a href="/recruiter/interviews" style="color:#000;text-decoration:none;padding:2px 6px;"><u>И</u>нтервью</a>
+            <a href="/recruiter/vacancies" data-i18n="Воронка" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>В</u>оронка</a>
+            <a href="/recruiter/resumes" data-i18n="Резюме" style="color:#000;text-decoration:none;padding:2px 6px;"><u>Р</u>езюме</a>
+            <a href="/recruiter/interviews" data-i18n="Интервью" style="color:#000;text-decoration:none;padding:2px 6px;"><u>И</u>нтервью</a>
           {{else if eq .Session.Role "employer"}}
-            <a href="/employer/vacancies" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>В</u>акансии</a>
-            <a href="/employer/vacancies/create" style="color:#000;text-decoration:none;padding:2px 6px;"><u>З</u>аявка</a>
+            <a href="/employer/vacancies" data-i18n="Вакансии" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>В</u>акансии</a>
+            <a href="/employer/vacancies/create" data-i18n="Заявка" style="color:#000;text-decoration:none;padding:2px 6px;"><u>З</u>аявка</a>
           {{else if eq .Session.Role "admin"}}
-            <a href="/admin/users" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>П</u>ользователи</a>
-            <a href="/admin/vacancies" style="color:#000;text-decoration:none;padding:2px 6px;"><u>В</u>акансии</a>
-            <a href="/admin/audit-log" style="color:#000;text-decoration:none;padding:2px 6px;"><u>А</u>удит</a>
+            <a href="/admin/users" data-i18n="Пользователи" style="color:#000;text-decoration:none;padding:2px 6px;font-weight:bold;"><u>П</u>ользователи</a>
+            <a href="/admin/vacancies" data-i18n="Вакансии" style="color:#000;text-decoration:none;padding:2px 6px;"><u>В</u>акансии</a>
+            <a href="/admin/audit-log" data-i18n="Аудит" style="color:#000;text-decoration:none;padding:2px 6px;"><u>А</u>удит</a>
           {{end}}
         {{end}}
       </nav>
@@ -657,6 +658,10 @@
           <span style="font-size:14px;line-height:1;">🥔</span>
           <span>Бульба-Советник (Alt+C)</span>
         </button>
+        <button type="button" class="win95-btn" onclick="Win95I18n.toggle(); toggleStartMenu(false);" style="justify-content:flex-start;width:100%;padding:5px 8px;font-size:11px;">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#000080;">translate</span>
+          <span class="win95-lang-menu-label">Язык: Русский (RU)</span>
+        </button>
         <div style="height:1px;background:var(--win-bevel-shadow, #808080);margin:3px 0;"></div>
         <a href="/login" class="win95-btn" style="justify-content:flex-start;width:100%;padding:5px 8px;font-size:11px;text-decoration:none;">
           <span class="material-symbols-outlined" style="font-size:16px;color:#000080;">key</span>
@@ -690,8 +695,11 @@
       </div>
     </div>
 
-    <!-- Трей с часами, темами и звуком -->
+    <!-- Трей с часами, темами, языком и звуком -->
     <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:11px;display:flex;align-items:center;gap:6px;">
+      <button type="button" class="win95-title-btn win95-lang-toggle" onclick="Win95I18n.toggle()" style="width:auto;padding:0 5px;height:20px;font-size:10px;gap:2px;" title="Сменить язык интерфейса (RU / EN)">
+        🌐 RU
+      </button>
       <button type="button" class="win95-title-btn" id="btn-bulba-tray" onclick="summonClippy()" style="width:22px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px;padding:0;" title="Бульба-Советник системы [Alt+C]">
         🥔
       </button>
@@ -833,7 +841,10 @@
         trayIcon.style.color = isEn ? '#000080' : '#ba1a1a';
       }
       if (chk) chk.checked = isEn;
-      if (startLbl) startLbl.innerText = isEn ? 'Звук: ВКЛ' : 'Звук: ВЫКЛ';
+      if (startLbl) {
+        const lblText = isEn ? 'Звук: ВКЛ' : 'Звук: ВЫКЛ';
+        startLbl.innerText = (typeof Win95I18n !== 'undefined') ? Win95I18n.t(lblText) : lblText;
+      }
       if (startIcon) {
         startIcon.innerText = isEn ? 'volume_up' : 'volume_off';
         startIcon.style.color = isEn ? '#000080' : '#ba1a1a';
@@ -1575,14 +1586,57 @@
         ]
       };
 
+      var TIPS_EN = {
+        recruiter: [
+          'Tip: Use the Kanban pipeline [F2] to manage candidates!',
+          'Remember to schedule an interview before sending an offer!',
+          'Press [F4] to check your upcoming interview schedule.',
+          'Filter candidates by skills — it saves tons of time!'
+        ],
+        candidate: [
+          'Upload your resume in PDF format for best results!',
+          'Press [F2] to browse matching open vacancies!',
+          'Track your application stages in section [F4]!',
+          'Complete your profile to boost recruiter visibility!'
+        ],
+        employer: [
+          'Create a vacancy via [F3] — Submit Request!',
+          'Review matched candidates inside Vacancy Details!',
+          'Tag required skills for accurate candidate matching.',
+          'The engine automatically computes Match Score!'
+        ],
+        admin: [
+          'Audit Log [F8] records every database & funnel action!',
+          'Use KPI Reports [F7] to inspect agency performance!',
+          'Trigger after_candidate_hired closes vacancies automatically.',
+          'Keep an eye on PostgreSQL 17 connection pool health!'
+        ],
+        fallback: [
+          'Welcome to BulBaHunt 95!',
+          'Click Start to switch themes or toggle RU/EN language!',
+          'Powered by Go + PostgreSQL 17!',
+          'Tip: Press Alt+C to summon me anytime!'
+        ]
+      };
+
       function getTipSet() {
+        var lang = (typeof Win95I18n !== 'undefined' && Win95I18n.getLang() === 'en') ? TIPS_EN : TIPS;
         var p = window.location.pathname;
-        if (p.indexOf('/recruiter') === 0) return TIPS.recruiter;
-        if (p.indexOf('/candidate') === 0) return TIPS.candidate;
-        if (p.indexOf('/employer')  === 0) return TIPS.employer;
-        if (p.indexOf('/admin')     === 0) return TIPS.admin;
-        return TIPS.fallback;
+        if (p.indexOf('/recruiter') === 0) return lang.recruiter;
+        if (p.indexOf('/candidate') === 0) return lang.candidate;
+        if (p.indexOf('/employer')  === 0) return lang.employer;
+        if (p.indexOf('/admin')     === 0) return lang.admin;
+        return lang.fallback;
       }
+
+      window.addEventListener('win95:langchange', function () {
+        if (typeof updateSoundUI === 'function') updateSoundUI();
+        if (speechOpen) {
+          var tips = getTipSet();
+          showTip(tips, tipIndex);
+          startCycle(tips);
+        }
+      });
 
       // ── State ───────────────────────────────────────────────────────
       var tipIndex   = 0;

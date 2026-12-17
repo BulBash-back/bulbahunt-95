@@ -45,6 +45,7 @@ const bsodTmpl = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BulBaHunt 95 - {{.Message}}</title>
+<script src="/static/js/i18n.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {

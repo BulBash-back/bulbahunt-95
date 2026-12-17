@@ -385,10 +385,16 @@
   /* ── 5. Рендер месячного календаря ────────────────────────────────── */
   var RU_MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь',
                    'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  var EN_MONTHS = ['January','February','March','April','May','June',
+                   'July','August','September','October','November','December'];
+
+  function getMonths() {
+    return (typeof Win95I18n !== 'undefined' && Win95I18n.getLang() === 'en') ? EN_MONTHS : RU_MONTHS;
+  }
 
   function renderCalendar(year, month) {
     document.getElementById('cal-month-label').textContent =
-      RU_MONTHS[month] + ' ' + year;
+      getMonths()[month] + ' ' + year;
 
     /* Строим карту: "YYYY-MM-DD" → [interview, …] */
     var byDay = {};
@@ -491,8 +497,9 @@
     });
 
     var label = document.getElementById('day-strip-label');
-    var ruDate = today.getDate() + ' ' + RU_MONTHS[today.getMonth()] + ' ' + today.getFullYear();
-    label.textContent = 'График на сегодня — ' + ruDate;
+    var isEn = (typeof Win95I18n !== 'undefined' && Win95I18n.getLang() === 'en');
+    var fmtDate = today.getDate() + ' ' + getMonths()[today.getMonth()] + ' ' + today.getFullYear();
+    label.textContent = (isEn ? "Today's Schedule — " : 'График на сегодня — ') + fmtDate;
 
     strip.innerHTML = '';
 
@@ -532,7 +539,8 @@
     if (todayIvs.length === 0) {
       var empty = document.createElement('div');
       empty.style.cssText = 'flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--win-text-muted);font-family:\'Courier Prime\',monospace;';
-      empty.textContent = '— Собеседований на сегодня не запланировано —';
+      var isEnEmpty = (typeof Win95I18n !== 'undefined' && Win95I18n.getLang() === 'en');
+      empty.textContent = isEnEmpty ? '— No interviews scheduled for today —' : '— Собеседований на сегодня не запланировано —';
       strip.appendChild(empty);
     }
   }
@@ -547,8 +555,9 @@
     banner.style.display = 'block';
     bannerDate.textContent = display;
 
+    var isEnFilter = (typeof Win95I18n !== 'undefined' && Win95I18n.getLang() === 'en');
     document.getElementById('cal-active-filter-status').textContent =
-      'ФИЛЬТР: ' + display;
+      (isEnFilter ? 'FILTER: ' : 'ФИЛЬТР: ') + display;
 
     document.querySelectorAll('.interview-card').forEach(function(card) {
       var scheduled = card.dataset.scheduled || '';
@@ -588,6 +597,17 @@
     renderCalendar(calYear, calMonth);
     renderDayStrip();
     switchView('calendar'); // начинаем с календаря
+  });
+
+  window.addEventListener('win95:langchange', function() {
+    renderCalendar(calYear, calMonth);
+    renderDayStrip();
+    if (selectedDay) {
+      var parts = selectedDay.split('-');
+      var display = parts[2] + '.' + parts[1] + '.' + parts[0];
+      var isEnF = (typeof Win95I18n !== 'undefined' && Win95I18n.getLang() === 'en');
+      document.getElementById('cal-active-filter-status').textContent = (isEnF ? 'FILTER: ' : 'ФИЛЬТР: ') + display;
+    }
   });
 
 })();
