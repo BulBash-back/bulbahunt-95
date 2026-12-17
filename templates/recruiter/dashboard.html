@@ -112,6 +112,16 @@
   </div>
 
   <!-- Рабочая область: Воронка вакансий слева + Ближайшие собеседования справа -->
+  {{if .PendingRequests}}
+  <div class="win95-sunken-gray" style="margin:4px 4px 0 4px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border:1px solid #808080;">
+    <div style="font-size:11px;font-weight:bold;color:#000080;">
+      📥 Входящие заявки от компаний в общем пуле: <b>{{len .PendingRequests}}</b>
+    </div>
+    <a href="/recruiter/vacancies?status=draft" class="win95-btn win95-btn-primary" style="padding:2px 10px;">
+      Открыть общие заявки →
+    </a>
+  </div>
+  {{end}}
   <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;padding:4px;">
     
     <!-- Вакансии и Канбан -->

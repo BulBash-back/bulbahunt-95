@@ -37,6 +37,11 @@
         <div style="font-size:16px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">
           {{salary .Vacancy.SalaryMin .Vacancy.SalaryMax}}
         </div>
+        <div style="margin-top:4px;">
+          <span class="win-badge {{if eq .Vacancy.Status "open"}}badge-stage-hired{{else if eq .Vacancy.Status "closed"}}badge-stage-rejected{{else}}badge-stage-screening{{end}}">
+            {{if eq .Vacancy.Status "draft"}}На модерации (Заявка){{else if eq .Vacancy.Status "open"}}Опубликована{{else if eq .Vacancy.Status "in_progress"}}В работе{{else}}Закрыта{{end}}
+          </span>
+        </div>
       </div>
     </div>
 

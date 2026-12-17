@@ -94,7 +94,7 @@
         <div class="win95-inset" style="max-height:160px;overflow-y:auto;padding:6px;display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:4px;">
           {{range .Skills}}
             <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;background:#dfdfdf;padding:2px 4px;border:1px solid #c0c0c0;">
-              <input type="checkbox" name="skill_ids" value="{{.ID}}" id="sk_{{.ID}}">
+              <input type="checkbox" name="skill_ids" value="{{.ID}}" id="sk_{{.ID}}" {{if and $.SelectedSkills (index $.SelectedSkills .ID)}}checked{{end}}>
               <span><b>{{.Name}}</b> <small style="color:#555;">({{.Category}})</small></span>
             </label>
           {{end}}

@@ -71,16 +71,18 @@ func (h *Handler) Dashboard(w http.ResponseWriter, r *http.Request) {
 	}
 
 	vacancies, _ := h.vacancies.List(r.Context(), repository.VacancyFilter{RecruiterID: rec.ID, Status: "open"})
+	pendingRequests, _ := h.vacancies.List(r.Context(), repository.VacancyFilter{RecruiterID: rec.ID, Status: "draft", IncludeUnassigned: true})
 	stats, _ := h.admin.GetDashboardStats(r.Context())
 	interviews, _ := h.getUpcomingInterviews(r, rec.ID)
 
 	h.render(w, "dashboard.html", map[string]any{
-		"Session":     sess,
-		"Recruiter":   rec,
-		"Vacancies":   vacancies,
-		"Stats":       stats,
-		"Interviews":  interviews,
-		"StageLabels": model.StageLabels,
+		"Session":         sess,
+		"Recruiter":       rec,
+		"Vacancies":       vacancies,
+		"PendingRequests": pendingRequests,
+		"Stats":           stats,
+		"Interviews":      interviews,
+		"StageLabels":     model.StageLabels,
 	})
 }
 
@@ -95,10 +97,16 @@ func (h *Handler) VacanciesPage(w http.ResponseWriter, r *http.Request) {
 		Status:            status,
 		IncludeUnassigned: true,
 	})
+	drafts, _ := h.vacancies.List(r.Context(), repository.VacancyFilter{
+		RecruiterID:       rec.ID,
+		Status:            "draft",
+		IncludeUnassigned: true,
+	})
 	h.render(w, "vacancies.html", map[string]any{
-		"Session":   sess,
-		"Vacancies": vacancies,
-		"Filter":    status,
+		"Session":    sess,
+		"Vacancies":  vacancies,
+		"Filter":     status,
+		"DraftCount": len(drafts),
 	})
 }
 
@@ -161,23 +169,65 @@ func (h *Handler) EditVacancyPage(w http.ResponseWriter, r *http.Request) {
 	skills, _ := h.admin.ListSkills(r.Context())
 	employers := h.getEmployers(r)
 
+	selectedSkills := map[int]bool{}
+	if v != nil {
+		for _, sk := range v.Skills {
+			selectedSkills[sk.ID] = true
+		}
+	}
+
 	h.render(w, "vacancy_form.html", map[string]any{
-		"Session":     sess,
-		"Vacancy":     v,
-		"Specialties": specs,
-		"Skills":      skills,
-		"Employers":   employers,
-		"IsNew":       false,
+		"Session":        sess,
+		"Vacancy":        v,
+		"Specialties":    specs,
+		"Skills":         skills,
+		"SelectedSkills": selectedSkills,
+		"Employers":      employers,
+		"IsNew":          false,
 	})
 }
 
 func (h *Handler) EditVacancy(w http.ResponseWriter, r *http.Request) {
+	sess := middleware.GetSession(r)
+	rec := h.getRecruiter(r, sess)
 	vacID, _ := strconv.Atoi(r.PathValue("id"))
+	existing, _ := h.vacancies.GetByID(r.Context(), vacID)
+
 	v, skillIDs, reqMap := h.parseVacancyForm(r)
 	v.ID = vacID
 	v.Status = r.FormValue("status")
+	if existing != nil {
+		if existing.RecruiterID != nil {
+			v.RecruiterID = existing.RecruiterID
+		} else if rec != nil {
+			v.RecruiterID = &rec.ID
+		}
+		if v.Status == "" {
+			v.Status = existing.Status
+		}
+	}
 
 	_ = h.vacancies.Update(r.Context(), v, skillIDs, reqMap)
+	http.Redirect(w, r, fmt.Sprintf("/recruiter/vacancies/%d", vacID), http.StatusSeeOther)
+}
+
+func (h *Handler) ClaimVacancy(w http.ResponseWriter, r *http.Request) {
+	sess := middleware.GetSession(r)
+	rec := h.getRecruiter(r, sess)
+	vacID, _ := strconv.Atoi(r.PathValue("id"))
+	if rec != nil {
+		_ = h.vacancies.Claim(r.Context(), vacID, rec.ID, sess.UserID)
+	}
+	http.Redirect(w, r, fmt.Sprintf("/recruiter/vacancies/%d", vacID), http.StatusSeeOther)
+}
+
+func (h *Handler) PublishVacancy(w http.ResponseWriter, r *http.Request) {
+	sess := middleware.GetSession(r)
+	rec := h.getRecruiter(r, sess)
+	vacID, _ := strconv.Atoi(r.PathValue("id"))
+	if rec != nil {
+		_ = h.vacancies.Publish(r.Context(), vacID, rec.ID, sess.UserID)
+	}
 	http.Redirect(w, r, fmt.Sprintf("/recruiter/vacancies/%d", vacID), http.StatusSeeOther)
 }
 

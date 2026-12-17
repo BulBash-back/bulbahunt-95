@@ -142,7 +142,7 @@
             </td>
             <td>
               <span class="win-badge {{if eq .Status "open"}}badge-stage-hired{{else if eq .Status "closed"}}badge-stage-rejected{{else}}badge-stage-screening{{end}}">
-                {{.Status}}
+                {{if eq .Status "draft"}}На модерации (Заявка){{else if eq .Status "open"}}Опубликована{{else if eq .Status "in_progress"}}В работе{{else}}Закрыта{{end}}
               </span>
             </td>
             <td style="font-family:'Courier Prime',monospace;font-size:11px;">

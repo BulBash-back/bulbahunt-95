@@ -88,23 +88,17 @@ func (h *Handler) CreateVacancyPage(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) CreateVacancy(w http.ResponseWriter, r *http.Request) {
 	sess := middleware.GetSession(r)
 	specID, _ := strconv.Atoi(r.FormValue("specialty_id"))
-	recID, _ := strconv.Atoi(r.FormValue("recruiter_id"))
 	salMin, _ := strconv.Atoi(r.FormValue("salary_min"))
 	salMax, _ := strconv.Atoi(r.FormValue("salary_max"))
 
-	var recIDPtr *int
-	if recID > 0 {
-		recIDPtr = &recID
-	}
-
 	v := &model.Vacancy{
 		EmployerID:  sess.ProfileID,
-		RecruiterID: recIDPtr,
+		RecruiterID: nil,
 		Title:       strings.TrimSpace(r.FormValue("title")),
 		Description: r.FormValue("description"),
 		Location:    r.FormValue("location"),
 		WorkFormat:  r.FormValue("work_format"),
-		Status:      "open",
+		Status:      "draft",
 	}
 	if specID > 0 {
 		v.SpecialtyID = &specID

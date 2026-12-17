@@ -137,6 +137,8 @@ func main() {
 		r.Get("/recruiter/vacancies/{id}",               recruiterHandler.VacancyDetail)
 		r.Get("/recruiter/vacancies/{id}/edit",          recruiterHandler.EditVacancyPage)
 		r.Post("/recruiter/vacancies/{id}/edit",         recruiterHandler.EditVacancy)
+		r.Post("/recruiter/vacancies/{id}/claim",        recruiterHandler.ClaimVacancy)
+		r.Post("/recruiter/vacancies/{id}/publish",      recruiterHandler.PublishVacancy)
 		
 		// Воронка кандидатов (Канбан внутри конкретной вакансии)
 		r.Get("/recruiter/vacancies/{id}/pipeline",      recruiterHandler.Pipeline)

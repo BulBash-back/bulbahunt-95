@@ -53,17 +53,11 @@
         </div>
       </div>
 
-      <!-- Выбор рекрутера или общий список -->
-      <div style="margin-bottom:8px;background:#dfdfdf;padding:6px;border:1px solid #808080;">
-        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:2px;">Назначить персонального рекрутера агентства:</label>
-        <select name="recruiter_id" class="win95-field w-full">
-          <option value="">-- Общий список агентства (любой свободный ведущий рекрутер) --</option>
-          {{range .Recruiters}}
-            <option value="{{.ID}}">{{.FullName}} ({{.Email}})</option>
-          {{end}}
-        </select>
+      <!-- Маршрутизация заявки -->
+      <div style="margin-bottom:8px;background:#dfdfdf;padding:6px 8px;border:1px solid #808080;">
+        <div style="font-size:11px;font-weight:bold;color:#000080;">Маршрутизация заявки: Общий пул заявок агентства</div>
         <div style="font-size:10px;color:#555;margin-top:2px;">
-          Вы можете адресовать заявку конкретному специалисту либо передать в общий пул агентства.
+          Заявка попадёт в общий список для всех рекрутеров агентства. Свободный рекрутер возьмёт её в работу, при необходимости дополнит требования и опубликует вакансию.
         </div>
       </div>
 

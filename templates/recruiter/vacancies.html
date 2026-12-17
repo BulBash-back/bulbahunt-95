@@ -19,7 +19,8 @@
 
   <!-- Ribbon -->
   <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
-    <div style="display:flex;gap:4px;">
+    <div style="display:flex;gap:4px;flex-wrap:wrap;">
+      <a href="/recruiter/vacancies?status=draft" class="win95-btn {{if eq .Filter "draft"}}win95-btn-primary{{end}}">📥 Заявки компаний ({{.DraftCount}})</a>
       <a href="/recruiter/vacancies?status=open" class="win95-btn {{if eq .Filter "open"}}win95-btn-primary{{end}}">Открытые</a>
       <a href="/recruiter/vacancies?status=closed" class="win95-btn {{if eq .Filter "closed"}}win95-btn-primary{{end}}">Закрытые</a>
       <a href="/recruiter/vacancies" class="win95-btn {{if eq .Filter ""}}win95-btn-primary{{end}}">Все ({{len .Vacancies}})</a>
@@ -50,12 +51,17 @@
           {{range .Vacancies}}
           <tr>
             <td>
-              <div style="font-weight:bold;color:#000080;">{{.Title}}</div>
+              <a href="/recruiter/vacancies/{{.ID}}" style="font-weight:bold;color:#000080;text-decoration:none;">{{.Title}}</a>
               <div style="font-size:10px;color:#555;">
                 {{if eq .WorkFormat "remote"}}🌐 Удаленно{{else if eq .WorkFormat "hybrid"}}🏢 Гибрид{{else}}🏢 Офис{{end}} · {{.Location}}
               </div>
             </td>
-            <td style="font-weight:bold;color:#00629e;">{{.CompanyName}}</td>
+            <td style="font-weight:bold;color:#00629e;">
+              {{.CompanyName}}
+              <div style="font-size:10px;font-weight:normal;color:#555;">
+                {{if .RecruiterName}}👤 {{.RecruiterName}}{{else}}📥 В общем пуле{{end}}
+              </div>
+            </td>
             <td>
               <span class="win-badge badge-stage-new">{{.SpecialtyName}}</span>
             </td>
@@ -64,17 +70,32 @@
             </td>
             <td>
               <span class="win-badge {{if eq .Status "open"}}badge-stage-hired{{else if eq .Status "closed"}}badge-stage-rejected{{else}}badge-stage-screening{{end}}">
-                {{.Status}}
+                {{if eq .Status "draft"}}Заявка (Черновик){{else if eq .Status "open"}}Открыта{{else if eq .Status "in_progress"}}В работе{{else}}Закрыта{{end}}
               </span>
             </td>
             <td style="font-family:'Courier Prime',monospace;font-size:11px;">
               {{date .CreatedAt}}
             </td>
-            <td style="text-align:right;">
+            <td style="text-align:right;white-space:nowrap;">
+              {{if not .RecruiterID}}
+              <form method="POST" action="/recruiter/vacancies/{{.ID}}/claim" style="display:inline;margin:0;">
+                <button type="submit" class="win95-btn" style="padding:2px 6px;" title="Взять заявку себе в работу">
+                  ✋ Взять
+                </button>
+              </form>
+              {{end}}
+              {{if eq .Status "draft"}}
+              <form method="POST" action="/recruiter/vacancies/{{.ID}}/publish" style="display:inline;margin:0;">
+                <button type="submit" class="win95-btn win95-btn-primary" style="padding:2px 8px;" title="Опубликовать для соискателей">
+                  🚀 Опубликовать
+                </button>
+              </form>
+              {{else}}
               <a href="/recruiter/vacancies/{{.ID}}/pipeline" class="win95-btn win95-btn-primary" style="padding:2px 8px;">
                 <span class="material-symbols-outlined" style="font-size:13px;">view_kanban</span>
                 <span>Канбан [F2]</span>
               </a>
+              {{end}}
               <a href="/recruiter/vacancies/{{.ID}}/edit" class="win95-btn" style="padding:2px 6px;" title="Редактировать">
                 <span class="material-symbols-outlined" style="font-size:13px;">edit</span>
               </a>

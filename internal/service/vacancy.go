@@ -109,6 +109,28 @@ func (s *VacancyService) Update(
 	return nil
 }
 
+func (s *VacancyService) Claim(ctx context.Context, vacancyID, recruiterID, userID int) error {
+	if err := s.vacancies.AssignRecruiter(ctx, vacancyID, recruiterID); err != nil {
+		return fmt.Errorf("claim vacancy %d: %w", vacancyID, err)
+	}
+	if s.admin != nil {
+		uid := userID
+		_ = s.admin.LogAction(ctx, "vacancy", &vacancyID, "vacancy_claimed", &uid, fmt.Sprintf(`{"recruiter_id":%d}`, recruiterID))
+	}
+	return nil
+}
+
+func (s *VacancyService) Publish(ctx context.Context, vacancyID, recruiterID, userID int) error {
+	if err := s.vacancies.Publish(ctx, vacancyID, recruiterID); err != nil {
+		return fmt.Errorf("publish vacancy %d: %w", vacancyID, err)
+	}
+	if s.admin != nil {
+		uid := userID
+		_ = s.admin.LogAction(ctx, "vacancy", &vacancyID, "vacancy_published", &uid, fmt.Sprintf(`{"recruiter_id":%d}`, recruiterID))
+	}
+	return nil
+}
+
 func (s *VacancyService) CloseVacancy(ctx context.Context, vacancyID, closedByUserID int) error {
 	if err := s.admin.CloseVacancy(ctx, vacancyID, closedByUserID); err != nil {
 		return fmt.Errorf("close vacancy %d: %w", vacancyID, err)

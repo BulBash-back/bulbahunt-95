@@ -16,15 +16,26 @@
     </div>
   </div>
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:4px;">
     <a href="/recruiter/vacancies" class="win95-btn" style="text-decoration:none;">
       ← Назад к списку вакансий
     </a>
-    <div style="display:flex;gap:4px;">
+    <div style="display:flex;gap:4px;flex-wrap:wrap;">
+      {{if not .Vacancy.RecruiterID}}
+      <form method="POST" action="/recruiter/vacancies/{{.Vacancy.ID}}/claim" style="margin:0;">
+        <button type="submit" class="win95-btn">✋ Взять себе</button>
+      </form>
+      {{end}}
+      {{if eq .Vacancy.Status "draft"}}
+      <form method="POST" action="/recruiter/vacancies/{{.Vacancy.ID}}/publish" style="margin:0;">
+        <button type="submit" class="win95-btn win95-btn-primary">🚀 Опубликовать вакансию</button>
+      </form>
+      {{else}}
       <a href="/recruiter/vacancies/{{.Vacancy.ID}}/pipeline" class="win95-btn win95-btn-primary">
         <span class="material-symbols-outlined" style="font-size:14px;">view_kanban</span>
         <span>Открыть воронку (Канбан)</span>
       </a>
+      {{end}}
       <a href="/recruiter/vacancies/{{.Vacancy.ID}}/edit" class="win95-btn">
         <span class="material-symbols-outlined" style="font-size:14px;">edit</span>
         <span>Редактировать</span>
@@ -48,8 +59,8 @@
           {{salary .Vacancy.SalaryMin .Vacancy.SalaryMax}}
         </div>
         <div style="margin-top:2px;">
-          <span class="win-badge {{if eq .Vacancy.Status "open"}}badge-stage-hired{{else}}badge-stage-rejected{{end}}">
-            {{.Vacancy.Status}}
+          <span class="win-badge {{if eq .Vacancy.Status "open"}}badge-stage-hired{{else if eq .Vacancy.Status "closed"}}badge-stage-rejected{{else}}badge-stage-screening{{end}}">
+            {{if eq .Vacancy.Status "draft"}}Заявка (Черновик){{else if eq .Vacancy.Status "open"}}Открыта{{else if eq .Vacancy.Status "in_progress"}}В работе{{else}}Закрыта{{end}}
           </span>
         </div>
       </div>

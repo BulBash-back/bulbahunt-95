@@ -65,7 +65,7 @@ func (r *VacancyRepository) List(ctx context.Context, f VacancyFilter) ([]*model
 	if f.Unassigned {
 		q += " AND v.recruiter_id IS NULL"
 	} else if f.IncludeUnassigned && f.RecruiterID > 0 {
-		q += fmt.Sprintf(" AND (v.recruiter_id = $%d OR v.recruiter_id IS NULL)", i)
+		q += fmt.Sprintf(" AND (v.recruiter_id = $%d OR v.recruiter_id IS NULL OR v.status = 'draft')", i)
 		args = append(args, f.RecruiterID)
 		i++
 	} else if f.RecruiterID > 0 {
@@ -184,6 +184,22 @@ func (r *VacancyRepository) Update(ctx context.Context, v *model.Vacancy) error 
 		 WHERE id=$10`,
 		v.RecruiterID, v.SpecialtyID, v.Title, v.Description,
 		v.SalaryMin, v.SalaryMax, v.Location, v.WorkFormat, v.Status, v.ID,
+	)
+	return err
+}
+
+func (r *VacancyRepository) AssignRecruiter(ctx context.Context, vacancyID, recruiterID int) error {
+	_, err := r.db.Exec(ctx,
+		`UPDATE vacancies SET recruiter_id = $1 WHERE id = $2`,
+		recruiterID, vacancyID,
+	)
+	return err
+}
+
+func (r *VacancyRepository) Publish(ctx context.Context, vacancyID, recruiterID int) error {
+	_, err := r.db.Exec(ctx,
+		`UPDATE vacancies SET status = 'open', recruiter_id = COALESCE(recruiter_id, $1) WHERE id = $2`,
+		recruiterID, vacancyID,
 	)
 	return err
 }
