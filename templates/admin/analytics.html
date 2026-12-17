@@ -17,14 +17,19 @@
   </div>
 
   <!-- Ribbon -->
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
-    <div style="display:flex;align-items:center;gap:8px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:6px;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <span style="font-weight:bold;color:#000080;">SQL VIEWS:</span>
       <span class="win95-sunken-gray" style="padding:2px 6px;font-family:'Courier Prime',monospace;">vw_recruiter_kpi</span>
       <span class="win95-sunken-gray" style="padding:2px 6px;font-family:'Courier Prime',monospace;">vw_vacancy_pipeline</span>
     </div>
-    <div style="font-size:10px;color:#444;">
-      ENGINE: PostgreSQL 17 Materialized View / Procedural Triggers
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:10px;color:#444;">
+        ENGINE: PostgreSQL 17 Materialized View / Procedural Triggers
+      </span>
+      <a href="/admin/analytics/export" class="win95-btn win95-btn-primary" style="padding:2px 8px;font-size:11px;" title="Выгрузить отчёт KPI и воронки в JSON">
+        ⬇ Экспорт отчёта (JSON)
+      </a>
     </div>
   </div>
 

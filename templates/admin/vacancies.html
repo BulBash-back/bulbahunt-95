@@ -18,12 +18,24 @@
   </div>
 
   <!-- Ribbon -->
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;">
-    <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
-      ВСЕГО ВАКАНСИЙ: <b style="color:#000080;">{{len .Vacancies}}</b>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #808080;background:#c0c0c0;font-size:11px;flex-wrap:wrap;gap:6px;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div class="win95-sunken-gray" style="padding:2px 8px;font-family:'Courier Prime',monospace;font-size:10px;">
+        ВСЕГО ВАКАНСИЙ: <b style="color:#000080;">{{len .Vacancies}}</b>
+      </div>
+      <div style="font-size:10px;color:#ba1a1a;font-family:'Courier Prime',monospace;">
+        DB_PROCEDURE: close_vacancy(vacancy_id, user_id)
+      </div>
     </div>
-    <div style="font-size:10px;color:#ba1a1a;font-family:'Courier Prime',monospace;">
-      DB_PROCEDURE: close_vacancy(vacancy_id, user_id)
+    <div style="display:flex;gap:4px;flex-wrap:wrap;">
+      <a href="/admin/vacancies/export?status={{.Filter}}" class="win95-btn" title="Выгрузить все вакансии в JSON">
+        <span class="material-symbols-outlined" style="font-size:14px;">download</span>
+        <span>⬇ Экспорт JSON</span>
+      </a>
+      <button type="button" class="win95-btn win95-btn-primary" onclick="document.getElementById('adminImportJsonModal').style.display='flex'" title="Импортировать вакансии из JSON">
+        <span class="material-symbols-outlined" style="font-size:14px;">upload_file</span>
+        <span>⬆ Импорт JSON</span>
+      </button>
     </div>
   </div>
 
@@ -81,6 +93,36 @@
   <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
     <span>TOTAL_VACANCIES: {{len .Vacancies}}</span>
     <span>POSTGRESQL_PROCEDURE: ACTIVE</span>
+  </div>
+</div>
+
+<!-- Модальное окно импорта JSON (Admin) -->
+<div id="adminImportJsonModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:2100;align-items:center;justify-content:center;padding:12px;">
+  <div class="win95-outset" style="width:540px;max-width:96vw;padding:3px;">
+    <div class="win95-titlebar">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="material-symbols-outlined" style="font-size:15px;">data_object</span>
+        <span>JSON_IMPORT.EXE — Импорт вакансий в реестр агентства</span>
+      </div>
+      <button type="button" class="win95-title-btn" onclick="document.getElementById('adminImportJsonModal').style.display='none'">✕</button>
+    </div>
+    <form method="POST" action="/admin/vacancies/import" enctype="multipart/form-data" style="padding:10px;background:var(--win-chassis-bg,#c0c0c0);margin:0;">
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:4px;">1. Выберите JSON-файл с вакансиями:</label>
+        <input type="file" name="json_file" accept=".json,application/json" class="win95-field w-full">
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <label style="font-size:11px;font-weight:bold;">2. Или вставьте JSON-текст напрямую:</label>
+          <button type="button" class="win95-btn" style="font-size:10px;padding:1px 6px;" onclick="document.getElementById('adminJsonText').value = JSON.stringify({vacancies:[{title:'Lead Python Data Engineer',company_name:'ООО ТехКорп',specialty:'Data Engineering',salary_min:280000,salary_max:380000,location:'Москва / Удаленно',work_format:'hybrid',status:'open',description:'Построение аналитических витрин данных и ETL-пайплайнов.',skills:['Python','PostgreSQL','Kafka','Docker']}]}, null, 2)">📄 Пример JSON</button>
+        </div>
+        <textarea id="adminJsonText" name="json_text" rows="7" class="win95-field w-full font-mono" style="font-size:11px;" placeholder='{"vacancies": [{"title": "...", "skills": ["Go", "PostgreSQL"]}]}'></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:6px;border-top:1px solid #808080;padding-top:8px;">
+        <button type="button" class="win95-btn" onclick="document.getElementById('adminImportJsonModal').style.display='none'">Отмена</button>
+        <button type="submit" class="win95-btn win95-btn-primary">[ OK ] Импортировать</button>
+      </div>
+    </form>
   </div>
 </div>
 {{end}}

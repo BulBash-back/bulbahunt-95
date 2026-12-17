@@ -2,9 +2,11 @@ package repository
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"recruitment-agency/internal/model"
 )
@@ -303,4 +305,62 @@ func (r *VacancyRepository) ListForCandidate(ctx context.Context, candidateID in
 // ListWithMatchScore — список открытых вакансий с match score для конкретного кандидата.
 func (r *VacancyRepository) ListWithMatchScore(ctx context.Context, candidateID int) ([]*model.Vacancy, error) {
 	return r.ListForCandidate(ctx, candidateID, VacancyFilter{}, "match")
+}
+
+func (r *VacancyRepository) ResolveEmployerID(ctx context.Context, employerID int, companyName string) (int, error) {
+	var id int
+	if employerID > 0 {
+		err := r.db.QueryRow(ctx, `SELECT id FROM employers WHERE id = $1`, employerID).Scan(&id)
+		if err == nil {
+			return id, nil
+		}
+		if !errors.Is(err, pgx.ErrNoRows) {
+			return 0, err
+		}
+	}
+	if name := strings.TrimSpace(companyName); name != "" {
+		err := r.db.QueryRow(ctx, `SELECT id FROM employers WHERE LOWER(company_name) = LOWER($1) LIMIT 1`, name).Scan(&id)
+		if err == nil {
+			return id, nil
+		}
+		if !errors.Is(err, pgx.ErrNoRows) {
+			return 0, err
+		}
+	}
+	err := r.db.QueryRow(ctx, `SELECT id FROM employers ORDER BY id LIMIT 1`).Scan(&id)
+	return id, err
+}
+
+func (r *VacancyRepository) ResolveSpecialtyID(ctx context.Context, name string) (*int, error) {
+	trimmed := strings.TrimSpace(name)
+	if trimmed == "" {
+		return nil, nil
+	}
+	var id int
+	err := r.db.QueryRow(ctx, `SELECT id FROM specialties WHERE LOWER(name) = LOWER($1) LIMIT 1`, trimmed).Scan(&id)
+	if err == nil {
+		return &id, nil
+	}
+	if !errors.Is(err, pgx.ErrNoRows) {
+		return nil, err
+	}
+	err = r.db.QueryRow(ctx, `INSERT INTO specialties (name) VALUES ($1) ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name RETURNING id`, trimmed).Scan(&id)
+	if err != nil {
+		return nil, err
+	}
+	return &id, nil
+}
+
+func (r *VacancyRepository) ResolveSkillID(ctx context.Context, name string) (int, error) {
+	trimmed := strings.TrimSpace(name)
+	var id int
+	err := r.db.QueryRow(ctx, `SELECT id FROM skills WHERE LOWER(name) = LOWER($1) LIMIT 1`, trimmed).Scan(&id)
+	if err == nil {
+		return id, nil
+	}
+	if !errors.Is(err, pgx.ErrNoRows) {
+		return 0, err
+	}
+	err = r.db.QueryRow(ctx, `INSERT INTO skills (name, category) VALUES ($1, 'other') ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name RETURNING id`, trimmed).Scan(&id)
+	return id, err
 }

@@ -1,11 +1,15 @@
 package admin
 
 import (
+	"encoding/json"
 	"fmt"
 	"html/template"
+	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -105,7 +109,46 @@ func (h *Handler) VacanciesPage(w http.ResponseWriter, r *http.Request) {
 		"Session":   sess,
 		"Vacancies": vacancies,
 		"Filter":    status,
+		"Success":   r.URL.Query().Get("success"),
+		"Error":     r.URL.Query().Get("error"),
 	})
+}
+
+func (h *Handler) ExportVacanciesJSON(w http.ResponseWriter, r *http.Request) {
+	status := r.URL.Query().Get("status")
+	data, err := h.vacancies.ExportJSON(r.Context(), repository.VacancyFilter{Status: status}, "BulBaHunt 95 (Admin Registry)")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Content-Disposition", `attachment; filename="all_vacancies_export.json"`)
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(data)
+}
+
+func (h *Handler) ImportVacanciesJSON(w http.ResponseWriter, r *http.Request) {
+	sess := middleware.GetSession(r)
+	r.Body = http.MaxBytesReader(w, r.Body, 2<<20)
+	_ = r.ParseMultipartForm(2 << 20)
+
+	var rawData []byte
+	if file, _, err := r.FormFile("json_file"); err == nil && file != nil {
+		defer file.Close()
+		rawData, _ = io.ReadAll(file)
+	}
+	if len(strings.TrimSpace(string(rawData))) == 0 {
+		rawData = []byte(r.FormValue("json_text"))
+	}
+
+	count, err := h.vacancies.ImportJSON(r.Context(), rawData, nil, sess.UserID)
+	if err != nil {
+		http.Redirect(w, r, "/admin/vacancies?error="+url.QueryEscape(err.Error()), http.StatusSeeOther)
+		return
+	}
+
+	msg := fmt.Sprintf("Успешно импортировано вакансий из JSON: %d", count)
+	http.Redirect(w, r, "/admin/vacancies?success="+url.QueryEscape(msg), http.StatusSeeOther)
 }
 
 func (h *Handler) CloseVacancy(w http.ResponseWriter, r *http.Request) {
@@ -200,6 +243,46 @@ func (h *Handler) AnalyticsPage(w http.ResponseWriter, r *http.Request) {
 		"StageLabels": model.StageLabels,
 		"StageOrder":  model.StageOrder,
 	})
+}
+
+func (h *Handler) ExportAnalyticsJSON(w http.ResponseWriter, r *http.Request) {
+	kpis, _ := h.admin.GetRecruiterKPIs(r.Context())
+	stats, _ := h.admin.GetDashboardStats(r.Context())
+
+	rows, _ := h.db.Query(r.Context(), `SELECT vacancy_id, vacancy_title, stage, candidates_count FROM vw_vacancy_pipeline WHERE vacancy_status = 'open'`)
+	type pipelineRow struct {
+		VacancyID    int     `json:"vacancy_id"`
+		VacancyTitle string  `json:"vacancy_title"`
+		Stage        *string `json:"stage"`
+		Count        int     `json:"candidates_count"`
+	}
+	var pipeline []pipelineRow
+	if rows != nil {
+		defer rows.Close()
+		for rows.Next() {
+			var p pipelineRow
+			_ = rows.Scan(&p.VacancyID, &p.VacancyTitle, &p.Stage, &p.Count)
+			pipeline = append(pipeline, p)
+		}
+	}
+
+	report := map[string]any{
+		"generated_at":     time.Now().Format(time.RFC3339),
+		"system":           "BulBaHunt 95",
+		"dashboard_stats":  stats,
+		"recruiter_kpi":    kpis,
+		"vacancy_pipeline": pipeline,
+	}
+	data, err := json.MarshalIndent(report, "", "  ")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Content-Disposition", `attachment; filename="bulbahunt_kpi_analytics.json"`)
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(data)
 }
 
 // ─── Аудит-лог ───────────────────────────────────────────

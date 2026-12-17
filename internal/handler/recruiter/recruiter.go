@@ -3,8 +3,10 @@ package recruiter
 import (
 	"fmt"
 	"html/template"
+	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -107,7 +109,87 @@ func (h *Handler) VacanciesPage(w http.ResponseWriter, r *http.Request) {
 		"Vacancies":  vacancies,
 		"Filter":     status,
 		"DraftCount": len(drafts),
+		"Success":    r.URL.Query().Get("success"),
+		"Error":      r.URL.Query().Get("error"),
 	})
+}
+
+func (h *Handler) ExportVacanciesJSON(w http.ResponseWriter, r *http.Request) {
+	sess := middleware.GetSession(r)
+	rec := h.getRecruiter(r, sess)
+	if rec == nil {
+		http.Error(w, "Профиль рекрутера не найден", http.StatusForbidden)
+		return
+	}
+	status := r.URL.Query().Get("status")
+	data, err := h.vacancies.ExportJSON(r.Context(), repository.VacancyFilter{
+		RecruiterID:       rec.ID,
+		Status:            status,
+		IncludeUnassigned: true,
+	}, "BulBaHunt 95 (Recruiter Export)")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Content-Disposition", `attachment; filename="vacancies_export.json"`)
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(data)
+}
+
+func (h *Handler) ExportVacancySampleJSON(w http.ResponseWriter, _ *http.Request) {
+	sample := `{
+  "vacancies": [
+    {
+      "title": "Senior Rust / Distributed Systems Engineer",
+      "company_name": "ООО ТехКорп",
+      "specialty": "Backend Go",
+      "salary_min": 290000,
+      "salary_max": 390000,
+      "location": "Москва / Удаленно",
+      "work_format": "remote",
+      "status": "draft",
+      "description": "Разработка высоконагруженных микросервисов и систем обработки очередей.",
+      "skills": ["PostgreSQL", "Docker", "Kubernetes", "Git"]
+    }
+  ]
+}
+`
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Content-Disposition", `attachment; filename="vacancies_sample.json"`)
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write([]byte(sample))
+}
+
+func (h *Handler) ImportVacanciesJSON(w http.ResponseWriter, r *http.Request) {
+	sess := middleware.GetSession(r)
+	rec := h.getRecruiter(r, sess)
+	if rec == nil {
+		http.Redirect(w, r, "/recruiter/vacancies?error="+url.QueryEscape("Профиль рекрутера не найден"), http.StatusSeeOther)
+		return
+	}
+
+	r.Body = http.MaxBytesReader(w, r.Body, 2<<20)
+	_ = r.ParseMultipartForm(2 << 20)
+
+	var rawData []byte
+	if file, _, err := r.FormFile("json_file"); err == nil && file != nil {
+		defer file.Close()
+		rawData, _ = io.ReadAll(file)
+	}
+	if len(strings.TrimSpace(string(rawData))) == 0 {
+		rawData = []byte(r.FormValue("json_text"))
+	}
+
+	count, err := h.vacancies.ImportJSON(r.Context(), rawData, &rec.ID, sess.UserID)
+	if err != nil {
+		http.Redirect(w, r, "/recruiter/vacancies?error="+url.QueryEscape(err.Error()), http.StatusSeeOther)
+		return
+	}
+
+	msg := fmt.Sprintf("Успешно импортировано вакансий из JSON: %d", count)
+	http.Redirect(w, r, "/recruiter/vacancies?success="+url.QueryEscape(msg), http.StatusSeeOther)
 }
 
 func (h *Handler) CreateVacancyPage(w http.ResponseWriter, r *http.Request) {

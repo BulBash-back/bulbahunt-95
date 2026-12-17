@@ -26,10 +26,20 @@
       <a href="/recruiter/vacancies" class="win95-btn {{if eq .Filter ""}}win95-btn-primary{{end}}">Все ({{len .Vacancies}})</a>
     </div>
 
-    <a href="/recruiter/vacancies/create" class="win95-btn win95-btn-primary">
-      <span class="material-symbols-outlined" style="font-size:14px;">add_circle</span>
-      <span>+ Создать вакансию</span>
-    </a>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+      <a href="/recruiter/vacancies/export?status={{.Filter}}" class="win95-btn" title="Скачать вакансии в формате JSON">
+        <span class="material-symbols-outlined" style="font-size:14px;">download</span>
+        <span>⬇ Экспорт JSON</span>
+      </a>
+      <button type="button" class="win95-btn" onclick="document.getElementById('recImportJsonModal').style.display='flex'" title="Загрузить вакансии из JSON">
+        <span class="material-symbols-outlined" style="font-size:14px;">upload_file</span>
+        <span>⬆ Импорт JSON</span>
+      </button>
+      <a href="/recruiter/vacancies/create" class="win95-btn win95-btn-primary">
+        <span class="material-symbols-outlined" style="font-size:14px;">add_circle</span>
+        <span>+ Создать вакансию</span>
+      </a>
+    </div>
   </div>
 
   <!-- Таблица вакансий -->
@@ -118,6 +128,39 @@
   <div style="box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff;background:#dfdfdf;padding:2px 8px;display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:10px;">
     <span>VACANCIES_COUNT: {{len .Vacancies}}</span>
     <span>FILTER: {{.Filter}}</span>
+  </div>
+</div>
+
+<!-- Модальное окно импорта JSON (Recruiter) -->
+<div id="recImportJsonModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:2100;align-items:center;justify-content:center;padding:12px;">
+  <div class="win95-outset" style="width:540px;max-width:96vw;padding:3px;">
+    <div class="win95-titlebar">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="material-symbols-outlined" style="font-size:15px;">data_object</span>
+        <span>JSON_IMPORT.EXE — Импорт вакансий из JSON</span>
+      </div>
+      <button type="button" class="win95-title-btn" onclick="document.getElementById('recImportJsonModal').style.display='none'">✕</button>
+    </div>
+    <form method="POST" action="/recruiter/vacancies/import" enctype="multipart/form-data" style="padding:10px;background:var(--win-chassis-bg,#c0c0c0);margin:0;">
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:11px;font-weight:bold;margin-bottom:4px;">1. Выберите JSON-файл с вакансиями:</label>
+        <input type="file" name="json_file" accept=".json,application/json" class="win95-field w-full">
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <label style="font-size:11px;font-weight:bold;">2. Или вставьте JSON-текст напрямую:</label>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="win95-btn" style="font-size:10px;padding:1px 6px;" onclick="document.getElementById('recJsonText').value = JSON.stringify({vacancies:[{title:'Go Microservices Architect',company_name:'ООО ТехКорп',specialty:'Backend Go',salary_min:300000,salary_max:420000,location:'Москва / Удаленно',work_format:'remote',status:'open',description:'Проектирование высоконагруженных сервисов на Go и PostgreSQL.',skills:['Go','PostgreSQL','Docker','Kubernetes']}]}, null, 2)">📄 Пример JSON</button>
+            <a href="/recruiter/vacancies/sample-json" class="win95-btn" style="font-size:10px;padding:1px 6px;">⬇ Шаблон</a>
+          </div>
+        </div>
+        <textarea id="recJsonText" name="json_text" rows="7" class="win95-field w-full font-mono" style="font-size:11px;" placeholder='{"vacancies": [{"title": "...", "skills": ["Go", "PostgreSQL"]}]}'></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:6px;border-top:1px solid #808080;padding-top:8px;">
+        <button type="button" class="win95-btn" onclick="document.getElementById('recImportJsonModal').style.display='none'">Отмена</button>
+        <button type="submit" class="win95-btn win95-btn-primary">[ OK ] Импортировать</button>
+      </div>
+    </form>
   </div>
 </div>
 {{end}}
