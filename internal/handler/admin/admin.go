@@ -34,8 +34,8 @@ func New(
 ) *Handler {
 	funcMap := template.FuncMap{
 		"salary":     formatSalary,
-		"date":       func(t time.Time) string { return t.Format("02.01.2006") },
-		"datetime":   func(t time.Time) string { return t.Format("02.01.2006 15:04") },
+		"date":       func(t time.Time) string { return t.In(time.Local).Format("02.01.2006") },
+		"datetime":   func(t time.Time) string { return t.In(time.Local).Format("02.01.2006 15:04") },
 		"stageLabel": func(s string) string { return model.StageLabels[s] },
 	}
 

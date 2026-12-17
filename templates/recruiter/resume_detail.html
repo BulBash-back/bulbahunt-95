@@ -30,7 +30,7 @@
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid #c0c0c0;padding-bottom:12px;margin-bottom:12px;">
       <div style="display:flex;align-items:center;gap:12px;">
         {{if and .Candidate .Candidate.AvatarURL}}
-          <img src="{{.Candidate.AvatarURL}}" width="56" height="56" class="win95-inset" style="padding:2px;background:#fff;" alt="Avatar">
+          <img src="{{.Candidate.AvatarURL}}" width="56" height="56" class="win95-inset" style="padding:2px;background:#fff;" alt="Avatar" onerror="this.onerror=null;this.src='/static/avatars/avatar_1.svg';">
         {{else}}
           <div style="width:56px;height:56px;background:#000080;color:#fff;display:flex;align-items:center;justify-content:center;">
             <span class="material-symbols-outlined" style="font-size:36px;">person</span>

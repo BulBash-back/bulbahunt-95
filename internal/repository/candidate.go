@@ -20,7 +20,7 @@ func NewCandidateRepository(db *pgxpool.Pool) *CandidateRepository {
 func (r *CandidateRepository) GetByUserID(ctx context.Context, userID int) (*model.Candidate, error) {
 	row := r.db.QueryRow(ctx,
 		`SELECT c.id, c.user_id, c.first_name, c.last_name, COALESCE(c.phone,''),
-		        COALESCE(c.telegram,''), COALESCE(c.avatar_url,'/static/avatars/avatar_1.png'),
+		        COALESCE(c.telegram,''), COALESCE(c.avatar_url,'/static/avatars/avatar_1.svg'),
 		        COALESCE(c.location,''), c.desired_salary, c.status, c.created_at, c.updated_at,
 		        u.email
 		 FROM candidates c
@@ -35,13 +35,16 @@ func (r *CandidateRepository) GetByUserID(ctx context.Context, userID int) (*mod
 	if err != nil {
 		return nil, err
 	}
+	if c.AvatarURL == "" || c.AvatarURL == "/static/avatars/avatar_1.png" {
+		c.AvatarURL = "/static/avatars/avatar_1.svg"
+	}
 	return &c, nil
 }
 
 func (r *CandidateRepository) GetByID(ctx context.Context, id int) (*model.Candidate, error) {
 	row := r.db.QueryRow(ctx,
 		`SELECT c.id, c.user_id, c.first_name, c.last_name, COALESCE(c.phone,''),
-		        COALESCE(c.telegram,''), COALESCE(c.avatar_url,'/static/avatars/avatar_1.png'),
+		        COALESCE(c.telegram,''), COALESCE(c.avatar_url,'/static/avatars/avatar_1.svg'),
 		        COALESCE(c.location,''), c.desired_salary, c.status, c.created_at, c.updated_at,
 		        u.email
 		 FROM candidates c
@@ -56,13 +59,16 @@ func (r *CandidateRepository) GetByID(ctx context.Context, id int) (*model.Candi
 	if err != nil {
 		return nil, err
 	}
+	if c.AvatarURL == "" || c.AvatarURL == "/static/avatars/avatar_1.png" {
+		c.AvatarURL = "/static/avatars/avatar_1.svg"
+	}
 	return &c, nil
 }
 
 func (r *CandidateRepository) Create(ctx context.Context, c *model.Candidate) (int, error) {
 	var id int
 	if c.AvatarURL == "" {
-		c.AvatarURL = "/static/avatars/avatar_1.png"
+		c.AvatarURL = "/static/avatars/avatar_1.svg"
 	}
 	err := r.db.QueryRow(ctx,
 		`INSERT INTO candidates (user_id, first_name, last_name, phone, telegram, avatar_url, location, desired_salary, status)
@@ -74,7 +80,7 @@ func (r *CandidateRepository) Create(ctx context.Context, c *model.Candidate) (i
 
 func (r *CandidateRepository) Update(ctx context.Context, c *model.Candidate) error {
 	if c.AvatarURL == "" {
-		c.AvatarURL = "/static/avatars/avatar_1.png"
+		c.AvatarURL = "/static/avatars/avatar_1.svg"
 	}
 	_, err := r.db.Exec(ctx,
 		`UPDATE candidates SET first_name=$1, last_name=$2, phone=$3, telegram=$4, avatar_url=$5,

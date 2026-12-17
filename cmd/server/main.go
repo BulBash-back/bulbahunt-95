@@ -80,6 +80,7 @@ func main() {
 	r.Use(chimw.Logger)
 	r.Use(chimw.Recoverer)
 	r.Use(chimw.CleanPath)
+	r.Use(chimw.GetHead)
 	r.Use(middleware.LoadSession(sessionRepo))
 
 	// Custom error pages (Win95 BSOD)

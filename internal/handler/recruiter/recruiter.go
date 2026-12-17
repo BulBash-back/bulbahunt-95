@@ -37,9 +37,9 @@ func New(
 ) *Handler {
 	funcMap := template.FuncMap{
 		"salary":        formatSalary,
-		"date":          func(t time.Time) string { return t.Format("02.01.2006") },
-		"datetime":      func(t time.Time) string { return t.Format("02.01.2006 15:04") },
-		"datetimeInput": func(t time.Time) string { return t.Format("2006-01-02T15:04") },
+		"date":          func(t time.Time) string { return t.In(time.Local).Format("02.01.2006") },
+		"datetime":      func(t time.Time) string { return t.In(time.Local).Format("02.01.2006 15:04") },
+		"datetimeInput": func(t time.Time) string { return t.In(time.Local).Format("2006-01-02T15:04") },
 		"stageLabel":    func(s string) string { return model.StageLabels[s] },
 		"eqPtr":         func(ptr *int, val int) bool { return ptr != nil && *ptr == val },
 	}
@@ -282,10 +282,15 @@ func (h *Handler) ScheduleInterview(w http.ResponseWriter, r *http.Request) {
 	sess := middleware.GetSession(r)
 	rec := h.getRecruiter(r, sess)
 	appID, _ := strconv.Atoi(r.PathValue("appID"))
+	app, _ := h.applications.GetByID(r.Context(), appID)
 
-	scheduledAt, err := time.Parse("2006-01-02T15:04", r.FormValue("scheduled_at"))
+	scheduledAt, err := time.ParseInLocation("2006-01-02T15:04", r.FormValue("scheduled_at"), time.Local)
 	if err != nil {
-		http.Error(w, "Неверный формат даты/времени", http.StatusBadRequest)
+		h.render(w, "interview_form.html", map[string]any{
+			"Session": sess,
+			"App":     app,
+			"Error":   "Неверный формат даты/времени",
+		})
 		return
 	}
 	duration, _ := strconv.Atoi(r.FormValue("duration_min"))
@@ -301,11 +306,14 @@ func (h *Handler) ScheduleInterview(w http.ResponseWriter, r *http.Request) {
 	})
 
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		h.render(w, "interview_form.html", map[string]any{
+			"Session": sess,
+			"App":     app,
+			"Error":   err.Error(),
+		})
 		return
 	}
 
-	app, _ := h.applications.GetByID(r.Context(), appID)
 	http.Redirect(w, r, fmt.Sprintf("/recruiter/vacancies/%d/pipeline", app.VacancyID), http.StatusSeeOther)
 }
 
@@ -315,7 +323,11 @@ func (h *Handler) InterviewFeedback(w http.ResponseWriter, r *http.Request) {
 	feedback := r.FormValue("feedback")
 
 	_ = h.applications.SubmitInterviewFeedback(r.Context(), intID, result, feedback)
-	http.Redirect(w, r, r.Header.Get("Referer"), http.StatusSeeOther)
+	ref := r.Header.Get("Referer")
+	if ref == "" {
+		ref = "/recruiter/interviews"
+	}
+	http.Redirect(w, r, ref, http.StatusSeeOther)
 }
 
 // ─── База резюме ──────────────────────────────────────────
