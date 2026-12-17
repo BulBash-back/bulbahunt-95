@@ -62,39 +62,42 @@
     </div>
   </div>
 
-  <!-- Плашки метрик (4 Sunken Panels) -->
+  <!-- Плашки метрик (4 Sunken Panels — живая статистика компании) -->
   <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:4px;padding:4px;">
     <div class="win95-inset" style="padding:6px 10px;">
-      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Вакансий в агентстве</div>
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Всего заявок</div>
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
-        <span style="font-size:22px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">{{len .Vacancies}}</span>
-        <span class="win-badge badge-stage-new">в работе</span>
+        <span style="font-size:22px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">{{.EmpStats.Total}}</span>
+        <span class="win-badge badge-stage-new">проекты</span>
       </div>
-      <div style="font-size:10px;color:#008000;font-family:'Courier Prime',monospace;">● 100% SLA_AGENCY</div>
+      <div style="font-size:10px;color:#008000;font-family:'Courier Prime',monospace;">● Профиль компании</div>
     </div>
 
     <div class="win95-inset" style="padding:6px 10px;">
-      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Кандидатов на согласовании</div>
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">На модерации</div>
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
-        <span style="font-size:22px;font-weight:bold;color:#00629e;font-family:'Courier Prime',monospace;">В процессе</span>
+        <span style="font-size:22px;font-weight:bold;color:#b45309;font-family:'Courier Prime',monospace;">{{.EmpStats.Draft}}</span>
+        <span class="win-badge badge-stage-screening">draft</span>
       </div>
-      <div style="font-size:10px;color:#00629e;font-family:'Courier Prime',monospace;">Скрининг и интервью</div>
+      <div style="font-size:10px;color:#b45309;font-family:'Courier Prime',monospace;">Ожидают рекрутера</div>
     </div>
 
     <div class="win95-inset" style="padding:6px 10px;">
-      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Гарантия замены</div>
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Опубликовано</div>
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
-        <span style="font-size:20px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">90 ДНЕЙ</span>
+        <span style="font-size:22px;font-weight:bold;color:#006925;font-family:'Courier Prime',monospace;">{{.EmpStats.Open}}</span>
+        <span class="win-badge badge-stage-hired">open</span>
       </div>
-      <div style="font-size:10px;color:#006925;font-family:'Courier Prime',monospace;">БЕСПЛАТНО</div>
+      <div style="font-size:10px;color:#006925;font-family:'Courier Prime',monospace;">Идёт подбор · Закрыто: {{.EmpStats.Closed}}</div>
     </div>
 
     <div class="win95-inset" style="padding:6px 10px;">
-      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Условия оплаты</div>
+      <div style="font-size:10px;font-weight:bold;color:#555;text-transform:uppercase;">Кандидатов в работе</div>
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0;">
-        <span style="font-size:20px;font-weight:bold;color:#000080;font-family:'Courier Prime',monospace;">ПОСТОПЛАТА</span>
+        <span style="font-size:22px;font-weight:bold;color:#00629e;font-family:'Courier Prime',monospace;">{{.EmpStats.ActiveCandidates}}</span>
+        <span class="win-badge badge-stage-interview">воронка</span>
       </div>
-      <div style="font-size:10px;color:#000080;font-family:'Courier Prime',monospace;">По факту выхода кандидата</div>
+      <div style="font-size:10px;color:#00629e;font-family:'Courier Prime',monospace;">Нанято сотрудников: {{.EmpStats.Hired}}</div>
     </div>
   </div>
 

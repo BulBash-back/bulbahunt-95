@@ -51,11 +51,42 @@ func New(
 func (h *Handler) Dashboard(w http.ResponseWriter, r *http.Request) {
 	sess := middleware.GetSession(r)
 	vacancies, _ := h.vacancies.List(r.Context(), repository.VacancyFilter{EmployerID: sess.ProfileID})
-	stats, _ := h.admin.GetDashboardStats(r.Context())
+
+	var draftCount, openCount, closedCount, activeCandidates, hiredCount int
+	for _, v := range vacancies {
+		switch v.Status {
+		case "draft":
+			draftCount++
+		case "open", "in_progress":
+			openCount++
+		case "closed":
+			closedCount++
+		}
+		if apps, err := h.applications.ListByVacancy(r.Context(), v.ID); err == nil {
+			for _, a := range apps {
+				switch a.Stage {
+				case model.StageHired:
+					hiredCount++
+				case model.StageRejected:
+					// не считаем в активных
+				default:
+					activeCandidates++
+				}
+			}
+		}
+	}
+
 	h.render(w, "dashboard.html", map[string]any{
 		"Session":   sess,
 		"Vacancies": vacancies,
-		"Stats":     stats,
+		"EmpStats": map[string]int{
+			"Total":            len(vacancies),
+			"Draft":            draftCount,
+			"Open":             openCount,
+			"Closed":           closedCount,
+			"ActiveCandidates": activeCandidates,
+			"Hired":            hiredCount,
+		},
 	})
 }
 
